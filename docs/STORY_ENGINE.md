@@ -21,3 +21,9 @@ Fails when: hook event later than 3 s · first line is a greeting/self-intro (hi
 
 ## Writing rules (Creative Director)
 One idea (the principle) · ask a question in the hook · Pip fails once visibly before she succeeds · the narrator names the principle, Pip *demonstrates* it · end on a beat that reframes (not a recap) · vary hook types. See [[EPISODE_STRUCTURE]], [[CONTINUITY_GUIDE]], [[characters/PIXEL_PIP]].
+
+## Premise forge (`src/story/ideas.js`)
+`node src/cli.js story ideas <episode-dir> [n] [seed]` → deterministic niche seeds: ONE real principle × Benchlands phenomenon × want × first failure × twist × hook type; principles already in the ledger are excluded. Seeds are proposals; the writer develops them. See [[EPISODE_SLATE]] (season arc proposal).
+
+## Voice direction
+Per-line `speed` and `pitch` (semitones, tempo-preserving) colour delivery; punctuation drives Kokoro prosody (ellipses = pauses, CAPS = stress). `dur` (measured TTS seconds) is written back into `story.json` by `story voice`. Voices (EP01): Pip `af_heart` (owner choice), narrator `bf_emma` (proposal, unheard).

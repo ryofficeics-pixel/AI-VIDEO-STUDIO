@@ -11,3 +11,4 @@
 - Story engine (`src/story/*`, CLI `story check|voice|mix|render|make|commit`, `canon/continuity.json`, 11 tests) and pilot EP01 "The Giant's Cup" (`episodes/ep01-giants-cup`, 60 s 3D). `npm test` now runs `test/*.test.js`.
 - EP01: fixed object clipping; motion in `episodes/ep01-giants-cup/path.js` + collision tests (`test/ep01-path.test.js`).
 - Physics bible: `docs/PHYSICS_RULES.md`; EP01 ballistic motion (G=40), no-teleport + airborne-accel tests.
+- Story: premise forge (`story ideas`), season slate proposal, per-line pitch/speed, Pip voice af_heart (dramatic delivery), measured `dur` in story.json.

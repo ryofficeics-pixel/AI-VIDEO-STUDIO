@@ -18,6 +18,11 @@ for ln in spec["lines"]:
     a, b = (int(nz[0]), int(nz[-1])) if len(nz) else (0, len(s) - 1)
     s = s[max(0, a - int(0.04 * sr)): b + int(0.12 * sr)]  # trim silence, keep short pad
     p = os.path.join(out, ln["id"] + ".wav"); sf.write(p, s, sr)
+    st = float(ln.get("pitch", 0))  # semitones; tempo preserved (ffmpeg rubberband) — for emotional colouring
+    if st:
+        import subprocess; q = p + ".tmp.wav"
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", p, "-af", f"rubberband=pitch={2 ** (st / 12):.5f}", q], check=True); os.replace(q, p)
+        s, sr = sf.read(p)
     man[ln["id"]] = {"file": p, "duration": len(s) / sr, "text": ln["text"]}
 json.dump(man, open(os.path.join(out, "tts_manifest.json"), "w"), indent=1)
 print(json.dumps({k: round(v["duration"], 2) for k, v in man.items()}))

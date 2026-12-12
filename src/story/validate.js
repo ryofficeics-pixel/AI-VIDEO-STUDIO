@@ -6,7 +6,7 @@ export const CUE_TYPES = ['whoosh', 'tick', 'pop', 'impact', 'shimmer'];
 const CAST = ['pip'];
 const OPENER = /^\s*(hi|hello|hey|welcome|greetings|good (morning|day)|today|in this|let me introduce|my name|i'?m pip|i am pip|this is)\b/i;
 export const words = (s) => (s.match(/[\p{L}\p{N}']+/gu) || []).length;
-export const estDuration = (text) => words(text) / 3.1 + 0.3; // fallback when no TTS timing exists
+export const estDuration = (text, speed = 1) => (text.replace(/(\p{L})-(\p{L})/gu, '$1$2').match(/[\p{L}\p{N}']+/gu) || []).length / 3.1 / speed + 0.3 + 0.2 * (text.match(/\.{3}|…/g) || []).length; // fallback when no TTS timing exists // fallback when no TTS timing exists
 
 export function validate(story, ledger = { props: [], locations: [], episodes: [] }, timing = null) {
   const errors = [], warnings = [];
@@ -51,7 +51,7 @@ export function validate(story, ledger = { props: [], locations: [], episodes: [
   if (lines.filter((l) => l.who !== 'narrator').length < 6) E('fewer than 6 character lines — needs real character interaction');
   // timing
   for (let i = 0; i < lines.length; i++) {
-    const l = lines[i], d = timing?.[l.id]?.duration ?? estDuration(l.text), end = l.t + d;
+    const l = lines[i], d = timing?.[l.id]?.duration ?? l.dur ?? estDuration(l.text, l.speed || 1), end = l.t + d;
     if (end > dur) E(`line ${l.id} ends at ${end.toFixed(1)}s, after the episode`);
     const n = lines[i + 1];
     if (n && end > n.t + 0.05) E(`line ${l.id} (${l.t}→${end.toFixed(1)}s) overlaps ${n.id} at ${n.t}s`);
