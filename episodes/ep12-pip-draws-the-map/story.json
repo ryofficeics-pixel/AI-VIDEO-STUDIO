@@ -108,15 +108,17 @@
    "t": 0.5,
    "text": "[excited 0.9]I know where home is! [dramatic 0.9]Every ring is a *clue.*",
    "emotion": "excited",
-   "intensity": 0.95
+   "intensity": 0.95,
+   "dur": 5.14
   },
   {
    "id": "l02",
    "who": "narrator",
-   "t": 4.55,
+   "t": 5.84,
    "text": "[warm 0.8]Coordinate mapping. [pause 0.2] Plot each clue where it was found, and rings become a map.",
    "emotion": "warm",
-   "intensity": 0.8
+   "intensity": 0.8,
+   "dur": 3.36
   },
   {
    "id": "l03",
@@ -124,7 +126,8 @@
    "t": 10.13,
    "text": "[excited 0.8]The coin!",
    "emotion": "excited",
-   "intensity": 0.85
+   "intensity": 0.85,
+   "dur": 1.37
   },
   {
    "id": "l04",
@@ -132,7 +135,8 @@
    "t": 13.3,
    "text": "[excited 0.8]The bell!",
    "emotion": "excited",
-   "intensity": 0.85
+   "intensity": 0.85,
+   "dur": 0.62
   },
   {
    "id": "l05",
@@ -140,7 +144,8 @@
    "t": 17.1,
    "text": "[warm 0.9]The dust bunnies!",
    "emotion": "warm",
-   "intensity": 0.85
+   "intensity": 0.85,
+   "dur": 1.14
   },
   {
    "id": "l06",
@@ -148,7 +153,8 @@
    "t": 20.7,
    "text": "[excited 0.8]The water-drop light!",
    "emotion": "excited",
-   "intensity": 0.85
+   "intensity": 0.85,
+   "dur": 1.35
   },
   {
    "id": "l07",
@@ -156,7 +162,8 @@
    "t": 24.1,
    "text": "[warm 0.9]The tape roll!",
    "emotion": "warm",
-   "intensity": 0.85
+   "intensity": 0.85,
+   "dur": 1.3
   },
   {
    "id": "l08",
@@ -164,7 +171,8 @@
    "t": 27.2,
    "text": "[excited 0.8]The marbles!",
    "emotion": "excited",
-   "intensity": 0.85
+   "intensity": 0.85,
+   "dur": 0.39
   },
   {
    "id": "l09",
@@ -172,7 +180,8 @@
    "t": 30.2,
    "text": "[excited 0.9]The magnet!",
    "emotion": "excited",
-   "intensity": 0.9
+   "intensity": 0.9,
+   "dur": 1.22
   },
   {
    "id": "l10",
@@ -180,7 +189,8 @@
    "t": 32.9,
    "text": "[excited 0.9]The cradle!",
    "emotion": "excited",
-   "intensity": 0.9
+   "intensity": 0.9,
+   "dur": 1.6
   },
   {
    "id": "l11",
@@ -188,7 +198,8 @@
    "t": 35.4,
    "text": "[excited 1]The arch!",
    "emotion": "excited",
-   "intensity": 0.95
+   "intensity": 0.95,
+   "dur": 1.67
   },
   {
    "id": "l12",
@@ -196,7 +207,8 @@
    "t": 37.7,
    "text": "[surprise 1]The lake!",
    "emotion": "surprise",
-   "intensity": 1
+   "intensity": 1,
+   "dur": 0.86
   },
   {
    "id": "l13",
@@ -204,15 +216,17 @@
    "t": 40.5,
    "text": "[surprise 1]A door! [whisper 0.8]The Nook is *right here!*",
    "emotion": "surprise",
-   "intensity": 1
+   "intensity": 1,
+   "dur": 4.31
   },
   {
    "id": "l14",
    "who": "narrator",
-   "t": 44.5,
+   "t": 45.01,
    "text": "[dramatic 0.9]Home was inside the first ring all along.",
    "emotion": "dramatic",
-   "intensity": 0.9
+   "intensity": 0.9,
+   "dur": 2.99
   },
   {
    "id": "l15",
@@ -220,7 +234,8 @@
    "t": 49.5,
    "text": "[warm 0.9]The Giant's cup ring... [excited 0.9]was drawn *around* my home!",
    "emotion": "warm",
-   "intensity": 0.9
+   "intensity": 0.9,
+   "dur": 5.93
   },
   {
    "id": "l16",
@@ -228,7 +243,8 @@
    "t": 56,
    "text": "[warm 0.8]Season one... [whisper 0.8]to be continued.",
    "emotion": "warm",
-   "intensity": 0.8
+   "intensity": 0.8,
+   "dur": 2.7
   }
  ],
  "cues": [
