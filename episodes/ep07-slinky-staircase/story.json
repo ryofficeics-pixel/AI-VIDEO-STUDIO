@@ -104,7 +104,8 @@
    "t": 0.6,
    "text": "[surprise 1]A bump! [suspense 0.8]Walking down the spring... *alone!*",
    "emotion": "surprise",
-   "intensity": 1
+   "intensity": 1,
+   "dur": 2.08
   },
   {
    "id": "l02",
@@ -112,15 +113,17 @@
    "t": 5.5,
    "text": "[suspense 0.8]The beads aren't going anywhere... [surprise 0.9]they only *bob!*",
    "emotion": "suspense",
-   "intensity": 0.85
+   "intensity": 0.85,
+   "dur": 3.91
   },
   {
    "id": "l03",
    "who": "narrator",
-   "t": 9.5,
+   "t": 9.61,
    "text": "[warm 0.8]Wave propagation. [pause 0.25] The wave travels down the line, while each bead only moves up and down.",
    "emotion": "warm",
-   "intensity": 0.8
+   "intensity": 0.8,
+   "dur": 3.38
   },
   {
    "id": "l04",
@@ -128,15 +131,17 @@
    "t": 16,
    "text": "[excited 0.9]So the *wave* crosses the gap, [excited 0.8]not the spring!",
    "emotion": "excited",
-   "intensity": 0.9
+   "intensity": 0.9,
+   "dur": 4.42
   },
   {
    "id": "l05",
    "who": "pip",
-   "t": 20,
+   "t": 20.62,
    "text": "[excited 0.9]Then I can *ride* it!",
    "emotion": "excited",
-   "intensity": 0.9
+   "intensity": 0.9,
+   "dur": 1.28
   },
   {
    "id": "l06",
@@ -144,7 +149,8 @@
    "t": 23,
    "text": "[urgent 0.8]Marble... [urgent 1]drop!",
    "emotion": "urgent",
-   "intensity": 0.9
+   "intensity": 0.9,
+   "dur": 3.09
   },
   {
    "id": "l07",
@@ -152,7 +158,8 @@
    "t": 27.8,
    "text": "[excited 1]Whee! [laugh 0.8]Ha ha!",
    "emotion": "excited",
-   "intensity": 1
+   "intensity": 1,
+   "dur": 1.45
   },
   {
    "id": "l08",
@@ -160,7 +167,8 @@
    "t": 30.5,
    "text": "[dramatic 0.9]Hop... hop... *hop!*",
    "emotion": "dramatic",
-   "intensity": 0.9
+   "intensity": 0.9,
+   "dur": 1.83
   },
   {
    "id": "l09",
@@ -168,7 +176,8 @@
    "t": 35.8,
    "text": "[surprise 1]I crossed the gap!",
    "emotion": "surprise",
-   "intensity": 1
+   "intensity": 1,
+   "dur": 1.6
   },
   {
    "id": "l10",
@@ -176,7 +185,8 @@
    "t": 39,
    "text": "[dramatic 0.8]She did not ride the spring. She rode the timing of the wave.",
    "emotion": "dramatic",
-   "intensity": 0.8
+   "intensity": 0.8,
+   "dur": 1.42
   },
   {
    "id": "l11",
@@ -184,7 +194,8 @@
    "t": 45,
    "text": "[warm 0.9]The spring never moved an inch.",
    "emotion": "warm",
-   "intensity": 0.9
+   "intensity": 0.9,
+   "dur": 1.83
   },
   {
    "id": "l12",
@@ -192,7 +203,8 @@
    "t": 51.5,
    "text": "[suspense 0.9]A sixth ring... [whisper 0.8]on the far side.",
    "emotion": "suspense",
-   "intensity": 0.9
+   "intensity": 0.9,
+   "dur": 2.23
   },
   {
    "id": "l13",
@@ -200,7 +212,8 @@
    "t": 56,
    "text": "[warm 0.8]Next stop... the map.",
    "emotion": "warm",
-   "intensity": 0.8
+   "intensity": 0.8,
+   "dur": 1.64
   }
  ],
  "cues": [
