@@ -95,154 +95,154 @@
    "id": "l01",
    "who": "pip",
    "t": 0.2,
-   "text": "Uh-oh, uh-oh... UH-OH, UH-OH, UH-OH!",
-   "speed": 1.15,
-   "pitch": 2.5,
-   "dur": 1.79
+   "text": "[urgent 1]Uh-oh, uh-oh... [surprise 1]*UH-OH!*",
+   "dur": 1.79,
+   "emotion": "urgent",
+   "intensity": 0.9
   },
   {
    "id": "l02",
    "who": "pip",
    "t": 2.7,
-   "text": "My scarf! Oh no, no, no! It's STUCK!",
-   "speed": 1.1,
-   "pitch": 2.5,
-   "dur": 2.08
+   "text": "[surprise 0.9]My scarf! [urgent 0.8]Oh no, no, no. It's *stuck!*",
+   "dur": 2.08,
+   "emotion": "urgent",
+   "intensity": 0.8
   },
   {
    "id": "l03",
    "who": "pip",
    "t": 5,
-   "text": "Pull... pull... Pull! PULL! Pleeease!",
-   "speed": 0.95,
-   "pitch": 1.5,
-   "dur": 2.35
+   "text": "[dramatic 0.7]Pull... pull... [urgent 1]*Pull!* [sad 0.5]Pleeease...",
+   "dur": 2.35,
+   "emotion": "dramatic",
+   "intensity": 0.7
   },
   {
    "id": "l04",
    "who": "pip",
    "t": 7.5,
-   "text": "Wait... was that... a FOOTSTEP?",
-   "speed": 0.9,
-   "pitch": 2,
-   "dur": 2.02
+   "text": "[whisper 0.8]Wait... [suspense 0.9]was that... a footstep?",
+   "dur": 2.02,
+   "emotion": "suspense",
+   "intensity": 0.9
   },
   {
    "id": "l05",
    "who": "pip",
    "t": 9.8,
-   "text": "The Giant! He's coming back... for his CUP! THINK, Pip!",
-   "speed": 1.12,
-   "pitch": 2,
-   "dur": 3.33
+   "text": "[surprise 0.8]The Giant! [urgent 0.9]He's coming back... for his *cup!* [dramatic 0.9]Think, Pip... *think!*",
+   "dur": 3.33,
+   "emotion": "urgent",
+   "intensity": 0.9
   },
   {
    "id": "l06",
    "who": "narrator",
    "t": 13.4,
-   "text": "Behold... the lever! A small push... becomes a BIG lift!",
-   "speed": 0.95,
-   "pitch": -1,
-   "dur": 3.47
+   "text": "[warm 0.9]Behold... [pause 0.2] the lever. [excited 0.7]A small push becomes a *big* lift!",
+   "dur": 3.47,
+   "emotion": "warm",
+   "intensity": 0.8
   },
   {
    "id": "l07",
    "who": "pip",
    "t": 16.9,
-   "text": "A ruler... and a pencil! Oh, this is genius!",
-   "speed": 1.05,
-   "pitch": 2,
-   "dur": 2.67
+   "text": "[excited 0.8]A ruler... and a pencil! [pause 0.15] [excited 1]Oh, this is *genius!*",
+   "dur": 2.67,
+   "emotion": "excited",
+   "intensity": 0.9
   },
   {
    "id": "l08",
    "who": "pip",
    "t": 20.2,
-   "text": "Hup!",
-   "speed": 1,
-   "pitch": 3,
-   "dur": 0.58
+   "text": "[excited 1]Hup!",
+   "dur": 0.58,
+   "emotion": "excited",
+   "intensity": 1
   },
   {
    "id": "l09",
    "who": "pip",
    "t": 23,
-   "text": "Nothing?! NOTHING?! It's way... too... HEAVY!",
-   "speed": 1,
-   "pitch": 2.5,
-   "dur": 2.62
+   "text": "[surprise 1]Nothing?! [sad 0.6]It's way... too... [urgent 0.7]*heavy!*",
+   "dur": 2.62,
+   "emotion": "surprise",
+   "intensity": 0.9
   },
   {
    "id": "l10",
    "who": "narrator",
    "t": 27,
-   "text": "And here... is the secret. The pivot! Slide it closer... to the heavy thing... and the very same push... does so much more.",
-   "speed": 0.92,
-   "pitch": -1,
-   "dur": 6.46
+   "text": "[warm 0.8]And here is the secret. [pause 0.25] [dramatic 0.7]The pivot! [warm 0.8]Slide it closer to the heavy thing... [pause 0.2] and the very same push does *so* much more.",
+   "dur": 6.46,
+   "emotion": "warm",
+   "intensity": 0.8
   },
   {
    "id": "l11",
    "who": "pip",
    "t": 34.3,
-   "text": "Closer... closer... closer...",
-   "speed": 0.85,
-   "pitch": 1,
-   "dur": 2.28
+   "text": "[suspense 0.8]Closer... closer... closer...",
+   "dur": 2.28,
+   "emotion": "suspense",
+   "intensity": 0.8
   },
   {
    "id": "l12",
    "who": "pip",
    "t": 37.3,
-   "text": "Here... goes... EVERYTHING!",
-   "speed": 0.95,
-   "pitch": 3,
-   "dur": 1.84
+   "text": "[dramatic 0.9]Here goes... [pause 0.2] *everything!*",
+   "dur": 1.84,
+   "emotion": "dramatic",
+   "intensity": 0.9
   },
   {
    "id": "l13",
    "who": "pip",
    "t": 40.6,
-   "text": "YES! YES! I'm FREEEE!",
-   "speed": 1.1,
-   "pitch": 3.5,
-   "dur": 1.45
+   "text": "[excited 1]Yes! [laugh 0.8]Ha ha! [excited 1]I'm *free!*",
+   "dur": 1.45,
+   "emotion": "excited",
+   "intensity": 1
   },
   {
    "id": "l14",
    "who": "pip",
    "t": 43.2,
-   "text": "Hide! HIDE!",
-   "speed": 1.2,
-   "pitch": 3,
-   "dur": 0.79
+   "text": "[whisper 1]Hide! [urgent 0.8]*Hide!*",
+   "dur": 0.79,
+   "emotion": "urgent",
+   "intensity": 0.8
   },
   {
    "id": "l15",
    "who": "pip",
    "t": 49.6,
-   "text": "He took his cup... and left... a ring.",
-   "speed": 0.88,
-   "pitch": -0.5,
-   "dur": 2.44
+   "text": "[sad 0.6]He took his cup... [pause 0.3] and left... a ring.",
+   "dur": 2.44,
+   "emotion": "sad",
+   "intensity": 0.6
   },
   {
    "id": "l16",
    "who": "pip",
    "t": 53,
-   "text": "Pivot... close... to the load. GOT it!",
-   "speed": 1,
-   "pitch": 2.5,
-   "dur": 2.28
+   "text": "[warm 0.8]Pivot... close... to the load. [excited 0.9]*Got* it!",
+   "dur": 2.28,
+   "emotion": "excited",
+   "intensity": 0.8
   },
   {
    "id": "l17",
    "who": "pip",
    "t": 57,
-   "text": "Oh, come ON!",
-   "speed": 1,
-   "pitch": 3,
-   "dur": 0.88
+   "text": "[surprise 0.9]Oh, [urgent 0.8]come *ON!*",
+   "dur": 0.88,
+   "emotion": "surprise",
+   "intensity": 0.9
   }
  ],
  "cues": [

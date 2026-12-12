@@ -1,0 +1,212 @@
+[
+ {
+  "engine": "chatterbox+ref",
+  "id": "b1_excited",
+  "emotion": "excited",
+  "dur": 6.32,
+  "f0_med": 279,
+  "pitch_std_st": 4.73,
+  "dyn_db": 10.1,
+  "wer": 0.0
+ },
+ {
+  "engine": "chatterbox+ref",
+  "id": "b2_whisper",
+  "emotion": "whisper",
+  "dur": 5.8,
+  "f0_med": 180,
+  "pitch_std_st": 7.09,
+  "dyn_db": 14.5,
+  "wer": 0.07
+ },
+ {
+  "engine": "chatterbox+ref",
+  "id": "b3_suspense",
+  "emotion": "suspense",
+  "dur": 7.36,
+  "f0_med": 201,
+  "pitch_std_st": 6.37,
+  "dyn_db": 14.7,
+  "wer": 0.14
+ },
+ {
+  "engine": "chatterbox+ref",
+  "id": "b4_sad",
+  "emotion": "sad",
+  "dur": 7.36,
+  "f0_med": 208,
+  "pitch_std_st": 5.67,
+  "dyn_db": 13.5,
+  "wer": 0.0
+ },
+ {
+  "engine": "chatterbox+ref",
+  "id": "b5_laugh",
+  "emotion": "laugh",
+  "dur": 7.0,
+  "f0_med": 340,
+  "pitch_std_st": 6.56,
+  "dyn_db": 11.1,
+  "wer": 0.16
+ },
+ {
+  "engine": "chatterbox+ref",
+  "id": "b6_urgent",
+  "emotion": "urgent",
+  "dur": 4.32,
+  "f0_med": 233,
+  "pitch_std_st": 3.9,
+  "dyn_db": 6.5,
+  "wer": 0.0
+ },
+ {
+  "engine": "chatterbox+ref",
+  "id": "b7_theatrical",
+  "emotion": "dramatic",
+  "dur": 9.16,
+  "f0_med": 335,
+  "pitch_std_st": 7.0,
+  "dyn_db": 12.4,
+  "wer": 0.05
+ },
+ {
+  "engine": "chatterbox-default",
+  "id": "b1_excited",
+  "emotion": "excited",
+  "dur": 4.08,
+  "f0_med": 235,
+  "pitch_std_st": 4.19,
+  "dyn_db": 5.4,
+  "wer": 0.0
+ },
+ {
+  "engine": "chatterbox-default",
+  "id": "b2_whisper",
+  "emotion": "whisper",
+  "dur": 4.36,
+  "f0_med": 115,
+  "pitch_std_st": 4.57,
+  "dyn_db": 10.4,
+  "wer": 0.07
+ },
+ {
+  "engine": "chatterbox-default",
+  "id": "b3_suspense",
+  "emotion": "suspense",
+  "dur": 4.08,
+  "f0_med": 163,
+  "pitch_std_st": 5.52,
+  "dyn_db": 8.3,
+  "wer": 0.0
+ },
+ {
+  "engine": "chatterbox-default",
+  "id": "b4_sad",
+  "emotion": "sad",
+  "dur": 5.36,
+  "f0_med": 178,
+  "pitch_std_st": 5.81,
+  "dyn_db": 13.0,
+  "wer": 0.0
+ },
+ {
+  "engine": "chatterbox-default",
+  "id": "b5_laugh",
+  "emotion": "laugh",
+  "dur": 5.44,
+  "f0_med": 282,
+  "pitch_std_st": 4.73,
+  "dyn_db": 7.9,
+  "wer": 0.05
+ },
+ {
+  "engine": "chatterbox-default",
+  "id": "b6_urgent",
+  "emotion": "urgent",
+  "dur": 3.08,
+  "f0_med": 219,
+  "pitch_std_st": 3.9,
+  "dyn_db": 5.1,
+  "wer": 0.0
+ },
+ {
+  "engine": "chatterbox-default",
+  "id": "b7_theatrical",
+  "emotion": "dramatic",
+  "dur": 5.72,
+  "f0_med": 262,
+  "pitch_std_st": 6.2,
+  "dyn_db": 9.0,
+  "wer": 0.11
+ },
+ {
+  "engine": "kokoro",
+  "id": "b1_excited",
+  "emotion": "excited",
+  "dur": 5.05,
+  "f0_med": 234,
+  "pitch_std_st": 4.55,
+  "dyn_db": 9.2,
+  "wer": 0.0
+ },
+ {
+  "engine": "kokoro",
+  "id": "b2_whisper",
+  "emotion": "whisper",
+  "dur": 5.6,
+  "f0_med": 187,
+  "pitch_std_st": 4.72,
+  "dyn_db": 9.6,
+  "wer": 0.07
+ },
+ {
+  "engine": "kokoro",
+  "id": "b3_suspense",
+  "emotion": "suspense",
+  "dur": 5.88,
+  "f0_med": 190,
+  "pitch_std_st": 5.03,
+  "dyn_db": 10.4,
+  "wer": 0.0
+ },
+ {
+  "engine": "kokoro",
+  "id": "b4_sad",
+  "emotion": "sad",
+  "dur": 6.25,
+  "f0_med": 173,
+  "pitch_std_st": 4.22,
+  "dyn_db": 10.7,
+  "wer": 0.05
+ },
+ {
+  "engine": "kokoro",
+  "id": "b5_laugh",
+  "emotion": "laugh",
+  "dur": 4.89,
+  "f0_med": 227,
+  "pitch_std_st": 3.84,
+  "dyn_db": 8.7,
+  "wer": 0.0
+ },
+ {
+  "engine": "kokoro",
+  "id": "b6_urgent",
+  "emotion": "urgent",
+  "dur": 4.11,
+  "f0_med": 215,
+  "pitch_std_st": 4.19,
+  "dyn_db": 8.9,
+  "wer": 0.0
+ },
+ {
+  "engine": "kokoro",
+  "id": "b7_theatrical",
+  "emotion": "dramatic",
+  "dur": 5.9,
+  "f0_med": 212,
+  "pitch_std_st": 4.36,
+  "dyn_db": 9.6,
+  "wer": 0.0
+ }
+]
