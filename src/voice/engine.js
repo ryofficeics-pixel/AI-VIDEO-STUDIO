@@ -64,7 +64,7 @@ function synth(engine, cfg, todo, cache) {
 }
 // trim silence → loudness-normalise → emotion gain
 function condition(src, seg, post, dst) {
-  const af = [`silenceremove=start_periods=1:start_threshold=${post.trimSilenceDb}dB:stop_periods=1:stop_threshold=${post.trimSilenceDb}dB:stop_duration=0.25`, `loudnorm=I=${post.targetLufs}:TP=-2:LRA=9`, `volume=${seg.params.gainDb}dB`, 'aresample=44100', 'aformat=channel_layouts=mono'].join(',');
+  const af = [`silenceremove=start_periods=1:start_threshold=${post.trimSilenceDb}dB`, 'areverse', `silenceremove=start_periods=1:start_threshold=${post.trimSilenceDb}dB`, 'areverse', `loudnorm=I=${post.targetLufs}:TP=-2:LRA=9`, `volume=${seg.params.gainDb}dB`, 'aresample=44100', 'aformat=channel_layouts=mono'].join(',');
   run('ffmpeg', ['-y', '-v', 'error', '-i', src, '-af', af, dst]); return dst;
 }
 function assemble(segs, parts, dst, post) {

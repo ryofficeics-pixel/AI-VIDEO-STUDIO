@@ -1,275 +1,270 @@
 {
- "id": "ep02",
- "title": "The Coin That Refused to Fall",
- "series": "pip-benchlands",
- "duration": 60,
- "formats": [
-  "9:16"
- ],
- "premise": "A coin is spinning on the Plank Plains and will not fall; Pip tries to tip it and discovers why spinning things resist, just before the Giant's footstep topples a still coin.",
- "principle": {
-  "name": "gyroscopic precession",
-  "fact": "A spinning object resists tipping; a push on it makes its axis turn sideways (precession) instead of falling over, and the slower it spins the faster it wobbles."
- },
- "hook": {
-  "type": "strange-object",
-  "t": 0.5,
-  "visual": "A coin stands upright on the floor, spinning with a rising whirr while a giant finger-shadow withdraws."
- },
- "cast": [
-  "pip"
- ],
- "locations": [
-  "plank-plains"
- ],
- "props": {
-  "uses": [
-   "coin"
+  "id": "ep02",
+  "title": "The Coin That Refused to Fall",
+  "series": "pip-benchlands",
+  "duration": 60,
+  "formats": [
+    "9:16"
   ],
-  "introduces": [],
-  "callbacks": []
- },
- "unresolved": [
-  "A second ring appears: the coffee ring from EP01 was not the only one."
- ],
- "beats": [
-  {
-   "id": "b1",
-   "kind": "hook",
-   "t0": 0,
-   "t1": 3,
-   "summary": "A coin spins upright and will not fall."
+  "premise": "A coin is spinning on the Plank Plains and will not fall; Pip tries to tip it and discovers why spinning things resist, just before the Giant's footstep topples a still coin.",
+  "principle": {
+    "name": "gyroscopic precession",
+    "fact": "A spinning object resists tipping; a push on it makes its axis turn sideways (precession) instead of falling over, and the slower it spins the faster it wobbles."
   },
-  {
-   "id": "b2",
-   "kind": "problem",
-   "t0": 3,
-   "t1": 11,
-   "summary": "Pip pushes the coin; it turns sideways instead of tipping."
+  "hook": {
+    "type": "strange-object",
+    "t": 0.5,
+    "visual": "A coin stands upright on the floor, spinning with a rising whirr while a giant finger-shadow withdraws."
   },
-  {
-   "id": "b3",
-   "kind": "investigate",
-   "t0": 11,
-   "t1": 22,
-   "summary": "Narrator names gyroscopic precession."
+  "cast": [
+    "pip"
+  ],
+  "locations": [
+    "plank-plains"
+  ],
+  "props": {
+    "uses": [
+      "coin"
+    ],
+    "introduces": [],
+    "callbacks": []
   },
-  {
-   "id": "b4",
-   "kind": "complication",
-   "t0": 22,
-   "t1": 34,
-   "summary": "A footstep topples the still coin; the spinning one holds."
+  "unresolved": [
+    "A second ring appears: the coffee ring from EP01 was not the only one."
+  ],
+  "beats": [
+    {
+      "id": "b1",
+      "kind": "hook",
+      "t0": 0,
+      "t1": 3,
+      "summary": "A coin spins upright and will not fall."
+    },
+    {
+      "id": "b2",
+      "kind": "problem",
+      "t0": 3,
+      "t1": 11,
+      "summary": "Pip pushes the coin; it turns sideways instead of tipping."
+    },
+    {
+      "id": "b3",
+      "kind": "investigate",
+      "t0": 11,
+      "t1": 22,
+      "summary": "Narrator names gyroscopic precession."
+    },
+    {
+      "id": "b4",
+      "kind": "complication",
+      "t0": 22,
+      "t1": 34,
+      "summary": "A footstep topples the still coin; the spinning one holds."
+    },
+    {
+      "id": "b5",
+      "kind": "payoff",
+      "t0": 34,
+      "t1": 50,
+      "summary": "The coin slows, wobbles faster and rattles flat."
+    },
+    {
+      "id": "b6",
+      "kind": "twist",
+      "t0": 50,
+      "t1": 56,
+      "summary": "Under the coin: a ring mark."
+    },
+    {
+      "id": "b7",
+      "kind": "finale",
+      "t0": 56,
+      "t1": 60,
+      "summary": "Pip counts: two rings."
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "who": "pip",
+      "t": 1.4,
+      "text": "[surprise 0.8]Whoa! [excited 0.7]A coin that *won't* fall?",
+      "emotion": "surprise",
+      "intensity": 0.9
+    },
+    {
+      "id": "l02",
+      "who": "pip",
+      "t": 5.12,
+      "text": "[warm 0.7]Hmm. [suspense 0.6]Let me tip it over.",
+      "emotion": "warm",
+      "intensity": 0.7,
+      "dur": 1.27
+    },
+    {
+      "id": "l03",
+      "who": "pip",
+      "t": 8,
+      "text": "[urgent 0.7]Oof! [surprise 0.7]It pushed *sideways?*",
+      "emotion": "surprise",
+      "intensity": 0.9
+    },
+    {
+      "id": "l04",
+      "who": "narrator",
+      "t": 11.6,
+      "text": "[warm 0.8]Gyroscopic precession. [pause 0.25] Push a spinning thing, and it won't tip toward you... [pause 0.2] it turns sideways instead. [pause 0.2] Spin makes it stubborn.",
+      "emotion": "warm",
+      "intensity": 0.8,
+      "dur": 9.36
+    },
+    {
+      "id": "l05",
+      "who": "pip",
+      "t": 23,
+      "text": "[excited 0.8]Spinning makes things *stable!*",
+      "emotion": "excited",
+      "intensity": 0.9
+    },
+    {
+      "id": "l06",
+      "who": "pip",
+      "t": 26.36,
+      "text": "[whisper 0.8]Watch the other coin...",
+      "emotion": "suspense",
+      "intensity": 0.8,
+      "dur": 1.02
+    },
+    {
+      "id": "l07",
+      "who": "pip",
+      "t": 28.6,
+      "text": "[surprise 1]*Timber!* [excited 0.8]The still one fell... the spinning one *didn't!*",
+      "emotion": "surprise",
+      "intensity": 0.9,
+      "dur": 3.8
+    },
+    {
+      "id": "l08",
+      "who": "narrator",
+      "t": 32.8,
+      "text": "[warm 0.8]Spin stores angular momentum. [pause 0.2] The faster the spin... the harder it is to tip.",
+      "emotion": "warm",
+      "intensity": 0.8,
+      "dur": 5.15
+    },
+    {
+      "id": "l09",
+      "who": "pip",
+      "t": 41,
+      "text": "[suspense 0.9]It's slowing down... [suspense 1]wobbling faster... and faster...",
+      "emotion": "suspense",
+      "intensity": 0.9,
+      "dur": 2.75
+    },
+    {
+      "id": "l10",
+      "who": "pip",
+      "t": 45,
+      "text": "[urgent 0.8]Uh-oh... [dramatic 0.8]*RATTLE!*",
+      "emotion": "urgent",
+      "intensity": 1
+    },
+    {
+      "id": "l11",
+      "who": "pip",
+      "t": 48.6,
+      "text": "[laugh 0.7]Ha! [excited 0.8]Gotcha! *Not* afraid!",
+      "emotion": "excited",
+      "intensity": 0.9
+    },
+    {
+      "id": "l12",
+      "who": "narrator",
+      "t": 52.2,
+      "text": "[sad 0.5]But look... [suspense 0.7]under the coin... a ring.",
+      "emotion": "suspense",
+      "intensity": 0.6,
+      "dur": 2.71
+    },
+    {
+      "id": "l13",
+      "who": "pip",
+      "t": 55.8,
+      "text": "[whisper 0.9]Another ring... [suspense 0.9]that makes *two.*",
+      "emotion": "suspense",
+      "intensity": 0.9,
+      "dur": 2.1
+    }
+  ],
+  "cues": [
+    {
+      "type": "whirr",
+      "t": 0,
+      "gain": 0.5
+    },
+    {
+      "type": "whirr",
+      "t": 9.5,
+      "gain": 0.25
+    },
+    {
+      "type": "thump",
+      "t": 6.9,
+      "gain": 0.5
+    },
+    {
+      "type": "whirr",
+      "t": 18,
+      "gain": 0.2
+    },
+    {
+      "type": "thump",
+      "t": 27,
+      "gain": 1
+    },
+    {
+      "type": "crack",
+      "t": 27.45,
+      "gain": 0.8
+    },
+    {
+      "type": "whirr",
+      "t": 40.5,
+      "gain": 0.9
+    },
+    {
+      "type": "rattle",
+      "t": 46.2,
+      "gain": 0.9
+    },
+    {
+      "type": "thump",
+      "t": 47.2,
+      "gain": 0.8
+    },
+    {
+      "type": "plink",
+      "t": 49.2
+    },
+    {
+      "type": "shimmer",
+      "t": 52.8,
+      "gain": 0.8
+    },
+    {
+      "type": "ding",
+      "t": 56.3,
+      "gain": 0.7
+    }
+  ],
+  "music": {
+    "mood": "curious",
+    "bpm": 104,
+    "seed": 22
   },
-  {
-   "id": "b5",
-   "kind": "payoff",
-   "t0": 34,
-   "t1": 50,
-   "summary": "The coin slows, wobbles faster and rattles flat."
-  },
-  {
-   "id": "b6",
-   "kind": "twist",
-   "t0": 50,
-   "t1": 56,
-   "summary": "Under the coin: a ring mark."
-  },
-  {
-   "id": "b7",
-   "kind": "finale",
-   "t0": 56,
-   "t1": 60,
-   "summary": "Pip counts: two rings."
+  "voices": {
+    "pip": "af_heart",
+    "narrator": "bf_emma"
   }
- ],
- "lines": [
-  {
-   "id": "l01",
-   "who": "pip",
-   "t": 1.4,
-   "text": "[surprise 1]Whoa! [excited 0.8]A coin... that *won't* fall?",
-   "emotion": "surprise",
-   "intensity": 0.9,
-   "dur": 3.52
-  },
-  {
-   "id": "l02",
-   "who": "pip",
-   "t": 5.12,
-   "text": "[warm 0.7]Hmm. [suspense 0.6]Let me tip it over.",
-   "emotion": "warm",
-   "intensity": 0.7,
-   "dur": 1.66
-  },
-  {
-   "id": "l03",
-   "who": "pip",
-   "t": 8,
-   "text": "[urgent 0.8]Oof! [surprise 0.9]It pushed... *sideways?*",
-   "emotion": "surprise",
-   "intensity": 0.9,
-   "dur": 2.54
-  },
-  {
-   "id": "l04",
-   "who": "narrator",
-   "t": 11.6,
-   "text": "[warm 0.8]Gyroscopic precession. [pause 0.25] Push a spinning thing, and it won't tip toward you... [pause 0.2] it turns sideways instead. [pause 0.2] Spin makes it stubborn.",
-   "emotion": "warm",
-   "intensity": 0.8,
-   "dur": 7.63
-  },
-  {
-   "id": "l05",
-   "who": "pip",
-   "t": 23,
-   "text": "[excited 0.8]So spinning... [excited 1]makes things *stable!*",
-   "emotion": "excited",
-   "intensity": 0.9,
-   "dur": 3.16
-  },
-  {
-   "id": "l06",
-   "who": "pip",
-   "t": 26.36,
-   "text": "[whisper 0.8]Watch the other coin...",
-   "emotion": "suspense",
-   "intensity": 0.8,
-   "dur": 1.29
-  },
-  {
-   "id": "l07",
-   "who": "pip",
-   "t": 28.6,
-   "text": "[surprise 1]*Timber!* [excited 0.8]The still one fell... the spinning one *didn't!*",
-   "emotion": "surprise",
-   "intensity": 0.9,
-   "dur": 2.25
-  },
-  {
-   "id": "l08",
-   "who": "narrator",
-   "t": 32.8,
-   "text": "[warm 0.8]Spin stores angular momentum. [pause 0.2] The faster the spin... the harder it is to tip.",
-   "emotion": "warm",
-   "intensity": 0.8,
-   "dur": 4.06
-  },
-  {
-   "id": "l09",
-   "who": "pip",
-   "t": 41,
-   "text": "[suspense 0.9]It's slowing down... [suspense 1]wobbling faster... and faster...",
-   "emotion": "suspense",
-   "intensity": 0.9,
-   "dur": 3.29
-  },
-  {
-   "id": "l10",
-   "who": "pip",
-   "t": 45,
-   "text": "[urgent 1]Uh-oh... [dramatic 1]*RATTLE!*",
-   "emotion": "urgent",
-   "intensity": 1,
-   "dur": 2.85
-  },
-  {
-   "id": "l11",
-   "who": "pip",
-   "t": 48.6,
-   "text": "[laugh 0.8]Ha! [excited 1]Gotcha! I'm *not* afraid of you!",
-   "emotion": "excited",
-   "intensity": 0.9,
-   "dur": 2.27
-  },
-  {
-   "id": "l12",
-   "who": "narrator",
-   "t": 52.2,
-   "text": "[sad 0.5]But look... [suspense 0.7]under the coin... a ring.",
-   "emotion": "suspense",
-   "intensity": 0.6,
-   "dur": 2.58
-  },
-  {
-   "id": "l13",
-   "who": "pip",
-   "t": 55.8,
-   "text": "[whisper 0.9]Another ring... [suspense 0.9]that makes *two.*",
-   "emotion": "suspense",
-   "intensity": 0.9,
-   "dur": 2.64
-  }
- ],
- "cues": [
-  {
-   "type": "whirr",
-   "t": 0,
-   "gain": 0.5
-  },
-  {
-   "type": "whirr",
-   "t": 9.5,
-   "gain": 0.25
-  },
-  {
-   "type": "thump",
-   "t": 6.9,
-   "gain": 0.5
-  },
-  {
-   "type": "whirr",
-   "t": 18,
-   "gain": 0.2
-  },
-  {
-   "type": "thump",
-   "t": 27,
-   "gain": 1
-  },
-  {
-   "type": "crack",
-   "t": 27.45,
-   "gain": 0.8
-  },
-  {
-   "type": "whirr",
-   "t": 40.5,
-   "gain": 0.9
-  },
-  {
-   "type": "rattle",
-   "t": 46.2,
-   "gain": 0.9
-  },
-  {
-   "type": "thump",
-   "t": 47.2,
-   "gain": 0.8
-  },
-  {
-   "type": "plink",
-   "t": 49.2
-  },
-  {
-   "type": "shimmer",
-   "t": 52.8,
-   "gain": 0.8
-  },
-  {
-   "type": "ding",
-   "t": 56.3,
-   "gain": 0.7
-  }
- ],
- "music": {
-  "mood": "curious",
-  "bpm": 104,
-  "seed": 22
- },
- "voices": {
-  "pip": "af_heart",
-  "narrator": "bf_emma"
- }
 }

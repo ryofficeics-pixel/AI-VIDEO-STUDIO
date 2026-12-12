@@ -106,7 +106,7 @@
    "text": "[surprise 1]A *hole* at the top!",
    "emotion": "surprise",
    "intensity": 1,
-   "dur": 1.64
+   "dur": 1.37
   },
   {
    "id": "l02",
@@ -115,7 +115,7 @@
    "text": "[urgent 0.8]There's the missing piece... [excited 0.8]the keystone!",
    "emotion": "urgent",
    "intensity": 0.85,
-   "dur": 3.23
+   "dur": 2.69
   },
   {
    "id": "l03",
@@ -124,7 +124,7 @@
    "text": "[warm 0.8]Arch compression. [pause 0.25] An arch turns weight into a squeeze, pressing every stone into its neighbour.",
    "emotion": "warm",
    "intensity": 0.8,
-   "dur": 4.02
+   "dur": 5.76
   },
   {
    "id": "l04",
@@ -133,7 +133,7 @@
    "text": "[suspense 0.9]Lower... lower... [whisper 0.8]gently.",
    "emotion": "suspense",
    "intensity": 0.9,
-   "dur": 2.35
+   "dur": 2.71
   },
   {
    "id": "l05",
@@ -142,7 +142,7 @@
    "text": "[excited 0.9]Now... pull the scaffold!",
    "emotion": "excited",
    "intensity": 0.9,
-   "dur": 0.62
+   "dur": 1.51
   },
   {
    "id": "l06",
@@ -151,7 +151,7 @@
    "text": "[suspense 0.9]Please... [whisper 0.8]hold.",
    "emotion": "suspense",
    "intensity": 0.9,
-   "dur": 1.74
+   "dur": 1.32
   },
   {
    "id": "l07",
@@ -160,7 +160,7 @@
    "text": "[surprise 1]It's *standing!*",
    "emotion": "surprise",
    "intensity": 1,
-   "dur": 0.74
+   "dur": 1.9
   },
   {
    "id": "l08",
@@ -169,7 +169,7 @@
    "text": "[excited 0.9]Let's cross!",
    "emotion": "excited",
    "intensity": 0.9,
-   "dur": 0.92
+   "dur": 1.8
   },
   {
    "id": "l09",
@@ -178,7 +178,7 @@
    "text": "[dramatic 0.8]The harder the load pushes down, the harder the stones squeeze together.",
    "emotion": "dramatic",
    "intensity": 0.8,
-   "dur": 4.69
+   "dur": 4.42
   },
   {
    "id": "l10",
@@ -187,7 +187,7 @@
    "text": "[laugh 0.8]Ha ha! Not one stone moved!",
    "emotion": "laugh",
    "intensity": 0.9,
-   "dur": 2.72
+   "dur": 2.47
   },
   {
    "id": "l11",
@@ -196,7 +196,7 @@
    "text": "[surprise 0.9]Wait... [whisper 0.8]a ninth ring.",
    "emotion": "surprise",
    "intensity": 0.9,
-   "dur": 3.14
+   "dur": 2.74
   },
   {
    "id": "l12",
@@ -205,7 +205,7 @@
    "text": "[suspense 0.9]Pull the keystone... [whisper 0.9]and it all comes down.",
    "emotion": "suspense",
    "intensity": 0.9,
-   "dur": 2.08
+   "dur": 2.98
   }
  ],
  "cues": [

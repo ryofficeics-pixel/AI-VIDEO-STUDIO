@@ -105,7 +105,7 @@
    "text": "[surprise 1]They're moving! [whisper 0.8]The dust is... *alive?*",
    "emotion": "surprise",
    "intensity": 1,
-   "dur": 2.49
+   "dur": 3.21
   },
   {
    "id": "l02",
@@ -114,7 +114,7 @@
    "text": "[suspense 0.8]Every needle turns... [excited 0.8]and follows my magnet!",
    "emotion": "suspense",
    "intensity": 0.85,
-   "dur": 2.11
+   "dur": 3.89
   },
   {
    "id": "l03",
@@ -123,7 +123,7 @@
    "text": "[excited 0.9]Come on, little worms... *crawl!*",
    "emotion": "excited",
    "intensity": 0.9,
-   "dur": 1.16
+   "dur": 1.74
   },
   {
    "id": "l04",
@@ -132,7 +132,7 @@
    "text": "[warm 0.8]Magnetic field lines. [pause 0.25] Each speck of iron becomes a tiny compass, and lines up with the invisible field.",
    "emotion": "warm",
    "intensity": 0.8,
-   "dur": 4.31
+   "dur": 5.97
   },
   {
    "id": "l05",
@@ -141,7 +141,7 @@
    "text": "[surprise 1]So the pattern... [excited 1]*is* the field!",
    "emotion": "surprise",
    "intensity": 1,
-   "dur": 3.85
+   "dur": 3.31
   },
   {
    "id": "l06",
@@ -150,7 +150,7 @@
    "text": "[suspense 0.8]An invisible road... [warm 0.9]made visible.",
    "emotion": "suspense",
    "intensity": 0.8,
-   "dur": 2.55
+   "dur": 2.16
   },
   {
    "id": "l07",
@@ -159,7 +159,7 @@
    "text": "[excited 0.9]Let's walk it!",
    "emotion": "excited",
    "intensity": 0.9,
-   "dur": 1.42
+   "dur": 1.15
   },
   {
    "id": "l08",
@@ -168,7 +168,7 @@
    "text": "[dramatic 0.8]Out of the north... around... and into the south.",
    "emotion": "dramatic",
    "intensity": 0.85,
-   "dur": 1.89
+   "dur": 3.44
   },
   {
    "id": "l09",
@@ -177,7 +177,7 @@
    "text": "[surprise 1]It leads to the *centre!*",
    "emotion": "surprise",
    "intensity": 1,
-   "dur": 2.33
+   "dur": 2.06
   },
   {
    "id": "l10",
@@ -186,7 +186,7 @@
    "text": "[dramatic 0.8]Field lines never cross. They only loop back to the magnet.",
    "emotion": "dramatic",
    "intensity": 0.8,
-   "dur": 1.53
+   "dur": 3.16
   },
   {
    "id": "l11",
@@ -195,7 +195,7 @@
    "text": "[surprise 0.9]And look... [whisper 0.8]a seventh ring.",
    "emotion": "surprise",
    "intensity": 0.9,
-   "dur": 2.79
+   "dur": 2.51
   },
   {
    "id": "l12",
@@ -204,7 +204,7 @@
    "text": "[suspense 0.9]Seven rings... [whisper 0.8]what do they spell?",
    "emotion": "suspense",
    "intensity": 0.9,
-   "dur": 3.03
+   "dur": 2.59
   }
  ],
  "cues": [

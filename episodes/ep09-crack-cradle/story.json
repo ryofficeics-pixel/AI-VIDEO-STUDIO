@@ -104,7 +104,7 @@
    "text": "[suspense 0.8]Two in... [surprise 1]*two out?!*",
    "emotion": "suspense",
    "intensity": 0.9,
-   "dur": 2.14
+   "dur": 1.78
   },
   {
    "id": "l02",
@@ -113,7 +113,7 @@
    "text": "[whisper 0.9]The middle ones didn't even *move.*",
    "emotion": "whisper",
    "intensity": 0.9,
-   "dur": 2.4
+   "dur": 2.13
   },
   {
    "id": "l03",
@@ -122,7 +122,7 @@
    "text": "[warm 0.8]Conservation of momentum. [pause 0.25] Whatever motion goes in, comes out the other side.",
    "emotion": "warm",
    "intensity": 0.8,
-   "dur": 4.04
+   "dur": 4.98
   },
   {
    "id": "l04",
@@ -131,7 +131,7 @@
    "text": "[excited 0.9]So the *number* matters!",
    "emotion": "excited",
    "intensity": 0.9,
-   "dur": 0.95
+   "dur": 2.61
   },
   {
    "id": "l05",
@@ -140,7 +140,7 @@
    "text": "[suspense 0.8]Three balls... [urgent 0.8]watch carefully.",
    "emotion": "suspense",
    "intensity": 0.8,
-   "dur": 2.37
+   "dur": 2.07
   },
   {
    "id": "l06",
@@ -149,7 +149,7 @@
    "text": "[surprise 1]Three out!",
    "emotion": "surprise",
    "intensity": 1,
-   "dur": 1.11
+   "dur": 1.02
   },
   {
    "id": "l07",
@@ -158,7 +158,7 @@
    "text": "[warm 0.8]The same push in, the same push out. A little is lost to heat and sound.",
    "emotion": "warm",
    "intensity": 0.8,
-   "dur": 1.2
+   "dur": 4.26
   },
   {
    "id": "l08",
@@ -167,7 +167,7 @@
    "text": "[excited 0.8]Now just... *one!*",
    "emotion": "excited",
    "intensity": 0.85,
-   "dur": 1.73
+   "dur": 2.47
   },
   {
    "id": "l09",
@@ -176,7 +176,7 @@
    "text": "[laugh 0.8]Ha ha! One in, one out!",
    "emotion": "laugh",
    "intensity": 0.9,
-   "dur": 2.31
+   "dur": 2.09
   },
   {
    "id": "l10",
@@ -185,7 +185,7 @@
    "text": "[dramatic 0.9]The clack is momentum changing hands.",
    "emotion": "dramatic",
    "intensity": 0.9,
-   "dur": 2.67
+   "dur": 3.7
   },
   {
    "id": "l11",
@@ -194,7 +194,7 @@
    "text": "[suspense 0.9]An eighth ring... [whisper 0.8]under the cradle.",
    "emotion": "suspense",
    "intensity": 0.9,
-   "dur": 2.22
+   "dur": 1.83
   },
   {
    "id": "l12",
@@ -203,7 +203,7 @@
    "text": "[warm 0.8]Eight... I'm so close.",
    "emotion": "warm",
    "intensity": 0.8,
-   "dur": 1.93
+   "dur": 1.66
   }
  ],
  "cues": [
