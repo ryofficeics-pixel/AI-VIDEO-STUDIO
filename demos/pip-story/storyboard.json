@@ -1,0 +1,18 @@
+{
+ "version": 1, "title": "Pip and Stage 101", "format": "portrait",
+ "direction": {
+  "concept": "Original blocky-game fable. Rule of three escalation: climb → fail → friend → twist. Emotional beat = the helping hand; comedic beat = Stage 101.",
+  "style": "neonpop", "transitions": ["push-left", "zoom", "whip-left", "cover-right", "wipe-up", "blur", "fade-up"],
+  "music": { "mood": "cinematic", "bpm": 100, "seed": 5 }, "voice": "af_heart", "speed": 0.97
+ },
+ "scenes": [
+  { "id": "s1", "kind": "title", "kicker": "A tiny blocky story", "title": "Pip and *Stage 101*", "narration": "Stage one hundred. Nobody had ever reached it. Until a tiny player named Pip decided to try.", "minDuration": 5.5 },
+  { "id": "s2", "kind": "custom", "module": "scenes/pip.js", "scene": "tower", "narration": "Pip's goal was simple. Climb a hundred platforms, above a sea of burning lava.", "minDuration": 8 },
+  { "id": "s3", "kind": "custom", "module": "scenes/pip.js", "scene": "falls", "narration": "Jump. Wobble. Splash. Pip fell once. Twice. Ninety nine times. And every time, back to the start.", "minDuration": 11.5 },
+  { "id": "s4", "kind": "statement", "kicker": "Fall number 99", "lines": ["One more *try.*", "Always one more."], "narration": "But Pip never quit. One more try. Always, one more.", "minDuration": 5 },
+  { "id": "s5", "kind": "custom", "module": "scenes/pip.js", "scene": "helper", "narration": "Then a stranger appeared. No words. Just a hand, reaching down.", "minDuration": 9.5 },
+  { "id": "s6", "kind": "custom", "module": "scenes/pip.js", "scene": "climb", "narration": "Together, they climbed. Higher than Pip had ever been. Ninety seven. Ninety eight. Ninety nine.", "minDuration": 8.5 },
+  { "id": "s7", "kind": "custom", "module": "scenes/pip.js", "scene": "door", "narration": "The golden door opened. And there it was. A sign. Stage one hundred and one. Pip just smiled, and kept jumping.", "minDuration": 10.5 },
+  { "id": "s8", "kind": "outro", "kicker": "Follow for more stories", "title": "The real prize? *A friend.*", "tagline": "Every hero needs a hand", "narration": "Because the real prize isn't the top. It's the friend who helps you get there.", "minDuration": 5 }
+ ]
+}

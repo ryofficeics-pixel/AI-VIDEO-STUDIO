@@ -2,7 +2,7 @@
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync, copyFileSync } from 'node:fs';
 import { join, resolve, dirname, basename } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { validate } from './storyboard.js';
 import { compile, planTiming } from './compile.js';
 import { voice, mix } from './audio.js';
@@ -35,7 +35,7 @@ function analyze(proj) {
   out.ocr_available = hasOcr; writeFileSync(join(proj, 'analysis.json'), JSON.stringify(out, null, 1)); log(`analyzed ${files.length} image(s) → analysis.json (ocr: ${hasOcr})`); return out;
 }
 
-function build(proj, { noVoice } = {}) {
+async function build(proj, { noVoice } = {}) {
   const sb = J(join(proj, 'storyboard.json')); const an = existsSync(join(proj, 'analysis.json')) ? J(join(proj, 'analysis.json')) : analyze(proj);
   const v = validate(sb, proj, an.images); v.warnings.forEach((w) => log('warn:', w));
   if (!v.ok) { console.error(v.errors.join('\n')); process.exit(2); }
@@ -43,7 +43,8 @@ function build(proj, { noVoice } = {}) {
   const t0 = Date.now(); const tts = noVoice && existsSync(join(proj, 'build/tts/tts_manifest.json')) ? J(join(proj, 'build/tts/tts_manifest.json')) : voice(proj, sb);
   log(`voice ${((Date.now() - t0) / 1000).toFixed(1)}s`);
   const timing = planTiming(sb, tts); const imageDims = {}; for (const s of sb.scenes) if (s.image) imageDims[s.image] = dims(join(proj, s.image));
-  const { html, cues } = compile(sb, timing, proj, { imageDims });
+  const modules = {}; for (const s of sb.scenes) if (s.kind === 'custom') modules[s.id] = (await import(pathToFileURL(join(proj, s.module)).href)).default[s.scene];
+  const { html, cues } = compile(sb, timing, proj, { imageDims, modules });
   writeFileSync(join(proj, 'composition.html'), html); writeFileSync(join(proj, 'build/timing.json'), JSON.stringify({ timing, cues }, null, 1));
   const wav = mix(proj, sb, timing, cues, tts); log(`composition + audio ready, ${timing.total}s →`, wav); return { sb, timing };
 }
@@ -72,9 +73,9 @@ switch (cmd) {
   case 'new': { const p = resolve(projArg); mkdirSync(join(p, 'assets'), { recursive: true }); writeFileSync(join(p, 'project.json'), JSON.stringify({ name: basename(p), format: flag('format', 'landscape'), duration: +flag('duration', 45), brief: '' }, null, 1)); log('created', p); break; }
   case 'analyze': analyze(resolve(projArg)); break;
   case 'voice': { const p = resolve(projArg); voice(p, J(join(p, 'storyboard.json'))); break; }
-  case 'build': build(resolve(projArg), { noVoice: !!flag('no-voice') }); break;
+  case 'build': await build(resolve(projArg), { noVoice: !!flag('no-voice') }); break;
   case 'render': render(resolve(projArg), { quality: flag('quality', 'standard'), scene: flag('scene') }); break;
   case 'qa': { const p = resolve(projArg); const sb = J(join(p, 'storyboard.json')); const [W, H] = FORMATS[sb.format]; const { timing } = J(join(p, 'build/timing.json')); const r = qa(join(p, 'build/out/video.mp4'), { size: `${W}x${H}`, duration: timing.total }); writeFileSync(join(p, 'build/qa.json'), JSON.stringify(r, null, 1)); console.log(JSON.stringify(r, null, 1)); process.exit(r.pass ? 0 : 5); }
-  case 'make': { const p = resolve(projArg); if (!existsSync(join(p, 'storyboard.json'))) { console.error('no storyboard.json — author it (see AGENTS.md) or run the director'); process.exit(1); } build(p); render(p, { quality: flag('quality', 'standard') }); run(process.execPath, [fileURLToPath(import.meta.url), 'qa', p], { inherit: true }); break; }
+  case 'make': { const p = resolve(projArg); if (!existsSync(join(p, 'storyboard.json'))) { console.error('no storyboard.json — author it (see AGENTS.md) or run the director'); process.exit(1); } await build(p); render(p, { quality: flag('quality', 'standard') }); run(process.execPath, [fileURLToPath(import.meta.url), 'qa', p], { inherit: true }); break; }
   default: console.log('studio <doctor|new|analyze|voice|build|render|qa|make> <project> [--quality draft|standard|high] [--scene id]');
 }

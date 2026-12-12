@@ -62,6 +62,11 @@ export function compile(sb, timing, projDir, opts = {}) {
       cues.push({ t: T.start + 0.15, type: s.kind === 'outro' ? 'shimmer' : 'impact', gain: 0.9 });
     }
 
+    if (s.kind === 'custom') {
+      const r = opts.modules[id]({ id, q, W, H, nar, dur: T.dur, narr: T.narr, start: T.start, st });
+      body.push(r.html); tl.push(...(r.tl || [])); (r.js || []).forEach((x) => js.push(x)); (r.cues || []).forEach((c) => cues.push({ ...c, t: T.start + c.t }));
+    }
+
     if (s.kind === 'statement') {
       const lines = s.lines || [];
       body.push(`<div class="center stmt">${s.kicker ? `<div class="kicker" id="${id}k">${esc(s.kicker)}</div>` : ''}${lines.map((l, k) => `<div class="ln" id="${id}l${k}" data-split="words" style="font-size:${Math.round((portrait ? 128 : 118) * u)}px">${rich(l)}</div>`).join('')}</div>`);
@@ -163,6 +168,16 @@ em{font-style:normal;color:var(--accent)}
 .caps{position:absolute;left:0;right:0;height:${Math.round(capSize * 2.6)}px;display:flex;justify-content:center}
 .cap{position:absolute;top:0;font-family:'${st.display}',sans-serif;font-weight:900;font-size:${capSize}px;line-height:1.08;text-align:center;color:#fff;max-width:${Math.round(W * 0.86)}px;padding:${Math.round(capSize * 0.28)}px ${Math.round(capSize * 0.5)}px;border-radius:${Math.round(capSize * 0.55)}px;background:rgba(8,6,28,.72);backdrop-filter:blur(8px);text-shadow:0 3px 0 rgba(0,0,0,.35);text-wrap:balance}
 .cap em{color:var(--accent)}
+.pos{position:absolute;width:110px;height:320px}.bx{position:relative;width:110px;height:320px}.bx .p{position:absolute;box-sizing:border-box;border:4px solid rgba(0,0,0,.28)}
+.bx .hd{left:10px;top:0;width:90px;height:90px;background:#f5c542;border-radius:16px}.bx .hd:before{content:"";position:absolute;left:20px;top:32px;width:12px;height:14px;background:#111;border-radius:50%;box-shadow:34px 0 0 #111}.bx .hd:after{content:"";position:absolute;left:26px;top:56px;width:30px;height:10px;border-bottom:5px solid #111;border-radius:0 0 30px 30px}
+.bx .tr{left:0;top:90px;width:110px;height:120px;background:var(--t);border-radius:10px}.bx .ar{top:92px;width:34px;height:120px;background:#f5c542;border-radius:10px;transform-origin:50% 12px}.bx .al{left:-38px}.bx .arr{left:114px}
+.bx .lg{top:206px;width:52px;height:114px;background:var(--l);border-radius:8px;transform-origin:50% 8px}.bx .ll{left:2px}.bx .lr{left:56px}
+.pf{position:absolute;height:46px;border-radius:10px;background:linear-gradient(var(--c) 0 36%,color-mix(in srgb,var(--c) 50%,#000) 36%);box-shadow:0 14px 0 rgba(0,0,0,.28),inset 0 -4px 0 rgba(0,0,0,.2)}
+.hud{position:absolute;left:50%;top:150px;transform:translateX(-50%);padding:18px 44px;border-radius:99px;background:rgba(8,6,28,.7);font-weight:900;font-size:64px;letter-spacing:.04em;white-space:nowrap;border:4px solid var(--accent)}.hud b{color:var(--accent)}
+.lava{position:absolute;left:-60px;right:-60px;height:700px;background:linear-gradient(#ffb02e,#ff6a1a 12%,#e0262f 45%,#7a0f2e)}.lava:before{content:"";position:absolute;left:0;right:0;top:-34px;height:60px;background:radial-gradient(circle at 40px 50px,#ffb02e 38px,transparent 40px) 0 0/80px 60px repeat-x}
+.cloud{position:absolute;height:70px;border-radius:99px;background:rgba(255,255,255,.14)}
+.sign{position:absolute;padding:26px 48px;background:repeating-linear-gradient(-45deg,#ffd23f 0 34px,#1b1530 34px 68px);border:8px solid #fff;border-radius:18px;text-align:center}.sign span{display:block;background:#1b1530;color:#ffd23f;font-weight:900;font-size:110px;line-height:1;padding:12px 30px;border-radius:10px}
+
 </style></head>
 <body>
 <div id="seq" data-sequence>

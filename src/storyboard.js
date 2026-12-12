@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { STYLES, FORMATS } from './styles.js';
-const KINDS = ['title', 'screenshot', 'product', 'statement', 'steps', 'diagram', 'stat', 'outro'];
+const KINDS = ['title', 'screenshot', 'product', 'statement', 'steps', 'diagram', 'stat', 'outro', 'custom'];
 const inBox = (b) => Array.isArray(b) && b.length === 4 && b.every((v) => v >= 0 && v <= 1) && b[0] + b[2] <= 1.001 && b[1] + b[3] <= 1.001 && b[2] > 0 && b[3] > 0;
 export function validate(sb, dir, ocr = null) {
   const errors = [], warnings = [], ids = new Set();

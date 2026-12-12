@@ -5,3 +5,4 @@
 - Pipeline CLI: analyze, voice, build, render, qa, make. Scene kinds: title, screenshot, statement, stat, outro.
 - First video: roblox-trending (portrait, 58 s). QA gate passes.
 - Not yet: web UI, heuristic director, product/steps/diagram scene kinds, demos A/B/C, install scripts.
+- Custom (director-authored) scene kind; demo `demos/pip-story` (62 s original story, QA pass, 84 s render, 318 MB peak).
