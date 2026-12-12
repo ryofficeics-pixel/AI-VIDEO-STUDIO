@@ -41,6 +41,7 @@ export function startEpisode(T, { story, timing, ep }) {
     for (const { s, m } of meshes) { const q = at(s, t); m.position.set(q.x, q.y0 + s.h / 2, q.z); if (q.ry) m.rotation.y = q.ry; m.visible = q.visible !== false; }
     const st = ep.pip(t); pip.root.position.set(st.x, st.y, st.z); pip.root.rotation.set(st.rx || 0, st.ry || 0, 0); pip.setFace(ep.mood ? ep.mood(t) : mood(t)); actPip(pip, st, t);
     if (extra) extra.update(t, st);
+    if (ep.dim) { const d = ep.dim(t); key.intensity = (ep.keyIntensity ?? 3.4) * d; hemi.intensity = (ep.hemi ?? 1.0) * d; sc.background.set(bg).multiplyScalar(0.12 + 0.88 * d); sc.fog.color.copy(sc.background); }
     const c = camAt(t), shk = ep.shake ? ep.shake(t) : 0;
     cam.fov = c.f; cam.updateProjectionMatrix(); cam.position.set(c.p[0] + Math.sin(t * 91) * shk * 0.5, c.p[1] + Math.cos(t * 83) * shk * 0.5, c.p[2]); cam.lookAt(c.l[0], c.l[1], c.l[2]);
     world.userData.update(t); r.render(sc, cam);
