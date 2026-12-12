@@ -8,7 +8,7 @@ import { createPip } from '../../src/world/pip.js';
 const W = 2048, H = 1280;
 const r = new T.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true });
 r.setSize(W, H, false); r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap;
-r.toneMapping = T.ACESFilmicToneMapping; r.setScissorTest(true);
+r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.0; r.setScissorTest(true);
 const s = new T.Scene(); s.background = new T.Color('#F4EBD8');
 const key = new T.DirectionalLight('#FFE7BF', 3.2); key.position.set(3, 5, 4); key.castShadow = true; key.shadow.mapSize.set(2048, 2048);
 Object.assign(key.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6 }); key.shadow.radius = 4; s.add(key);

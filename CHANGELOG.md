@@ -7,3 +7,4 @@
 - Not yet: web UI, heuristic director, product/steps/diagram scene kinds, demos A/B/C, install scripts.
 - Custom (director-authored) scene kind; demo `demos/pip-story` (62 s original story, QA pass, 84 s render, 318 MB peak).
 - 3D foundation: `three` dependency, `src/world/pip.js` (Pixel Pip procedural rig), `demos/pip-turnaround`; docs: UNIVERSE_BIBLE, characters/, DECISION_LOG, PROJECT_STATUS. Episode length now 60 s. MICRO BUILD cast retired.
+- Pip v0.2 (pale pink, girl, cuter). `src/world/benchlands.js` + `anim.js`; `demos/benchlands-intro` (10 s 3D universe intro, QA pass; render ≈50 s at 6 fps). Kokoro voices installed locally (models/ git-ignored).

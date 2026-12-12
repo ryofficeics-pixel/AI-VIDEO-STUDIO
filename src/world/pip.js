@@ -1,18 +1,18 @@
 // Pixel Pip — procedural hierarchical 3D rig (browser ES module, takes THREE as arg).
 // Identity lock lives in PIP (palette + proportions). Do not edit values without a canon version bump.
 export const PIP = Object.freeze({
-  version: '0.1-proposal',
-  height: 1.62, // body height in units, antenna excluded
+  version: '0.2-proposal',
+  height: 1.72, // body height in units, antenna excluded
   palette: {
-    body: '#2EC4B6', belly: '#BFF3EA', eye: '#FFFFFF', pupil: '#1B1F3B', outline: '#14213D',
-    scarf: '#FF4F81', scarfPixel: '#FFD23F', antennaTip: '#FFD23F', cheek: '#FF8FA3',
-    boots: '#3A3F6B', mouthIn: '#7A1F3D', tongue: '#FF7A93',
+    body: '#FFC0D4', belly: '#FFF1F6', eye: '#FFFFFF', pupil: '#3B2342', outline: '#7A3B66',
+    scarf: '#7FD8C8', scarfPixel: '#FFE27A', antennaTip: '#FFE27A', cheek: '#FF8FB0',
+    boots: '#9A86C9', mouthIn: '#B23A5E', tongue: '#FF8FA8',
   },
 });
 
 export function createPip(THREE) {
   const P = PIP.palette;
-  const std = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.6, metalness: 0, ...o });
+  const std = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.6, metalness: 0, emissive: c, emissiveIntensity: 0.14, ...o }); // soft self-light keeps pale pink from going muddy in shadow
   const outlineMat = new THREE.MeshBasicMaterial({ color: P.outline, side: THREE.BackSide });
   // part(): mesh + inverted-hull outline in one group, so scale/position apply to both
   function part(geo, mat, { outline = 1.07, scale = [1, 1, 1], pos = [0, 0, 0], cast = true } = {}) {
@@ -27,36 +27,40 @@ export function createPip(THREE) {
   const root = new THREE.Group(); root.name = 'pip';
   const hips = new THREE.Group(); hips.position.y = 0.34; root.add(hips);
   const torso = new THREE.Group(); hips.add(torso);
-  torso.add(part(cap(0.21, 0.16), std(P.body), { pos: [0, 0.2, 0] }));
+  torso.add(part(cap(0.19, 0.12), std(P.body), { pos: [0, 0.2, 0] }));
   torso.add(part(sph(0.17), std(P.belly), { outline: 0, scale: [1, 1.15, 0.5], pos: [0, 0.2, 0.15] }));
 
   // head (pivot at neck)
   const neck = new THREE.Group(); neck.position.y = 0.58; torso.add(neck);
   const head = new THREE.Group(); neck.add(head);
-  head.add(part(sph(0.5), std(P.body), { scale: [1, 0.88, 0.95], pos: [0, 0.34, 0] }));
+  head.add(part(sph(0.5), std(P.body), { scale: [1.1, 0.92, 1.0], pos: [0, 0.34, 0] }));
   const faceC = new THREE.Group(); faceC.position.set(0, 0.36, 0); head.add(faceC);
   const eyes = {};
   for (const [k, s] of [['L', -1], ['R', 1]]) {
-    const eye = new THREE.Group(); eye.position.set(s * 0.17, 0.03, 0.38); faceC.add(eye);
-    eye.add(part(sph(0.13), std(P.eye, { roughness: 0.2 }), { scale: [1, 1.2, 0.55], outline: 1.08 }));
-    const pupil = new THREE.Group(); pupil.position.z = 0.055; eye.add(pupil);
-    pupil.add(part(sph(0.075), std(P.pupil, { roughness: 0.15 }), { outline: 0, scale: [1, 1.15, 0.5] }));
-    const hl = new THREE.Mesh(sph(0.024), new THREE.MeshBasicMaterial({ color: '#fff' })); hl.position.set(0.03, 0.04, 0.045); pupil.add(hl);
-    const brow = part(cap(0.018, 0.1), std(P.outline), { outline: 0, cast: false }); brow.rotation.z = Math.PI / 2; 
-    const browG = new THREE.Group(); browG.position.set(s * 0.17, 0.2, 0.4); browG.add(brow); faceC.add(browG);
-    const cheek = new THREE.Mesh(new THREE.CircleGeometry(0.06, 20), new THREE.MeshBasicMaterial({ color: P.cheek, transparent: true, opacity: 0.8 }));
-    cheek.position.set(s * 0.29, -0.07, 0.355); cheek.rotation.y = s * 0.55; faceC.add(cheek);
+    const eye = new THREE.Group(); eye.position.set(s * 0.2, -0.02, 0.41); faceC.add(eye);
+    eye.add(part(sph(0.17), std(P.eye, { roughness: 0.2, emissiveIntensity: 0.5 }), { scale: [1, 1.15, 0.5], outline: 1.07 }));
+    const pupil = new THREE.Group(); pupil.position.z = 0.07; eye.add(pupil);
+    pupil.add(part(sph(0.11), std(P.pupil, { roughness: 0.15 }), { outline: 0, scale: [1, 1.12, 0.5] }));
+    const hl = new THREE.Mesh(sph(0.036), new THREE.MeshBasicMaterial({ color: '#fff' })); hl.position.set(0.035, 0.05, 0.05); pupil.add(hl);
+    const hl2 = new THREE.Mesh(sph(0.017), new THREE.MeshBasicMaterial({ color: '#fff' })); hl2.position.set(-0.04, -0.045, 0.05); pupil.add(hl2);
+    for (const [lx, ly, lr] of [[0.15, 0.11, 0.5], [0.17, 0.03, 0.05]]) { // eyelashes (outer corner)
+      const lash = new THREE.Mesh(cap(0.011, 0.05), new THREE.MeshBasicMaterial({ color: P.outline })); lash.position.set(s * lx, ly, 0.02); lash.rotation.z = -s * (1.1 + lr); eye.add(lash);
+    }
+    const brow = part(cap(0.014, 0.09), std(P.outline), { outline: 0, cast: false }); brow.rotation.z = Math.PI / 2; 
+    const browG = new THREE.Group(); browG.position.set(s * 0.2, 0.28, 0.43); browG.add(brow); faceC.add(browG);
+    const cheek = new THREE.Mesh(new THREE.CircleGeometry(0.08, 24), new THREE.MeshBasicMaterial({ color: P.cheek, transparent: true, opacity: 0.8 }));
+    cheek.position.set(s * 0.35, -0.1, 0.375); cheek.rotation.y = s * 0.75; cheek.scale.set(1.2, 0.8, 1); faceC.add(cheek);
     eyes[k] = { eye, pupil, browG, cheek, s };
   }
-  const mouth = new THREE.Group(); mouth.position.set(0, -0.1, 0.43); faceC.add(mouth);
-  const smile = new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.018, 8, 20, Math.PI), new THREE.MeshBasicMaterial({ color: P.outline }));
+  const mouth = new THREE.Group(); mouth.position.set(0, -0.14, 0.47); faceC.add(mouth);
+  const smile = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.014, 8, 20, Math.PI), new THREE.MeshBasicMaterial({ color: P.outline }));
   smile.rotation.z = Math.PI; mouth.add(smile);
   const open = new THREE.Group(); mouth.add(open);
-  open.add(new THREE.Mesh(sph(0.085), new THREE.MeshBasicMaterial({ color: P.mouthIn })));
+  open.add(new THREE.Mesh(sph(0.05), new THREE.MeshBasicMaterial({ color: P.mouthIn })));
   const tongue = new THREE.Mesh(sph(0.04), new THREE.MeshBasicMaterial({ color: P.tongue })); tongue.position.set(0, -0.035, 0.02); tongue.scale.set(1, 0.5, 0.6); open.add(tongue);
 
   // antenna with glowing pixel
-  const antenna = new THREE.Group(); antenna.position.set(0, 0.76, 0); head.add(antenna);
+  const antenna = new THREE.Group(); antenna.position.set(0, 0.78, 0); head.add(antenna);
   antenna.add(part(new THREE.CylinderGeometry(0.014, 0.02, 0.26, 8), std(P.outline), { outline: 0, pos: [0, 0.13, 0] }));
   const tipMat = new THREE.MeshStandardMaterial({ color: P.antennaTip, emissive: P.antennaTip, emissiveIntensity: 0.6, roughness: 0.4 });
   const tip = part(new THREE.BoxGeometry(0.11, 0.11, 0.11), tipMat, { outline: 1.12, pos: [0, 0.3, 0] }); tip.rotation.set(0.4, 0.6, 0); antenna.add(tip);
@@ -77,8 +81,8 @@ export function createPip(THREE) {
     g.add(part(cap(r, len), std(col), { pos: [0, -(len / 2 + r * 0.6), 0] }));
     return g;
   };
-  const armL = limb(-0.25, 0.42, 0.14, 0.055, P.body), armR = limb(0.25, 0.42, 0.14, 0.055, P.body);
-  for (const a of [armL, armR]) { a.add(part(sph(0.075), std(P.belly), { pos: [0, -0.26, 0] })); torso.add(a); }
+  const armL = limb(-0.23, 0.4, 0.11, 0.06, P.body), armR = limb(0.23, 0.4, 0.11, 0.06, P.body);
+  for (const a of [armL, armR]) { a.add(part(sph(0.08), std(P.belly), { pos: [0, -0.23, 0] })); torso.add(a); }
   armL.rotation.z = 0.25; armR.rotation.z = -0.25;
   const legL = limb(-0.1, 0, 0.1, 0.065, P.body), legR = limb(0.1, 0, 0.1, 0.065, P.body);
   for (const l of [legL, legR]) {
@@ -90,12 +94,12 @@ export function createPip(THREE) {
     smile.visible = face.open < 0.12;
     open.visible = !smile.visible;
     smile.scale.set(1, face.smile, 1);
-    open.scale.set(1.2 + face.smile * 0.35, 0.25 + face.open * 1.4, 0.6);
+    open.scale.set(1.0 + face.smile * 0.3, 0.25 + face.open * 1.4, 0.6);
     for (const k of ['L', 'R']) {
       const e = eyes[k];
       e.eye.scale.y = Math.max(0.05, face.eyeOpen);
       e.pupil.position.x = face.lookX * 0.05; e.pupil.position.y = face.lookY * 0.06;
-      e.browG.position.y = 0.2 + face.browY * 0.06;
+      e.browG.position.y = 0.28 + face.browY * 0.05;
       e.browG.rotation.z = -e.s * face.brow * 0.5; // +brow = worried (inner up); -brow = angry/determined
       e.cheek.material.opacity = 0.8 * face.blush;
     }
@@ -110,7 +114,7 @@ export function createPip(THREE) {
     worried: { open: 0, smile: -0.6, brow: 1.2, browY: 0.7, eyeOpen: 1, glow: 0.25, tipColor: '#FF8A5C' },
     determined: { open: 0, smile: 0.35, brow: -1.1, browY: -0.4, eyeOpen: 0.8, glow: 1, tipColor: '#7CFFCB' },
     sad: { open: 0, smile: -0.9, brow: 1.4, browY: 0.2, eyeOpen: 0.75, glow: 0.15, tipColor: '#7FA8FF' },
-    mischief: { open: 0.2, smile: 1, brow: -0.7, browY: 0.3, eyeOpen: 0.7, glow: 1, tipColor: '#FF4F81' },
+    mischief: { open: 0.2, smile: 1, brow: -0.7, browY: 0.3, eyeOpen: 0.7, glow: 1, tipColor: '#C77DFF' },
   };
   return {
     root, hips, torso, head, neck, armL, armR, legL, legR, antenna, scarf, tail, face, FACES,
