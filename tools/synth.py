@@ -65,6 +65,13 @@ def sfx(d):
     n = int(0.25*SR); t = np.arange(n)/SR; w('pop', np.sin(2*np.pi*(300+500*np.exp(-t*25))*t)*np.exp(-t*18))
     n = int(1.2*SR); t = np.arange(n)/SR; w('impact', (np.sin(2*np.pi*(40+120*np.exp(-t*8))*t)*np.exp(-t*3.5)+0.25*lp_fast(rng.standard_normal(n), 1500)*np.exp(-t*7)))
     n = int(1.6*SR); t = np.arange(n)/SR; s = sum(np.sin(2*np.pi*f*t) for f in (1318, 1760, 2093, 2637)); w('shimmer', s*np.exp(-t*2.2)*env(n, 0.05, 0.3))
+    n = int(3.0*SR); t = np.arange(n)/SR; f = 180*(1+2.4*(t/3.0)**3); ph = 2*np.pi*np.cumsum(f)/SR; w('whirr', (np.sin(ph)+0.4*np.sin(2*ph)+0.1*lp_fast(rng.standard_normal(n), 800))*env(n, 0.1, 0.25)*(0.5+0.5*np.sin(2*np.pi*(8+14*(t/3.0)**3)*t)))  # rising spin whirr w/ flutter
+    n = int(1.4*SR); t = np.arange(n)/SR; w('rattle', sum(np.exp(-((t-tk)**2)*0)*np.where(t>=tk, np.exp(-(t-tk)*220), 0)*np.sin(2*np.pi*(900+300*i%7)*(t-tk)) for i, tk in enumerate(np.cumsum(0.18*0.82**np.arange(30)))) if True else 0)  # decelerating chatter
+    n = int(0.9*SR); t = np.arange(n)/SR; w('thump', np.sin(2*np.pi*(55+60*np.exp(-t*20))*t)*np.exp(-t*7)+0.3*lp_fast(rng.standard_normal(n), 400)*np.exp(-t*14))
+    n = int(0.5*SR); t = np.arange(n)/SR; w('crack', lp_fast(rng.standard_normal(n), 9000)*np.exp(-t*70)+np.sin(2*np.pi*2400*t)*np.exp(-t*90)*0.5)
+    n = int(2.2*SR); t = np.arange(n)/SR; w('ding', sum(a*np.sin(2*np.pi*f*t)*np.exp(-t*d) for a, f, d in ((1, 880, 2.0), (0.6, 2217, 3.0), (0.35, 3950, 4.5))))
+    n = int(0.6*SR); t = np.arange(n)/SR; w('zap', lp_fast(rng.standard_normal(n), 6000)*np.exp(-t*30)*(0.5+0.5*np.sin(2*np.pi*90*t))+0.2*np.sin(2*np.pi*(1200-900*t)*t)*np.exp(-t*12))
+    n = int(0.35*SR); t = np.arange(n)/SR; w('plink', np.sin(2*np.pi*1568*t)*np.exp(-t*14)+0.4*np.sin(2*np.pi*3136*t)*np.exp(-t*20))
 if __name__ == '__main__':
     if sys.argv[1] == 'music': music(sys.argv[2], float(sys.argv[3]), sys.argv[4], float(sys.argv[5]), int(sys.argv[6]))
     else: sfx(sys.argv[2])

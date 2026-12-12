@@ -25,7 +25,7 @@ export function parseLine(line, cfg) {
   return segs.map((s) => resolve(s, cfg));
 }
 // *word* → WORD (engines read caps as stress)
-const emphasise = (t) => t.replace(/\*([^*]+)\*/g, (_, w) => w.toUpperCase());
+const emphasise = (t) => t.replace(/\*([^*]+)\*/g, (_, w) => (w.replace(/[^\p{L}]/gu, '').length >= 4 ? w.toUpperCase() : w)); // CAPS stress only on longer words (short ALL-CAPS interjections make Chatterbox babble)
 
 // preset interpolated by intensity: 0 → neutral, 1 → full preset (values between blend linearly)
 export function resolve(seg, cfg) {

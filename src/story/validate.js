@@ -2,7 +2,7 @@
 export const HOOK_TYPES = ['unexpected-event', 'strange-object', 'bold-claim', 'experiment-gone-wrong', 'impossible-problem', 'visual-surprise'];
 export const BEAT_ORDER = ['hook', 'problem', 'investigate', 'complication', 'payoff', 'twist', 'finale'];
 export const REQUIRED_BEATS = ['hook', 'problem', 'payoff', 'finale'];
-export const CUE_TYPES = ['whoosh', 'tick', 'pop', 'impact', 'shimmer'];
+export const CUE_TYPES = ['whoosh', 'tick', 'pop', 'impact', 'shimmer', 'whirr', 'rattle', 'thump', 'crack', 'ding', 'zap', 'plink'];
 const CAST = ['pip'];
 const OPENER = /^\s*(hi|hello|hey|welcome|greetings|good (morning|day)|today|in this|let me introduce|my name|i'?m pip|i am pip|this is)\b/i;
 import { cleanText } from './captions.js';

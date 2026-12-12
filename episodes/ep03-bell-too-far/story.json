@@ -1,0 +1,266 @@
+{
+ "id": "ep03",
+ "title": "The Bell Too Far",
+ "series": "pip-benchlands",
+ "duration": 60,
+ "formats": [
+  "9:16"
+ ],
+ "premise": "Pip must ring a thimble bell far outside her reach; pulling harder fails, pulling in rhythm works, and the Giant's drill turns out to hum at the same rhythm.",
+ "principle": {
+  "name": "resonance",
+  "fact": "Pushing a swinging thing at its own natural rhythm lets small pushes add up to a very large swing."
+ },
+ "hook": {
+  "type": "impossible-problem",
+  "t": 0.5,
+  "visual": "Pip heaves on a thread but the hanging cap barely moves; the thimble bell is far out of reach."
+ },
+ "cast": [
+  "pip"
+ ],
+ "locations": [
+  "plank-plains"
+ ],
+ "props": {
+  "uses": [
+   "screw"
+  ],
+  "introduces": [
+   "thimble-bell",
+   "cap-pendulum"
+  ],
+  "callbacks": []
+ },
+ "unresolved": [
+  "The Giant's drill hums at a pace that moves things in the Benchlands."
+ ],
+ "beats": [
+  {
+   "id": "b1",
+   "kind": "hook",
+   "t0": 0,
+   "t1": 3,
+   "summary": "Pip pulls; the cap barely swings."
+  },
+  {
+   "id": "b2",
+   "kind": "problem",
+   "t0": 3,
+   "t1": 13,
+   "summary": "Random pulls get nowhere."
+  },
+  {
+   "id": "b3",
+   "kind": "investigate",
+   "t0": 13,
+   "t1": 24,
+   "summary": "Narrator names resonance."
+  },
+  {
+   "id": "b4",
+   "kind": "complication",
+   "t0": 24,
+   "t1": 34,
+   "summary": "Pip pulls with the wrong timing and fails; then notices the rhythm."
+  },
+  {
+   "id": "b5",
+   "kind": "payoff",
+   "t0": 34,
+   "t1": 50,
+   "summary": "In-phase pulls build the swing until it dings the bell."
+  },
+  {
+   "id": "b6",
+   "kind": "twist",
+   "t0": 50,
+   "t1": 57,
+   "summary": "The pendulum starts again on its own: the Giant's drill."
+  },
+  {
+   "id": "b7",
+   "kind": "finale",
+   "t0": 57,
+   "t1": 60,
+   "summary": "Same rhythm."
+  }
+ ],
+ "lines": [
+  {
+   "id": "l01",
+   "who": "pip",
+   "t": 0.5,
+   "text": "[urgent 0.9]Hnnngh... [sad 0.6]I can't... reach... the bell!",
+   "emotion": "urgent",
+   "intensity": 0.8
+  },
+  {
+   "id": "l02",
+   "who": "pip",
+   "t": 4.0,
+   "text": "[urgent 0.8]Again! [urgent 0.9]*Pull!* [sad 0.5]Pull... pull...",
+   "emotion": "urgent",
+   "intensity": 0.8
+  },
+  {
+   "id": "l03",
+   "who": "pip",
+   "t": 9.5,
+   "text": "[sad 0.8]It barely moves. [sad 0.9]I'll never ring it.",
+   "emotion": "sad",
+   "intensity": 0.8
+  },
+  {
+   "id": "l04",
+   "who": "narrator",
+   "t": 13.0,
+   "text": "[warm 0.8]Resonance. [pause 0.25] Every swing has a natural rhythm. [pause 0.2] Push at that rhythm... and tiny pushes add up to a *huge* swing.",
+   "emotion": "warm",
+   "intensity": 0.8
+  },
+  {
+   "id": "l05",
+   "who": "pip",
+   "t": 24.0,
+   "text": "[excited 0.8]Okay, okay! [excited 0.9]Pull, pull, pull!",
+   "emotion": "excited",
+   "intensity": 0.8
+  },
+  {
+   "id": "l06",
+   "who": "pip",
+   "t": 29.5,
+   "text": "[sad 0.7]Why won't it *go*?",
+   "emotion": "sad",
+   "intensity": 0.7
+  },
+  {
+   "id": "l07",
+   "who": "pip",
+   "t": 33.0,
+   "text": "[surprise 0.9]Wait! [suspense 0.7]It only listens... [warm 0.8]when I pull *with* the swing.",
+   "emotion": "surprise",
+   "intensity": 0.8
+  },
+  {
+   "id": "l08",
+   "who": "narrator",
+   "t": 37.0,
+   "text": "[warm 0.8]Timing is everything. [pause 0.2] Pull only as it swings toward you... and the energy builds, swing after swing.",
+   "emotion": "warm",
+   "intensity": 0.8
+  },
+  {
+   "id": "l09",
+   "who": "pip",
+   "t": 44.5,
+   "text": "[excited 0.9]It's growing! [excited 1]Higher! *Higher!*",
+   "emotion": "excited",
+   "intensity": 0.9
+  },
+  {
+   "id": "l10",
+   "who": "pip",
+   "t": 49.2,
+   "text": "[excited 1]*Ding!* [laugh 0.8]Ha! I did it!",
+   "emotion": "excited",
+   "intensity": 1
+  },
+  {
+   "id": "l11",
+   "who": "pip",
+   "t": 52.0,
+   "text": "[surprise 0.8]Wait... it's swinging by itself?",
+   "emotion": "surprise",
+   "intensity": 0.8
+  },
+  {
+   "id": "l12",
+   "who": "narrator",
+   "t": 54.6,
+   "text": "[suspense 0.7]Somewhere above... the Giant's drill hums at the very same pace.",
+   "emotion": "suspense",
+   "intensity": 0.7
+  },
+  {
+   "id": "l13",
+   "who": "pip",
+   "t": 58.0,
+   "text": "[whisper 0.9]Same *rhythm.*",
+   "emotion": "suspense",
+   "intensity": 0.9
+  }
+ ],
+ "cues": [
+  {
+   "type": "tick",
+   "t": 4.6,
+   "gain": 0.4
+  },
+  {
+   "type": "tick",
+   "t": 6.3,
+   "gain": 0.4
+  },
+  {
+   "type": "tick",
+   "t": 8.4,
+   "gain": 0.4
+  },
+  {
+   "type": "plink",
+   "t": 24.3,
+   "gain": 0.5
+  },
+  {
+   "type": "plink",
+   "t": 36.0,
+   "gain": 0.4
+  },
+  {
+   "type": "plink",
+   "t": 38.8,
+   "gain": 0.5
+  },
+  {
+   "type": "plink",
+   "t": 41.6,
+   "gain": 0.6
+  },
+  {
+   "type": "plink",
+   "t": 44.4,
+   "gain": 0.7
+  },
+  {
+   "type": "ding",
+   "t": 49.0,
+   "gain": 1
+  },
+  {
+   "type": "shimmer",
+   "t": 49.15,
+   "gain": 0.6
+  },
+  {
+   "type": "whirr",
+   "t": 52.4,
+   "gain": 0.6
+  },
+  {
+   "type": "thump",
+   "t": 53.2,
+   "gain": 0.6
+  }
+ ],
+ "music": {
+  "mood": "curious",
+  "bpm": 96,
+  "seed": 33
+ },
+ "voices": {
+  "pip": "af_heart",
+  "narrator": "bf_emma"
+ }
+}

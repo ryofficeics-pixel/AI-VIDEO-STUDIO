@@ -21,7 +21,7 @@ const mkdirs = (p) => mkdirSync(p, { recursive: true });
 
 export function mix(dir, story, timing) {
   const b = join(dir, 'build'); const sfx = join(b, 'sfx'); const D = story.duration;
-  if (!existsSync(join(sfx, 'whoosh.wav'))) run(PY, [join(ROOT, 'tools/synth.py'), 'sfx', sfx]);
+  if (!existsSync(join(sfx, 'plink.wav'))) run(PY, [join(ROOT, 'tools/synth.py'), 'sfx', sfx]);
   const m = story.music || {}; const music = join(b, 'music.wav');
   run(PY, [join(ROOT, 'tools/synth.py'), 'music', music, String(D + 1), m.mood || 'cinematic', String(m.bpm || 96), String(m.seed || 1)]);
   const inputs = ['-i', music], f = [], vo = [], fx = []; let k = 1;

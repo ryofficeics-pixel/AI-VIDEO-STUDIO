@@ -5,6 +5,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync, copyFileSync } from
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseLine, segmentKey } from './markup.js';
+import { cleanText } from '../story/captions.js';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const venvPy = (v) => ['bin/python', 'Scripts/python.exe'].map((p) => join(ROOT, v, p)).find(existsSync);
 const run = (cmd, args, opt = {}) => { const r = spawnSync(cmd, args, { encoding: 'utf8', maxBuffer: 1 << 28, ...opt }); if (r.status !== 0) throw new Error(`${cmd} failed: ${(r.stderr || r.stdout || '').slice(-1200)}`); return r; };
@@ -21,6 +22,10 @@ const probe = (f) => +run('ffprobe', ['-v', 'error', '-show_entries', 'format=du
 
 // opts: { engine, only:[lineIds] (regenerate just these), force }
 export function voiceLines(dir, story, opts = {}) {
+  if (opts.engine === 'stub') { // visual preview only: timing from text estimates, no audio
+    mk(join(dir, 'build')); const timing = Object.fromEntries(story.lines.map((l) => [l.id, { start: l.t, duration: l.dur ?? Math.max(1, cleanText(l.text).split(' ').length / 2.6), file: null, who: l.who, text: cleanText(l.text) }]));
+    writeFileSync(join(dir, 'build/timing.json'), JSON.stringify(timing, null, 1)); return { timing, engine: 'stub', generated: 0 };
+  }
   const cfg = loadConfig(), engine = pickEngine(cfg, opts.engine), out = join(dir, 'build/tts'), cache = join(ROOT, 'build-cache/voice', engine);
   mk(out); mk(cache);
   const todo = []; const plan = story.lines.map((l) => {

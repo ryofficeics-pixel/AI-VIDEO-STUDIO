@@ -1,19 +1,121 @@
 {
   "persona": "narrator",
   "engine": "auto",
-  "engines": { "chatterbox": { "reference": "voices/narrator_ref.wav", "seed": 1234 }, "kokoro": { "voice": "af_heart" } },
-  "voices": { "pip": { "kokoro": "af_heart", "pitch": 2.5 }, "narrator": { "kokoro": "bf_emma", "pitch": 0 } },
-  "emotions": {
-    "neutral":  { "exaggeration": 0.5, "cfg": 0.5, "temperature": 0.8, "pace": 1.00, "gainDb": 0,  "kSpeed": 1.00, "kPitch": 0 },
-    "warm":     { "exaggeration": 0.65, "cfg": 0.45, "temperature": 0.8, "pace": 0.97, "gainDb": 0,  "kSpeed": 0.97, "kPitch": 1 },
-    "excited":  { "exaggeration": 1.1, "cfg": 0.35, "temperature": 0.9, "pace": 1.12, "gainDb": 1,  "kSpeed": 1.12, "kPitch": 2.5 },
-    "surprise": { "exaggeration": 1.2, "cfg": 0.3,  "temperature": 0.9, "pace": 1.05, "gainDb": 1,  "kSpeed": 1.05, "kPitch": 3.5 },
-    "suspense": { "exaggeration": 0.8, "cfg": 0.55, "temperature": 0.75, "pace": 0.82, "gainDb": -2, "kSpeed": 0.85, "kPitch": -1 },
-    "whisper":  { "exaggeration": 0.4, "cfg": 0.6,  "temperature": 0.7, "pace": 0.88, "gainDb": -9, "kSpeed": 0.9,  "kPitch": -0.5 },
-    "laugh":    { "exaggeration": 1.3, "cfg": 0.3,  "temperature": 1.0, "pace": 1.10, "gainDb": 0,  "kSpeed": 1.1,  "kPitch": 3 },
-    "sad":      { "exaggeration": 0.7, "cfg": 0.5,  "temperature": 0.75, "pace": 0.82, "gainDb": -2, "kSpeed": 0.85, "kPitch": -2 },
-    "urgent":   { "exaggeration": 1.0, "cfg": 0.35, "temperature": 0.85, "pace": 1.22, "gainDb": 1,  "kSpeed": 1.2,  "kPitch": 2 },
-    "dramatic": { "exaggeration": 1.4, "cfg": 0.3,  "temperature": 0.9, "pace": 0.92, "gainDb": 1,  "kSpeed": 0.92, "kPitch": 1.5 }
+  "engines": {
+    "chatterbox": {
+      "reference": "voices/narrator_ref.wav",
+      "seed": 1234
+    },
+    "kokoro": {
+      "voice": "af_heart"
+    }
   },
-  "post": { "targetLufs": -19, "trimSilenceDb": -45, "padMs": 60, "crossfadeMs": 8 }
+  "voices": {
+    "pip": {
+      "kokoro": "af_heart",
+      "pitch": 2.5
+    },
+    "narrator": {
+      "kokoro": "bf_emma",
+      "pitch": 0
+    }
+  },
+  "emotions": {
+    "neutral": {
+      "exaggeration": 0.5,
+      "cfg": 0.5,
+      "temperature": 0.8,
+      "pace": 1.0,
+      "gainDb": 0,
+      "kSpeed": 1.0,
+      "kPitch": 0
+    },
+    "warm": {
+      "exaggeration": 0.65,
+      "cfg": 0.45,
+      "temperature": 0.8,
+      "pace": 0.97,
+      "gainDb": 0,
+      "kSpeed": 0.97,
+      "kPitch": 1
+    },
+    "excited": {
+      "exaggeration": 1.0,
+      "cfg": 0.35,
+      "temperature": 0.9,
+      "pace": 1.12,
+      "gainDb": 1,
+      "kSpeed": 1.12,
+      "kPitch": 2.5
+    },
+    "surprise": {
+      "exaggeration": 1.0,
+      "cfg": 0.3,
+      "temperature": 0.9,
+      "pace": 1.05,
+      "gainDb": 1,
+      "kSpeed": 1.05,
+      "kPitch": 3.5
+    },
+    "suspense": {
+      "exaggeration": 0.8,
+      "cfg": 0.55,
+      "temperature": 0.75,
+      "pace": 0.82,
+      "gainDb": -2,
+      "kSpeed": 0.85,
+      "kPitch": -1
+    },
+    "whisper": {
+      "exaggeration": 0.4,
+      "cfg": 0.6,
+      "temperature": 0.7,
+      "pace": 0.88,
+      "gainDb": -9,
+      "kSpeed": 0.9,
+      "kPitch": -0.5
+    },
+    "laugh": {
+      "exaggeration": 1.0,
+      "cfg": 0.3,
+      "temperature": 1.0,
+      "pace": 1.1,
+      "gainDb": 0,
+      "kSpeed": 1.1,
+      "kPitch": 3
+    },
+    "sad": {
+      "exaggeration": 0.7,
+      "cfg": 0.5,
+      "temperature": 0.75,
+      "pace": 0.82,
+      "gainDb": -2,
+      "kSpeed": 0.85,
+      "kPitch": -2
+    },
+    "urgent": {
+      "exaggeration": 1.0,
+      "cfg": 0.35,
+      "temperature": 0.85,
+      "pace": 1.22,
+      "gainDb": 1,
+      "kSpeed": 1.2,
+      "kPitch": 2
+    },
+    "dramatic": {
+      "exaggeration": 1.0,
+      "cfg": 0.3,
+      "temperature": 0.9,
+      "pace": 0.92,
+      "gainDb": 1,
+      "kSpeed": 0.92,
+      "kPitch": 1.5
+    }
+  },
+  "post": {
+    "targetLufs": -19,
+    "trimSilenceDb": -45,
+    "padMs": 60,
+    "crossfadeMs": 8
+  }
 }
