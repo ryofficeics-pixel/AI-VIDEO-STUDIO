@@ -1,0 +1,29 @@
+<!doctype html>
+<html data-width="2048" data-height="1280" data-fps="30" data-duration="1">
+<head><style>body{margin:0;background:#F4EBD8}canvas{position:absolute;inset:0;width:100%;height:100%}</style></head>
+<body><canvas id="c" width="2048" height="1280"></canvas>
+<script type="module">
+import * as T from '../../node_modules/three/build/three.module.min.js';
+import { createPip } from '../../src/world/pip.js';
+const W = 2048, H = 1280;
+const r = new T.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true });
+r.setSize(W, H, false); r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap;
+r.toneMapping = T.ACESFilmicToneMapping; r.setScissorTest(true);
+const s = new T.Scene(); s.background = new T.Color('#F4EBD8');
+const key = new T.DirectionalLight('#FFE7BF', 3.2); key.position.set(3, 5, 4); key.castShadow = true; key.shadow.mapSize.set(2048, 2048);
+Object.assign(key.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6 }); key.shadow.radius = 4; s.add(key);
+const rim = new T.DirectionalLight('#9FD8FF', 1.4); rim.position.set(-4, 3, -3); s.add(rim);
+s.add(new T.HemisphereLight('#CFE6FF', '#C9A57A', 1.1));
+const floor = new T.Mesh(new T.PlaneGeometry(40, 40), new T.MeshStandardMaterial({ color: '#E3CFA6', roughness: 1 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; s.add(floor);
+const pip = createPip(T); s.add(pip.root); pip.setFace('happy');
+const cam = new T.PerspectiveCamera(24, 512 / 800, 0.1, 50);
+const rowH = 800, row2 = 480;
+function view(x, y, w, h, ang, mode, dist = 7.2, ty = 0.85) {
+  r.setViewport(x, H - y - h, w, h); r.setScissor(x, H - y - h, w, h); cam.aspect = w / h; cam.updateProjectionMatrix();
+  cam.position.set(Math.sin(ang) * dist, ty + 0.35, Math.cos(ang) * dist); cam.lookAt(0, ty, 0); r.render(s, cam);
+}
+pip.setFace('happy');
+[[0, 'FRONT'], [0.7, '3/4'], [Math.PI / 2, 'SIDE'], [Math.PI, 'BACK']].forEach(([a], i) => view(i * 512, 0, 512, rowH, a, '', 9.5, 0.95));
+const faces = ['neutral', 'happy', 'surprised', 'worried', 'determined', 'sad', 'mischief'];
+faces.forEach((f, i) => { pip.setFace(f); const w = W / 7; view(i * w, rowH, w, row2, 0.25, 'face', 4.2, 1.28); });
+</script></body></html>

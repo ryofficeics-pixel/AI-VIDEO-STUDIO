@@ -14,3 +14,4 @@ tags: [setup]
 | playwright-core | 1.66.0 | Apache-2.0 | website capture (`studio capture`) | optional |
 Fonts bundled by givemotion (OFL): Inter, Space Grotesk, Playfair Display, Bebas Neue, JetBrains Mono, Nunito, Caveat.
 Rejected: Remotion (source-available, company license), GSAP (restrictive license; givemotion ships its own GSAP-like API). Details: [[TOOL_EVALUATION]].
+| three | 0.170.0 | MIT | 3D rendering (WebGL, software in headless Chromium) | required for 3D episodes; used by `src/world/*` |
