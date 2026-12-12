@@ -37,6 +37,7 @@ import * as T from '../../node_modules/three/build/three.module.min.js';
 import { createPip } from '../../src/world/pip.js';
 import { buildBenchlands } from '../../src/world/benchlands.js';
 import { resetPose, idle, walk, wave, crouchSquash, ease, lerp } from '../../src/world/anim.js';
+import { RUL, PENCIL, PIN, RIB_LEN, PIPX, zf, alpha0, alphaNow, rulerTop, THUMPS, pipState } from './path.js';
 import story from './story.json' with { type: 'json' };
 import timing from './build/timing.json' with { type: 'json' };
 const W = 1080, H = 1920, S = ease.smooth, cl = ease.clamp01, seg = (t, a, b) => cl((t - a) / (b - a));
@@ -53,8 +54,8 @@ const sh = (m) => { m.castShadow = m.receiveShadow = true; return m; };
 
 // ---- espresso cup (r 7.5, h 8) with pivot at the far (-z) bottom edge so lifting the +z rim tilts it
 const cupRoot = new T.Group(); sc.add(cupRoot);
-const cupPivot = new T.Group(); cupPivot.position.z = -7.5; cupRoot.add(cupPivot);
-const cup = new T.Group(); cup.position.z = 7.5; cupPivot.add(cup);
+const cupPivot = new T.Group(); cupPivot.position.z = -5.0; cupRoot.add(cupPivot);
+const cup = new T.Group(); cup.position.z = 5.0; cupPivot.add(cup);
 const prof = [[0.001, 0], [5, 0], [5.4, 0.4], [7.5, 8], [7.0, 8], [5.1, 1.0], [0.001, 1.0]].map(([x, y]) => new T.Vector2(x, y));
 cup.add(sh(new T.Mesh(new T.LatheGeometry(prof, 64), std('#F7F2EA', { roughness: 0.25, side: T.DoubleSide }))));
 const band = sh(new T.Mesh(new T.CylinderGeometry(6.56, 6.16, 1.3, 64, 1, true), std('#6C8EBF', { roughness: 0.3, side: T.DoubleSide }))); band.position.y = 3.6; cup.add(band);
@@ -68,9 +69,9 @@ for (let i = 0; i <= 30; i++) { const x = 8 + i * 16; rx.fillRect(x, 0, 3, i % 5
 const rt = new T.CanvasTexture(rc); rt.colorSpace = T.SRGBColorSpace; rt.center.set(0.5, 0.5); rt.rotation = Math.PI / 2;
 const rulerMesh = sh(new T.Mesh(new T.BoxGeometry(3, 0.35, 15), [std('#D9C28F'), std('#D9C28F'), std('#fff', { map: rt }), std('#D9C28F'), std('#D9C28F'), std('#D9C28F')])); ruler.add(rulerMesh);
 const pencil = new T.Group(); leverG.add(pencil);
-const pb = sh(new T.Mesh(new T.CylinderGeometry(0.5, 0.5, 9, 6), std('#F2C14E', { roughness: 0.45 }))); pb.rotation.z = Math.PI / 2; pencil.add(pb);
-const pe = sh(new T.Mesh(new T.CylinderGeometry(0.46, 0.46, 0.8, 12), std('#F08A9B'))); pe.rotation.z = Math.PI / 2; pe.position.x = 4.7; pencil.add(pe);
-const pt = sh(new T.Mesh(new T.ConeGeometry(0.5, 1.2, 6), std('#E8C99B'))); pt.rotation.z = Math.PI / 2; pt.position.x = -5.1; pencil.add(pt);
+const pb = sh(new T.Mesh(new T.CylinderGeometry(0.5, 0.5, 7, 6), std('#F2C14E', { roughness: 0.45 }))); pb.rotation.z = Math.PI / 2; pencil.add(pb);
+const pe = sh(new T.Mesh(new T.CylinderGeometry(0.46, 0.46, 0.8, 12), std('#F08A9B'))); pe.rotation.z = Math.PI / 2; pe.position.x = 3.9; pencil.add(pe);
+const pt = sh(new T.Mesh(new T.ConeGeometry(0.5, 1.2, 6), std('#E8C99B'))); pt.rotation.z = Math.PI / 2; pt.position.x = -4.1; pencil.add(pt);
 // ---- shadows, ring, hand shadow
 const dec = (mat, geo, y) => { const m = new T.Mesh(geo, mat); m.rotation.x = -Math.PI / 2; m.position.y = y; sc.add(m); return m; };
 const cupShadow = dec(new T.MeshBasicMaterial({ color: '#1a1008', transparent: true, opacity: 0, depthWrite: false }), new T.CircleGeometry(8.2, 48), 0.02);
@@ -87,7 +88,6 @@ const hand = dec(new T.MeshBasicMaterial({ map: handTex, transparent: true, opac
 // ---- Pip + scarf ribbon
 const pip = createPip(T); pip.root.rotation.order = 'YXZ'; pip.tail.visible = false; sc.add(pip.root);
 const ribMat = std('#7FD8C8', { emissive: '#7FD8C8', emissiveIntensity: 0.15 }); let ribMesh = null;
-const PIN = new T.Vector3(2.2, 0.16, 6.7), RIB_LEN = 12.4;
 function ribbon(a, b, len, flutter = 0, t = 0) {
   const d = a.distanceTo(b), slack = Math.sqrt(Math.max(0, len * len - d * d));
   const mid = a.clone().lerp(b, 0.5); mid.y = Math.max(0.12, mid.y - slack * 0.32); mid.x += Math.sin(t * 6) * flutter + Math.sin(slack) * 0.3 * Math.min(1, slack / 3); 
@@ -98,47 +98,7 @@ function ribbon(a, b, len, flutter = 0, t = 0) {
 }
 
 // ---- scripted state
-const RUL = { x: -2.5, zl: 5.8, L: 15, py: 1.0 };
-const zf = (t) => 14.8 - 5 * S(seg(t, 34.4, 37.2));
-const alpha0 = (t) => Math.asin(RUL.py / (zf(t) - RUL.zl));
-function alphaNow(t) { // rad, + = effort end up
-  const a0 = alpha0(t); const dn = -0.0906;
-  if (t >= 39.55 && t < 40.5) return lerp(a0, dn, S(seg(t, 39.62, 39.8))) - 0; 
-  if (t >= 40.5 && t < 41.0) return lerp(dn, a0, S(seg(t, 40.5, 40.8)));
-  if (t > 19.8 && t < 25 && t < 34.4) return a0 - 0.004 * Math.sin(t * 9) * Math.exp(-((t - 20.4) % 1.4) * 5);
-  return a0;
-}
-const rulerTop = (z, t) => { const f = zf(t), al = alphaNow(t); return RUL.py + 0.35 + (z - f) * Math.tan(al); };
-const THUMPS = [[1.8, 1.0], [7.0, 0.35], [24.4, 0.45], [42.5, 0.9], [56.2, 0.7], [58.0, 1.1], [40.9, 0.3]];
-const PIPX = 2.2;
-function pipState(t) { // x,y,z, ry, rx, rz, mode, extra
-  if (t < 1.8) return { x: PIPX, y: 0, z: lerp(8.5, 19, t / 1.8), ry: 0, mode: 'runscared', ph: t * 17 };
-  if (t < 3.0) { const u = S(seg(t, 1.8, 2.5)), v = S(seg(t, 2.4, 3.0)); return { x: PIPX, y: 0.2 * u * (1 - v), z: 19 - 2.4 * u, ry: 0, rx: -1.45 * u * (1 - v), mode: 'flop' }; }
-  if (t < 7.2) { const p = Math.max(0, Math.sin((t - 4.5) * 4.2)); const pulling = t > 4.5 && t < 6.2; return { x: PIPX, y: 0, z: 16.6 + (pulling ? 1.2 * p : 0.4 * Math.sin(t * 2)), ry: 0, rx: pulling ? -0.3 * p : 0, mode: t < 4.5 ? 'tugidle' : (t < 6.2 ? 'pull' : 'tired'), p }; }
-  if (t < 9.2) return { x: PIPX, y: 0, z: 16.6, ry: lerp(0, Math.PI, S(seg(t, 7.3, 8.0))), mode: 'startled' };
-  if (t < 12.8) { const w = seg(t, 8.9, 10.6); return { x: PIPX, y: 0, z: lerp(16.6, 9.2, S(w)), ry: Math.PI, rx: 0, mode: w < 1 ? 'walk' : 'push', ph: t * 11, pu: Math.sin(t * 5) }; }
-  if (t < 16.4) { const w = seg(t, 12.9, 14.0); return { x: PIPX, y: 0, z: lerp(9.2, 16.4, S(w)), ry: lerp(Math.PI, 0, S(seg(t, 12.9, 13.5))), mode: w < 1 ? 'walkback' : 'look', ph: t * 9 }; }
-  if (t < 17.8) return { x: PIPX, y: Math.max(0, 1.6 * 4 * seg(t, 16.4, 17.2) * (1 - seg(t, 16.4, 17.2))), z: 16.4, ry: 0, mode: 'idea' };
-  if (t < 19.8) { const u = S(seg(t, 17.8, 19.0)); const z = lerp(16.4, 18.3, u), x = lerp(PIPX, RUL.x, u); const hop = seg(t, 19.0, 19.8); return { x, y: lerp(0, rulerTop(18.3, t), S(hop)) + Math.sin(hop * 3.14) * 1.2, z, ry: lerp(0, 0.0, 1), mode: hop > 0 && hop < 1 ? 'jump' : 'walk', ph: t * 10 }; }
-  if (t < 25.2) { // on ruler, failing attempts
-    const j1 = seg(t, 20.0, 20.75), j2 = seg(t, 21.4, 22.2); const jy = 2.6 * 4 * j1 * (1 - j1) * (j1 < 1 ? 1 : 0) + 3.4 * 4 * j2 * (1 - j2) * (j2 < 1 ? 1 : 0);
-    return { x: RUL.x, y: rulerTop(18.3, t) + jy, z: 18.3, ry: 0, mode: t < 22.4 ? ((j1 > 0 && j1 < 1) || (j2 > 0 && j2 < 1) ? 'jump' : 'crouch') : (t < 24 ? 'lookdown' : 'sit'), ph: 0, c: (t > 19.8 && t < 20.0) || (t > 21.2 && t < 21.4) ? 1 : 0 };
-  }
-  if (t < 33.4) return { x: RUL.x, y: rulerTop(18.3, t) - 0.35, z: 18.3, ry: 0, mode: t < 29 ? 'sit' : 'lookside' };
-  if (t < 34.4) { const u = S(seg(t, 33.4, 34.3)); return { x: lerp(RUL.x, 1.6, u), y: lerp(rulerTop(18.3, t), 0, S(seg(t, 33.4, 33.9))), z: lerp(18.3, zf(34.4) + 0.9, u), ry: Math.PI, mode: 'walk', ph: t * 10 }; }
-  if (t < 37.4) { const z = zf(t) + 0.9; return { x: 1.6, y: 0, z, ry: Math.PI, mode: 'push', pu: 1, ph: t * 8 }; }
-  if (t < 38.2) { const u = S(seg(t, 37.4, 38.1)); return { x: lerp(1.6, RUL.x, u), y: Math.sin(seg(t, 37.9, 38.2) * 1.5) * 0, z: lerp(zf(t) + 0.9, 17.8, u), ry: 0, mode: 'walkback', ph: t * 12 }; }
-  if (t < 39.55) { const hop = seg(t, 38.2, 38.8); const j = seg(t, 39.05, 39.55); const yb = rulerTop(17.8, t);
-    return { x: RUL.x, y: hop < 1 ? lerp(0, yb, S(hop)) + Math.sin(hop * 3.14) * 1.6 : yb + 4.2 * Math.sin(j * 3.14), z: 17.8, ry: 0, mode: hop < 1 ? 'jump' : (j > 0 ? 'jump' : 'crouch'), c: j <= 0 && hop >= 1 ? 1 : 0 }; }
-  if (t < 40.5) return { x: RUL.x, y: rulerTop(17.8, t), z: 17.8, ry: 0, mode: 'land' };
-  if (t < 41.1) { const u = seg(t, 40.5, 41.1); return { x: lerp(RUL.x, PIPX, S(u)), y: 3.4 * 4 * u * (1 - u) * (u < 1 ? 1 : 0), z: 17.8, ry: 0, mode: 'jump' }; }
-  if (t < 43.0) return { x: PIPX, y: Math.abs(Math.sin((t - 41.1) * 6)) * 0.6, z: 17.8, ry: (t - 41.1) * 6.0, mode: 'dance' };
-  if (t < 44.6) { const u = S(seg(t, 43.0, 43.9)); return { x: lerp(PIPX, -1, u), y: 0, z: lerp(17.8, 21.5, u), ry: lerp(0.3, 0.0, u), mode: u < 1 ? 'run' : 'hide', ph: t * 18 }; }
-  if (t < 49.4) return { x: -1, y: 0, z: 21.5, ry: 0, mode: 'hide' };
-  if (t < 53.0) { const u = S(seg(t, 49.4, 51.6)); return { x: lerp(-1, 0, u), y: 0, z: lerp(21.5, 4, u), ry: Math.PI * (1 - 0) * (u < 1 ? 1 : 0.0) + (u >= 1 ? Math.PI : 0), mode: u < 1 ? 'walk' : 'lookup', ph: t * 7 }; }
-  if (t < 56.4) { const u = seg(t, 53.0, 56.4); return { x: 0, y: Math.max(0, Math.sin(seg(t, 53.4, 54.0) * 3.14) * 1.2), z: 4, ry: Math.PI + (t > 53.4 && t < 54.4 ? (t - 53.4) * 6.28 : 0), mode: t < 54.6 ? 'cheer' : 'idle2' }; }
-  return { x: 0, y: 0, z: 4, ry: 0, mode: t < 57.4 ? 'lookup' : 'duck' };
-}
+const PINV = new T.Vector3(PIN.x, PIN.y, PIN.z);
 const MOODS = [[0, 'surprised'], [2.6, 'worried'], [4.6, 'determined'], [6.2, 'worried'], [7.0, 'surprised'], [7.8, 'worried'], [9.0, 'determined'], [12.6, 'sad'], [13.2, 'worried'], [16.4, 'surprised'], [16.9, 'happy'], [19.8, 'determined'], [22.2, 'surprised'], [23.0, 'sad'], [29, 'worried'], [33.4, 'determined'], [39.6, 'happy'], [43.2, 'surprised'], [45, 'worried'], [49.2, 'neutral'], [50.8, 'happy'], [56.2, 'surprised'], [57.0, 'worried']];
 const mood = (t) => MOODS.reduce((m, x) => (t >= x[0] ? x[1] : m), 'neutral');
 
@@ -146,8 +106,8 @@ const mood = (t) => MOODS.reduce((m, x) => (t >= x[0] ? x[1] : m), 'neutral');
 const CK = [
   [0, [4.5, 1.6, 14.5], [1.8, 3.6, 5], 58], [1.8, [4.5, 2.0, 24.5], [1.8, 3.0, 11], 58], [2.6, [7, 4.2, 29], [1.5, 2.0, 14], 52], [8.0, [7, 4.2, 29], [1.5, 2.0, 13], 52],
   [9.4, [8, 3.5, 21], [1.5, 2.2, 8.5], 52], [12.8, [6, 3.8, 24], [1.0, 2.0, 11], 52], [15.8, [4.5, 3.0, 25], [1.0, 2.2, 15], 50],
-  [16.0, [-9, 8, 31], [-1, 1.4, 12], 44], [34.0, [-9, 8, 31], [-1, 1.2, 12], 44], [34.6, [-8, 9, 34], [0, 1.0, 11], 46], [38.0, [-8, 9, 34], [0, 1.0, 12.5], 46],
-  [38.2, [-9, 7, 30], [-1.5, 2.0, 14], 42], [39.4, [-9, 7, 30], [-1.5, 2.2, 14], 42], [39.9, [-9, 2.2, 15], [0, 1.0, 6.8], 34], [40.8, [-9, 2.2, 15], [0, 1.0, 6.8], 34],
+  [16, [-9, 8, 29.6], [-1, 1.4, 10.6], 44], [34, [-9, 8, 29.6], [-1, 1.2, 10.6], 44], [34.6, [-8, 9, 32.6], [0, 1, 9.6], 46], [38, [-8, 9, 32.6], [0, 1, 11.1], 46],
+  [38.2, [-9, 7, 28.6], [0.5, 2, 12.6], 42], [39.4, [-9, 7, 28.6], [0.5, 2.2, 12.6], 42], [39.9, [-9, 2.2, 13.6], [0, 1, 5.4], 34], [40.8, [-9, 2.2, 13.6], [0, 1, 5.4], 34],
   [41.4, [3, 5.5, 27], [1.5, 2.4, 14], 54], [43.0, [9, 11, 36], [0, 4, 6], 56], [49.0, [9, 11, 36], [0, 6, 4], 56], [53.0, [8, 6.5, 19], [0, 2.4, 3], 50], [56.0, [14, 17, 40], [0, 2, 3], 56],
   [56.2, [4, 5.5, 21], [0, 4.5, 2], 56], [58.2, [3.5, 5.5, 25], [0, 4.2, 1], 56], [60, [3.5, 5.5, 25], [0, 4.2, 1], 56],
 ];
@@ -159,7 +119,7 @@ gm.onFrame((t) => {
   // --- cup
   let cupY = 0, cupRotZ = 0, tilt = 0, flipped = false;
   const alpha = alphaNow(t), a = zf(t) - RUL.zl; const loadY = Math.max(0, RUL.py - a * Math.sin(alpha)); const lam = (t > 39.5 && t < 41.0) ? loadY : 0;
-  if (t < 1.8) cupY = 55 * (1 - (t / 1.8) ** 2) + 0; else if (t < 44.8) { const tau = t - 1.8; cupY = 0.35 * Math.exp(-tau * 7) * Math.abs(Math.sin(tau * 26)); tilt = Math.atan(lam / 15) * (t > 40.9 ? Math.exp(-(t - 40.5) * 20) : 1); }
+  if (t < 1.8) cupY = 55 * (1 - (t / 1.8) ** 2) + 0; else if (t < 44.8) { const tau = t - 1.8; cupY = 0.35 * Math.exp(-tau * 7) * Math.abs(Math.sin(tau * 26)); tilt = Math.atan(lam / 9.4) * (t > 40.9 ? Math.exp(-(t - 40.5) * 20) : 1); }
   else if (t < 49.5) { const u = seg(t, 44.8, 48.4); cupY = 95 * u * u; cupRotZ = -0.5 * u; }
   else cupY = 200;
   cupRoot.position.set(0, cupY, 0); cupRoot.rotation.set(0, 0, cupRotZ); cupPivot.rotation.x = -tilt;
@@ -172,7 +132,7 @@ gm.onFrame((t) => {
   ringDecal.material.opacity = t > 44.9 && t < 57.9 ? 0.9 * S(seg(t, 44.9, 45.6)) : (t >= 57.9 ? 0 : 0);
   // --- lever
   const f = zf(t); ruler.position.set(RUL.x, 1.175, f); ruler.rotation.x = -alpha; rulerMesh.position.z = RUL.L / 2 - a;
-  const roll = (14.8 - f) / 0.5; pencil.position.set(0, 0.5, f); pencil.rotation.set(roll, 0, 0); pencil.position.x = -0.5; 
+  const roll = (13.4 - f) / 0.5; pencil.position.set(0, 0.5, f); pencil.rotation.set(roll, 0, 0); pencil.position.x = PENCIL.x; 
   // --- hand shadow & light
   const hz = t < 44.6 ? lerp(-90, -12, S(seg(t, 43.0, 44.6))) : (t < 48.4 ? -12 : lerp(-12, -100, S(seg(t, 48.4, 50.2))));
   const hz2 = t >= 56.0 ? lerp(-90, -10, S(seg(t, 56.1, 57.9))) : 0;
@@ -209,9 +169,9 @@ gm.onFrame((t) => {
   // --- scarf ribbon
   pip.root.updateMatrixWorld(true); const neck = new T.Vector3(); pip.scarf.getWorldPosition(neck); neck.y += 0.05;
   const pinned = t >= 1.8 && t < 39.82; let end, len = RIB_LEN;
-  if (t < 1.8) end = new T.Vector3(st.x + Math.sin(t * 20) * 0.5, 0.25 + Math.abs(Math.sin(t * 14)) * 0.4, st.z - 12.3);
-  else if (pinned) end = PIN.clone();
-  else { const w = S(seg(t, 39.82, 40.5)); len = lerp(RIB_LEN, 3.4, S(seg(t, 40.2, 41.6))); const back = new T.Vector3(-Math.sin(st.ry || 0), 0, -Math.cos(st.ry || 0)).multiplyScalar(len * 0.8); end = PIN.clone().lerp(neck.clone().add(back).setY(0.2 + Math.sin(t * 5) * 0.1), w); }
+  if (t < 1.8) end = new T.Vector3(st.x + Math.sin(t * 20) * 0.5, 0.25 + Math.abs(Math.sin(t * 14)) * 0.4, PIN.z);
+  else if (pinned) end = PINV.clone();
+  else { const w = S(seg(t, 39.82, 40.5)); len = lerp(RIB_LEN, 3.4, S(seg(t, 40.2, 41.6))); const back = new T.Vector3(-Math.sin(st.ry || 0), 0, -Math.cos(st.ry || 0)).multiplyScalar(len * 0.8); end = PINV.clone().lerp(neck.clone().add(back).setY(0.2 + Math.sin(t * 5) * 0.1), w); }
   if (pinned && neck.distanceTo(end) > RIB_LEN) { const dir = neck.clone().sub(end).setLength(RIB_LEN); neck.copy(end.clone().add(dir)); }
   ribbon(neck, end, len, t < 1.8 ? 0.4 : 0.05, t);
   // --- camera (+ shakes)
