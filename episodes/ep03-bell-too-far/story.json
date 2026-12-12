@@ -93,15 +93,17 @@
    "t": 0.5,
    "text": "[urgent 0.9]Hnnngh... [sad 0.6]I can't... reach... the bell!",
    "emotion": "urgent",
-   "intensity": 0.8
+   "intensity": 0.8,
+   "dur": 2.51
   },
   {
    "id": "l02",
    "who": "pip",
-   "t": 4.0,
+   "t": 4,
    "text": "[urgent 0.8]Again! [urgent 0.9]*Pull!* [sad 0.5]Pull... pull...",
    "emotion": "urgent",
-   "intensity": 0.8
+   "intensity": 0.8,
+   "dur": 3.62
   },
   {
    "id": "l03",
@@ -109,23 +111,26 @@
    "t": 9.5,
    "text": "[sad 0.8]It barely moves. [sad 0.9]I'll never ring it.",
    "emotion": "sad",
-   "intensity": 0.8
+   "intensity": 0.8,
+   "dur": 2.49
   },
   {
    "id": "l04",
    "who": "narrator",
-   "t": 13.0,
+   "t": 13,
    "text": "[warm 0.8]Resonance. [pause 0.25] Every swing has a natural rhythm. [pause 0.2] Push at that rhythm... and tiny pushes add up to a *huge* swing.",
    "emotion": "warm",
-   "intensity": 0.8
+   "intensity": 0.8,
+   "dur": 5.2
   },
   {
    "id": "l05",
    "who": "pip",
-   "t": 24.0,
+   "t": 24,
    "text": "[excited 0.8]Okay, okay! [excited 0.9]Pull, pull, pull!",
    "emotion": "excited",
-   "intensity": 0.8
+   "intensity": 0.8,
+   "dur": 2.33
   },
   {
    "id": "l06",
@@ -133,23 +138,26 @@
    "t": 29.5,
    "text": "[sad 0.7]Why won't it *go*?",
    "emotion": "sad",
-   "intensity": 0.7
+   "intensity": 0.7,
+   "dur": 0.85
   },
   {
    "id": "l07",
    "who": "pip",
-   "t": 33.0,
+   "t": 33,
    "text": "[surprise 0.9]Wait! [suspense 0.7]It only listens... [warm 0.8]when I pull *with* the swing.",
    "emotion": "surprise",
-   "intensity": 0.8
+   "intensity": 0.8,
+   "dur": 3.53
   },
   {
    "id": "l08",
    "who": "narrator",
-   "t": 37.0,
+   "t": 37,
    "text": "[warm 0.8]Timing is everything. [pause 0.2] Pull only as it swings toward you... and the energy builds, swing after swing.",
    "emotion": "warm",
-   "intensity": 0.8
+   "intensity": 0.8,
+   "dur": 4.32
   },
   {
    "id": "l09",
@@ -157,7 +165,8 @@
    "t": 44.5,
    "text": "[excited 0.9]It's growing! [excited 1]Higher! *Higher!*",
    "emotion": "excited",
-   "intensity": 0.9
+   "intensity": 0.9,
+   "dur": 3.46
   },
   {
    "id": "l10",
@@ -165,15 +174,17 @@
    "t": 49.2,
    "text": "[excited 1]*Ding!* [laugh 0.8]Ha! I did it!",
    "emotion": "excited",
-   "intensity": 1
+   "intensity": 1,
+   "dur": 2.14
   },
   {
    "id": "l11",
    "who": "pip",
-   "t": 52.0,
+   "t": 52,
    "text": "[surprise 0.8]Wait... it's swinging by itself?",
    "emotion": "surprise",
-   "intensity": 0.8
+   "intensity": 0.8,
+   "dur": 1.57
   },
   {
    "id": "l12",
@@ -181,15 +192,17 @@
    "t": 54.6,
    "text": "[suspense 0.7]Somewhere above... the Giant's drill hums at the very same pace.",
    "emotion": "suspense",
-   "intensity": 0.7
+   "intensity": 0.7,
+   "dur": 1.37
   },
   {
    "id": "l13",
    "who": "pip",
-   "t": 58.0,
+   "t": 58,
    "text": "[whisper 0.9]Same *rhythm.*",
    "emotion": "suspense",
-   "intensity": 0.9
+   "intensity": 0.9,
+   "dur": 1.79
   }
  ],
  "cues": [
@@ -215,7 +228,7 @@
   },
   {
    "type": "plink",
-   "t": 36.0,
+   "t": 36,
    "gain": 0.4
   },
   {
@@ -235,7 +248,7 @@
   },
   {
    "type": "ding",
-   "t": 49.0,
+   "t": 49,
    "gain": 1
   },
   {
