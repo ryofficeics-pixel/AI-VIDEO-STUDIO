@@ -1,4 +1,9 @@
 # Changelog
+## Unreleased — voice fix
+- Fixed: voice silence trim (`silenceremove stop_periods`) cut each segment at its first internal pause, truncating narration. Now trims leading/trailing silence only (`src/voice/engine.js`).
+- Re-voiced and re-rendered EP01–EP12 (all QA pass). Lowered intensity/shortened text on hallucinated lines. ASR proxy (`tools/voice_qa.py`) still flags short exclamation lines; audio not auditioned by the agent.
+- Continuity ledger (`canon/continuity.json`) intentionally not yet committed for EP01–EP12 (hook-repeat validator rejects the batch).
+
 ## 0.1.0 — unreleased
 - Docs foundation, tool evaluation, environment audit.
 - Toolchain: givemotion 0.1.8, Kokoro TTS (CPU), numpy music/SFX synth, Tesseract OCR, Playwright capture.
