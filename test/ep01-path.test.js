@@ -28,3 +28,15 @@ test('lever lifts the cup only in the success configuration', () => {
   const lift = (t) => Math.max(0, RUL.py - (zf(t) - RUL.zl) * Math.sin(alphaNow(t)));
   assert.ok(lift(23) < 0.01); assert.ok(lift(39.9) > 1.0);
 });
+
+// ---- physics bible (docs/PHYSICS_RULES.md)
+import { G } from '../episodes/ep01-giants-cup/path.js';
+test('no teleporting: Pip speed ≤ 30 u/s, flight accel = -G on every airborne frame', () => {
+  const dt = 1 / 30, AIR = new Set(['jump', 'dance', 'idea', 'cheer', 'flop']);
+  let prev = null, prev2 = null;
+  for (const t of frames) { const s = pipState(t);
+    if (prev) { const v = Math.hypot(s.x - prev.x, s.y - prev.y, s.z - prev.z) / dt; if (v > 30) assert.fail(`speed ${v.toFixed(1)} u/s: ` + fmt(t, s)); }
+    if (prev && prev2 && [s, prev, prev2].every((q) => AIR.has(q.mode) && q.y > 1e-3)) {
+      const a = (s.y - 2 * prev.y + prev2.y) / (dt * dt); if (Math.abs(a + G) > 0.15 * G) assert.fail(`airborne accel ${a.toFixed(1)} ≠ -${G}: ` + fmt(t, s)); }
+    prev2 = prev; prev = s; }
+});

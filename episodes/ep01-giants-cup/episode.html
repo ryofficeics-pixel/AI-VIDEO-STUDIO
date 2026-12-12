@@ -37,7 +37,7 @@ import * as T from '../../node_modules/three/build/three.module.min.js';
 import { createPip } from '../../src/world/pip.js';
 import { buildBenchlands } from '../../src/world/benchlands.js';
 import { resetPose, idle, walk, wave, crouchSquash, ease, lerp } from '../../src/world/anim.js';
-import { RUL, PENCIL, PIN, RIB_LEN, PIPX, zf, alpha0, alphaNow, rulerTop, THUMPS, pipState } from './path.js';
+import { G, bounceY, RUL, PENCIL, PIN, RIB_LEN, PIPX, zf, alpha0, alphaNow, rulerTop, THUMPS, pipState } from './path.js';
 import story from './story.json' with { type: 'json' };
 import timing from './build/timing.json' with { type: 'json' };
 const W = 1080, H = 1920, S = ease.smooth, cl = ease.clamp01, seg = (t, a, b) => cl((t - a) / (b - a));
@@ -119,13 +119,13 @@ gm.onFrame((t) => {
   // --- cup
   let cupY = 0, cupRotZ = 0, tilt = 0, flipped = false;
   const alpha = alphaNow(t), a = zf(t) - RUL.zl; const loadY = Math.max(0, RUL.py - a * Math.sin(alpha)); const lam = (t > 39.5 && t < 41.0) ? loadY : 0;
-  if (t < 1.8) cupY = 55 * (1 - (t / 1.8) ** 2) + 0; else if (t < 44.8) { const tau = t - 1.8; cupY = 0.35 * Math.exp(-tau * 7) * Math.abs(Math.sin(tau * 26)); tilt = Math.atan(lam / 9.4) * (t > 40.9 ? Math.exp(-(t - 40.5) * 20) : 1); }
+  if (t < 1.8) cupY = 0.5 * G * 1.8 * 1.8 * (1 - (t / 1.8) ** 2); else if (t < 44.8) { const tau = t - 1.8; cupY = bounceY(tau, G * 1.8, 0.1); tilt = Math.atan(lam / 9.4) * (t > 40.9 ? Math.exp(-(t - 40.5) * 20) : 1); }
   else if (t < 49.5) { const u = seg(t, 44.8, 48.4); cupY = 95 * u * u; cupRotZ = -0.5 * u; }
   else cupY = 200;
   cupRoot.position.set(0, cupY, 0); cupRoot.rotation.set(0, 0, cupRotZ); cupPivot.rotation.x = -tilt;
   if (t >= 56.4) { // second cup: comes down upside-down over Pip
-    flipped = true; const u = seg(t, 56.6, 58.0); cupRoot.rotation.set(Math.PI, 0, 0); cupRoot.position.set(0, 8 + 70 * (1 - u * u), 0); cupPivot.rotation.x = 0;
-    if (u >= 1) cupRoot.position.y = 8 + 0.3 * Math.exp(-(t - 58.0) * 8) * Math.abs(Math.sin((t - 58.0) * 24));
+    flipped = true; const u = seg(t, 56.6, 58.0); cupRoot.rotation.set(Math.PI, 0, 0); cupRoot.position.set(0, 8 + 0.5 * G * 1.4 * 1.4 * (1 - u * u), 0); cupPivot.rotation.x = 0;
+    if (u >= 1) cupRoot.position.y = 8 + bounceY(t - 58.0, G * 1.4, 0.1);
   }
   const cupVisible = t < 49.4 || t >= 56.4; cupRoot.visible = cupVisible;
   cupShadow.visible = cupVisible && !flipped; cupShadow.material.opacity = t < 1.8 ? 0.6 * S(t / 1.8) : (t < 44.8 ? 0.45 : 0.45 * (1 - seg(t, 44.8, 46.5))); cupShadow.scale.setScalar(t < 1.8 ? 0.3 + 0.7 * S(t / 1.8) : 1);

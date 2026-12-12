@@ -13,6 +13,7 @@ Workflow for "make this a video": `node src/cli.js analyze <proj>` → **view ev
 - **Fiction mode** (the Benchlands series, hero Pixel Pip, 60 s, 3D via Three.js): see `docs/UNIVERSE_BIBLE.md`, `docs/characters/PIXEL_PIP.md`, `docs/DECISION_LOG.md`. Canon (look, voice, universe) changes need owner approval.
 
 ## Hard rules
+- **No visual errors; clipping is a crime; physics is the bible** — see `docs/PHYSICS_RULES.md`. Collision/physics tests must pass before any render ships.
 - No paid APIs/services/credentials. No new dependency without updating `docs/DEPENDENCIES.md` + `TOOL_EVALUATION.md`.
 - Never alter or regenerate screenshot content; overlays only. Never invent features. `quote:true` text must match OCR.
 - Never commit: videos, `models/`, `.venv/`, `node_modules/`, `projects/`, caches, personal screenshots (demo assets in `demos/` are synthetic).

@@ -10,3 +10,4 @@
 - Pip v0.2 (pale pink, girl, cuter). `src/world/benchlands.js` + `anim.js`; `demos/benchlands-intro` (10 s 3D universe intro, QA pass; render ≈50 s at 6 fps). Kokoro voices installed locally (models/ git-ignored).
 - Story engine (`src/story/*`, CLI `story check|voice|mix|render|make|commit`, `canon/continuity.json`, 11 tests) and pilot EP01 "The Giant's Cup" (`episodes/ep01-giants-cup`, 60 s 3D). `npm test` now runs `test/*.test.js`.
 - EP01: fixed object clipping; motion in `episodes/ep01-giants-cup/path.js` + collision tests (`test/ep01-path.test.js`).
+- Physics bible: `docs/PHYSICS_RULES.md`; EP01 ballistic motion (G=40), no-teleport + airborne-accel tests.
