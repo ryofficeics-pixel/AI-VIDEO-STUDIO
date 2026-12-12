@@ -90,7 +90,8 @@
    "t": 1.4,
    "text": "[surprise 1]Whoa! [excited 0.8]A coin... that *won't* fall?",
    "emotion": "surprise",
-   "intensity": 0.9
+   "intensity": 0.9,
+   "dur": 3.52
   },
   {
    "id": "l02",
@@ -98,7 +99,8 @@
    "t": 4.4,
    "text": "[warm 0.7]Hmm. [suspense 0.6]Let me tip it over.",
    "emotion": "warm",
-   "intensity": 0.7
+   "intensity": 0.7,
+   "dur": 1.66
   },
   {
    "id": "l03",
@@ -106,7 +108,8 @@
    "t": 8,
    "text": "[urgent 0.8]Oof! [surprise 0.9]It pushed... *sideways?*",
    "emotion": "surprise",
-   "intensity": 0.9
+   "intensity": 0.9,
+   "dur": 2.54
   },
   {
    "id": "l04",
@@ -114,7 +117,8 @@
    "t": 11.6,
    "text": "[warm 0.8]Gyroscopic precession. [pause 0.25] Push a spinning thing, and it won't tip toward you... [pause 0.2] it turns sideways instead. [pause 0.2] Spin makes it stubborn.",
    "emotion": "warm",
-   "intensity": 0.8
+   "intensity": 0.8,
+   "dur": 7.63
   },
   {
    "id": "l05",
@@ -122,7 +126,8 @@
    "t": 23,
    "text": "[excited 0.8]So spinning... [excited 1]makes things *stable!*",
    "emotion": "excited",
-   "intensity": 0.9
+   "intensity": 0.9,
+   "dur": 3.16
   },
   {
    "id": "l06",
@@ -130,7 +135,8 @@
    "t": 25.2,
    "text": "[whisper 0.8]Watch the other coin...",
    "emotion": "suspense",
-   "intensity": 0.8
+   "intensity": 0.8,
+   "dur": 1.29
   },
   {
    "id": "l07",
@@ -138,7 +144,8 @@
    "t": 28.6,
    "text": "[surprise 1]*Timber!* [excited 0.8]The still one fell... the spinning one *didn't!*",
    "emotion": "surprise",
-   "intensity": 0.9
+   "intensity": 0.9,
+   "dur": 2.25
   },
   {
    "id": "l08",
@@ -146,7 +153,8 @@
    "t": 32.8,
    "text": "[warm 0.8]Spin stores angular momentum. [pause 0.2] The faster the spin... the harder it is to tip.",
    "emotion": "warm",
-   "intensity": 0.8
+   "intensity": 0.8,
+   "dur": 4.06
   },
   {
    "id": "l09",
@@ -154,7 +162,8 @@
    "t": 41,
    "text": "[suspense 0.9]It's slowing down... [suspense 1]wobbling faster... and faster...",
    "emotion": "suspense",
-   "intensity": 0.9
+   "intensity": 0.9,
+   "dur": 3.29
   },
   {
    "id": "l10",
@@ -162,7 +171,8 @@
    "t": 45,
    "text": "[urgent 1]Uh-oh... [dramatic 1]*RATTLE!*",
    "emotion": "urgent",
-   "intensity": 1
+   "intensity": 1,
+   "dur": 2.85
   },
   {
    "id": "l11",
@@ -170,7 +180,8 @@
    "t": 48.6,
    "text": "[laugh 0.8]Ha! [excited 1]Gotcha! I'm *not* afraid of you!",
    "emotion": "excited",
-   "intensity": 0.9
+   "intensity": 0.9,
+   "dur": 2.27
   },
   {
    "id": "l12",
@@ -178,7 +189,8 @@
    "t": 52.2,
    "text": "[sad 0.5]But look... [suspense 0.7]under the coin... a ring.",
    "emotion": "suspense",
-   "intensity": 0.6
+   "intensity": 0.6,
+   "dur": 2.58
   },
   {
    "id": "l13",
@@ -186,7 +198,8 @@
    "t": 55.8,
    "text": "[whisper 0.9]Another ring... [suspense 0.9]that makes *two.*",
    "emotion": "suspense",
-   "intensity": 0.9
+   "intensity": 0.9,
+   "dur": 2.64
   }
  ],
  "cues": [
