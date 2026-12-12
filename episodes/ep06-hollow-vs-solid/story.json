@@ -1,0 +1,272 @@
+{
+ "series": "pip-benchlands",
+ "duration": 60,
+ "formats": [
+  "9:16"
+ ],
+ "cast": [
+  "pip"
+ ],
+ "locations": [
+  "plank-plains"
+ ],
+ "id": "ep06",
+ "title": "Hollow vs Solid",
+ "premise": "Pip bets her scarf that the big tape roll beats the little wooden spool down a ramp; the spool wins, and a second race proves it is shape, not size.",
+ "principle": {
+  "name": "rotational inertia",
+  "fact": "Mass far from the axle is harder to spin up, so a hollow roll rolls down a slope slower than a solid one."
+ },
+ "hook": {
+  "type": "bold-claim",
+  "t": 0.6,
+  "visual": "Pip points at a huge tape roll and a tiny spool on a ramp and declares the big one wins."
+ },
+ "props": {
+  "uses": [
+   "pencil"
+  ],
+  "introduces": [
+   "tape-roll",
+   "wooden-spool",
+   "felt-ramp"
+  ],
+  "callbacks": [
+   "pencil"
+  ]
+ },
+ "unresolved": [
+  "A fifth ring: a perfect circle of sticky residue where the tape roll sat."
+ ],
+ "music": {
+  "mood": "playful",
+  "bpm": 120,
+  "seed": 66
+ },
+ "voices": {
+  "pip": "af_heart",
+  "narrator": "bf_emma"
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "kind": "hook",
+   "t0": 0,
+   "t1": 3,
+   "summary": "Pip bets on the big roll."
+  },
+  {
+   "id": "b2",
+   "kind": "problem",
+   "t0": 3,
+   "t1": 14,
+   "summary": "Setting up the race."
+  },
+  {
+   "id": "b3",
+   "kind": "investigate",
+   "t0": 14,
+   "t1": 34,
+   "summary": "The spool wins; narrator names rotational inertia."
+  },
+  {
+   "id": "b4",
+   "kind": "complication",
+   "t0": 34,
+   "t1": 42,
+   "summary": "Second race: is it only size?"
+  },
+  {
+   "id": "b5",
+   "kind": "payoff",
+   "t0": 42,
+   "t1": 50,
+   "summary": "The big solid wheel wins: shape, not size."
+  },
+  {
+   "id": "b6",
+   "kind": "twist",
+   "t0": 50,
+   "t1": 54,
+   "summary": "She keeps her scarf."
+  },
+  {
+   "id": "b7",
+   "kind": "finale",
+   "t0": 54,
+   "t1": 60,
+   "summary": "Ring five."
+  }
+ ],
+ "lines": [
+  {
+   "id": "l01",
+   "who": "pip",
+   "t": 0.6,
+   "text": "[excited 0.9]The big one wins. [dramatic 0.9]Obviously!",
+   "emotion": "excited",
+   "intensity": 0.9
+  },
+  {
+   "id": "l02",
+   "who": "pip",
+   "t": 3.6,
+   "text": "[excited 0.8]I bet my *scarf* on it.",
+   "emotion": "excited",
+   "intensity": 0.8
+  },
+  {
+   "id": "l03",
+   "who": "pip",
+   "t": 7.5,
+   "text": "[warm 0.8]Pencils out... [suspense 0.8]three, two...",
+   "emotion": "suspense",
+   "intensity": 0.8
+  },
+  {
+   "id": "l04",
+   "who": "pip",
+   "t": 11,
+   "text": "[suspense 0.9]One...",
+   "emotion": "suspense",
+   "intensity": 0.9
+  },
+  {
+   "id": "l05",
+   "who": "pip",
+   "t": 16,
+   "text": "[excited 1]Go, tape, *go!*",
+   "emotion": "excited",
+   "intensity": 1
+  },
+  {
+   "id": "l06",
+   "who": "pip",
+   "t": 19.4,
+   "text": "[surprise 1]The *little* one won?!",
+   "emotion": "surprise",
+   "intensity": 1
+  },
+  {
+   "id": "l07",
+   "who": "narrator",
+   "t": 22,
+   "text": "[warm 0.8]Rotational inertia. [pause 0.2] A hollow roll keeps its mass far from the middle, so it is harder to spin up.",
+   "emotion": "warm",
+   "intensity": 0.8
+  },
+  {
+   "id": "l08",
+   "who": "pip",
+   "t": 29.51,
+   "text": "[sad 0.7]My scarf...",
+   "emotion": "sad",
+   "intensity": 0.7
+  },
+  {
+   "id": "l09",
+   "who": "pip",
+   "t": 32,
+   "text": "[urgent 0.8]Wait! [excited 0.8]Maybe it was only the *size!*",
+   "emotion": "urgent",
+   "intensity": 0.8
+  },
+  {
+   "id": "l10",
+   "who": "pip",
+   "t": 36,
+   "text": "[suspense 0.8]Big solid wheel... against a tiny ring.",
+   "emotion": "suspense",
+   "intensity": 0.8
+  },
+  {
+   "id": "l11",
+   "who": "pip",
+   "t": 41.5,
+   "text": "[surprise 1]The big wheel *wins!*",
+   "emotion": "surprise",
+   "intensity": 1
+  },
+  {
+   "id": "l12",
+   "who": "narrator",
+   "t": 45,
+   "text": "[dramatic 0.9]Not size. Shape. Mass near the middle wins the race.",
+   "emotion": "dramatic",
+   "intensity": 0.9
+  },
+  {
+   "id": "l13",
+   "who": "pip",
+   "t": 50.5,
+   "text": "[laugh 0.8]Ha ha! [warm 0.9]I keep my scarf.",
+   "emotion": "laugh",
+   "intensity": 0.8
+  },
+  {
+   "id": "l14",
+   "who": "pip",
+   "t": 55,
+   "text": "[suspense 0.9]A fifth ring... [whisper 0.8]where the tape sat.",
+   "emotion": "suspense",
+   "intensity": 0.9
+  }
+ ],
+ "cues": [
+  {
+   "type": "tick",
+   "t": 13.4,
+   "gain": 0.6
+  },
+  {
+   "type": "whoosh",
+   "t": 14.1,
+   "gain": 0.7
+  },
+  {
+   "type": "rattle",
+   "t": 14.6,
+   "gain": 0.4
+  },
+  {
+   "type": "thump",
+   "t": 19.6,
+   "gain": 0.5
+  },
+  {
+   "type": "pop",
+   "t": 19.4,
+   "gain": 0.4
+  },
+  {
+   "type": "tick",
+   "t": 37.4,
+   "gain": 0.6
+  },
+  {
+   "type": "whoosh",
+   "t": 38.1,
+   "gain": 0.7
+  },
+  {
+   "type": "rattle",
+   "t": 38.6,
+   "gain": 0.4
+  },
+  {
+   "type": "ding",
+   "t": 43.4,
+   "gain": 0.6
+  },
+  {
+   "type": "shimmer",
+   "t": 54.8,
+   "gain": 0.6
+  },
+  {
+   "type": "ding",
+   "t": 56.5,
+   "gain": 0.6
+  }
+ ]
+}

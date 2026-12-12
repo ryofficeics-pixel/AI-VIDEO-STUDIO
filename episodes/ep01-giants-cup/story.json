@@ -96,7 +96,7 @@
    "who": "pip",
    "t": 0.2,
    "text": "[urgent 1]Uh-oh, uh-oh... [surprise 1]*UH-OH!*",
-   "dur": 3.34,
+   "dur": 2.64,
    "emotion": "urgent",
    "intensity": 0.9
   },
@@ -105,7 +105,7 @@
    "who": "pip",
    "t": 2.7,
    "text": "[surprise 0.9]My scarf! [urgent 0.8]Oh no, no, no. It's *stuck!*",
-   "dur": 2.94,
+   "dur": 3.07,
    "emotion": "urgent",
    "intensity": 0.8
   },
@@ -114,7 +114,7 @@
    "who": "pip",
    "t": 5,
    "text": "[dramatic 0.7]Pull... pull... [urgent 1]*Pull!* [sad 0.5]Pleeease...",
-   "dur": 3.25,
+   "dur": 3.83,
    "emotion": "dramatic",
    "intensity": 0.7
   },
@@ -132,7 +132,7 @@
    "who": "pip",
    "t": 9.8,
    "text": "[surprise 0.8]The Giant! [urgent 0.9]He's coming back... for his *cup!* [dramatic 0.9]Think, Pip... *think!*",
-   "dur": 6.19,
+   "dur": 4.8,
    "emotion": "urgent",
    "intensity": 0.9
   },
@@ -141,7 +141,7 @@
    "who": "narrator",
    "t": 13.4,
    "text": "[warm 0.9]Behold... [pause 0.2] the lever. [excited 0.7]A small push becomes a *big* lift!",
-   "dur": 4.27,
+   "dur": 3.73,
    "emotion": "warm",
    "intensity": 0.8
   },
@@ -150,7 +150,7 @@
    "who": "pip",
    "t": 16.9,
    "text": "[excited 0.8]A ruler... and a pencil! [pause 0.15] [excited 1]Oh, this is *genius!*",
-   "dur": 3.83,
+   "dur": 4.93,
    "emotion": "excited",
    "intensity": 0.9
   },
@@ -159,7 +159,7 @@
    "who": "pip",
    "t": 20.2,
    "text": "[excited 1]Hup!",
-   "dur": 0.5,
+   "dur": 0.69,
    "emotion": "excited",
    "intensity": 1
   },
@@ -168,7 +168,7 @@
    "who": "pip",
    "t": 23,
    "text": "[surprise 1]Nothing?! [sad 0.6]It's way... too... [urgent 0.7]*heavy!*",
-   "dur": 2.76,
+   "dur": 2.65,
    "emotion": "surprise",
    "intensity": 0.9
   },
@@ -177,7 +177,7 @@
    "who": "narrator",
    "t": 27,
    "text": "[warm 0.8]And here is the secret. [pause 0.25] [dramatic 0.7]The pivot! [warm 0.8]Slide it closer to the heavy thing... [pause 0.2] and the very same push does *so* much more.",
-   "dur": 8.91,
+   "dur": 8.05,
    "emotion": "warm",
    "intensity": 0.8
   },
@@ -195,7 +195,7 @@
    "who": "pip",
    "t": 37.3,
    "text": "[dramatic 0.9]Here goes... [pause 0.2] *everything!*",
-   "dur": 3.07,
+   "dur": 2.96,
    "emotion": "dramatic",
    "intensity": 0.9
   },
@@ -204,7 +204,7 @@
    "who": "pip",
    "t": 40.6,
    "text": "[excited 1]Yes! [laugh 0.8]Ha ha! [excited 1]I'm *free!*",
-   "dur": 3.07,
+   "dur": 4,
    "emotion": "excited",
    "intensity": 1
   },
@@ -231,7 +231,7 @@
    "who": "pip",
    "t": 53,
    "text": "[warm 0.8]Pivot... close... to the load. [excited 0.9]*Got* it!",
-   "dur": 2.52,
+   "dur": 2.67,
    "emotion": "excited",
    "intensity": 0.8
   },
@@ -240,7 +240,7 @@
    "who": "pip",
    "t": 57,
    "text": "[surprise 0.9]Oh, [urgent 0.8]come *ON!*",
-   "dur": 4.23,
+   "dur": 1.39,
    "emotion": "surprise",
    "intensity": 0.9
   }
