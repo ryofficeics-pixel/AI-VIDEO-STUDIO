@@ -105,7 +105,8 @@
    "t": 0.6,
    "text": "[excited 0.9]The big one wins. [dramatic 0.9]Obviously!",
    "emotion": "excited",
-   "intensity": 0.9
+   "intensity": 0.9,
+   "dur": 2.79
   },
   {
    "id": "l02",
@@ -113,7 +114,8 @@
    "t": 3.6,
    "text": "[excited 0.8]I bet my *scarf* on it.",
    "emotion": "excited",
-   "intensity": 0.8
+   "intensity": 0.8,
+   "dur": 1.8
   },
   {
    "id": "l03",
@@ -121,7 +123,8 @@
    "t": 7.5,
    "text": "[warm 0.8]Pencils out... [suspense 0.8]three, two...",
    "emotion": "suspense",
-   "intensity": 0.8
+   "intensity": 0.8,
+   "dur": 1.67
   },
   {
    "id": "l04",
@@ -129,7 +132,8 @@
    "t": 11,
    "text": "[suspense 0.9]One...",
    "emotion": "suspense",
-   "intensity": 0.9
+   "intensity": 0.9,
+   "dur": 1.06
   },
   {
    "id": "l05",
@@ -137,7 +141,8 @@
    "t": 16,
    "text": "[excited 1]Go, tape, *go!*",
    "emotion": "excited",
-   "intensity": 1
+   "intensity": 1,
+   "dur": 0.54
   },
   {
    "id": "l06",
@@ -145,7 +150,8 @@
    "t": 19.4,
    "text": "[surprise 1]The *little* one won?!",
    "emotion": "surprise",
-   "intensity": 1
+   "intensity": 1,
+   "dur": 1.19
   },
   {
    "id": "l07",
@@ -153,7 +159,8 @@
    "t": 22,
    "text": "[warm 0.8]Rotational inertia. [pause 0.2] A hollow roll keeps its mass far from the middle, so it is harder to spin up.",
    "emotion": "warm",
-   "intensity": 0.8
+   "intensity": 0.8,
+   "dur": 4.06
   },
   {
    "id": "l08",
@@ -161,7 +168,8 @@
    "t": 29.51,
    "text": "[sad 0.7]My scarf...",
    "emotion": "sad",
-   "intensity": 0.7
+   "intensity": 0.7,
+   "dur": 1.02
   },
   {
    "id": "l09",
@@ -169,15 +177,17 @@
    "t": 32,
    "text": "[urgent 0.8]Wait! [excited 0.8]Maybe it was only the *size!*",
    "emotion": "urgent",
-   "intensity": 0.8
+   "intensity": 0.8,
+   "dur": 4.93
   },
   {
    "id": "l10",
    "who": "pip",
-   "t": 36,
+   "t": 37.13,
    "text": "[suspense 0.8]Big solid wheel... against a tiny ring.",
    "emotion": "suspense",
-   "intensity": 0.8
+   "intensity": 0.8,
+   "dur": 1.43
   },
   {
    "id": "l11",
@@ -185,7 +195,8 @@
    "t": 41.5,
    "text": "[surprise 1]The big wheel *wins!*",
    "emotion": "surprise",
-   "intensity": 1
+   "intensity": 1,
+   "dur": 2.02
   },
   {
    "id": "l12",
@@ -193,7 +204,8 @@
    "t": 45,
    "text": "[dramatic 0.9]Not size. Shape. Mass near the middle wins the race.",
    "emotion": "dramatic",
-   "intensity": 0.9
+   "intensity": 0.9,
+   "dur": 3.9
   },
   {
    "id": "l13",
@@ -201,7 +213,8 @@
    "t": 50.5,
    "text": "[laugh 0.8]Ha ha! [warm 0.9]I keep my scarf.",
    "emotion": "laugh",
-   "intensity": 0.8
+   "intensity": 0.8,
+   "dur": 2.46
   },
   {
    "id": "l14",
@@ -209,7 +222,8 @@
    "t": 55,
    "text": "[suspense 0.9]A fifth ring... [whisper 0.8]where the tape sat.",
    "emotion": "suspense",
-   "intensity": 0.9
+   "intensity": 0.9,
+   "dur": 2.91
   }
  ],
  "cues": [
