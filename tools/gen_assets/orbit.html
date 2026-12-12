@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}body{font:15px Inter,system-ui,sans-serif;background:#f4f5f9;color:#1b1f2e;width:1440px;height:900px;display:flex;overflow:hidden}
+aside{width:236px;background:#131733;color:#c9cdf0;padding:26px 18px;display:flex;flex-direction:column;gap:6px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:20px;margin-bottom:22px}.logo i{width:26px;height:26px;border-radius:50%;border:4px solid #7c8cff;border-right-color:#ffb86b}
+.nav{padding:10px 12px;border-radius:9px;display:flex;gap:10px;font-weight:500}.nav.on{background:#252a5c;color:#fff}.nav b{width:16px;height:16px;border-radius:5px;background:#3a4090;display:block}
+main{flex:1;padding:30px 38px;display:flex;flex-direction:column;gap:22px}
+.top{display:flex;justify-content:space-between;align-items:center}h1{font-size:28px;letter-spacing:-.02em}.sub{color:#6b7090;margin-top:4px}
+.btn{background:#4f5dff;color:#fff;padding:11px 18px;border-radius:10px;font-weight:600}.btn.alt{background:#fff;color:#1b1f2e;border:1px solid #dfe2ee}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 1px 2px #1b1f2e0f}
+.card .k{color:#6b7090;font-size:13px}.card .v{font-size:34px;font-weight:700;margin-top:8px;letter-spacing:-.02em}.card .d{color:#16a06a;font-size:13px;margin-top:4px}
+.panel{background:#fff;border-radius:16px;padding:22px;box-shadow:0 1px 2px #1b1f2e0f}.row{display:flex;gap:18px}.grow{flex:1}
+.bar{height:10px;background:#eceefa;border-radius:6px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#4f5dff,#8f9bff)}
+h3{font-size:16px;margin-bottom:14px}.li{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid #eef0f8}.tag{padding:3px 10px;border-radius:99px;font-size:12px;font-weight:600}
+.t1{background:#e5e8ff;color:#3b46c9}.t2{background:#ffeedb;color:#b2610a}.t3{background:#dcf6e9;color:#0e7d50}
+.kan{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;flex:1}.col{background:#e9ebf5;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px}.col h4{font-size:14px;color:#4a4f70;display:flex;justify-content:space-between}
+.task{background:#fff;border-radius:12px;padding:14px;box-shadow:0 1px 2px #1b1f2e14}.task p{font-weight:600;margin-bottom:10px}.av{width:24px;height:24px;border-radius:50%;background:#7c8cff;display:inline-block;border:2px solid #fff;margin-right:-8px}
+.chart{height:300px;display:flex;align-items:flex-end;gap:14px;padding-top:10px}.chart div{flex:1;background:linear-gradient(#4f5dff,#9aa5ff);border-radius:8px 8px 0 0}
+.tog{width:44px;height:24px;border-radius:99px;background:#4f5dff;position:relative}.tog:after{content:"";position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff}.tog.off{background:#cfd3e6}.tog.off:after{right:auto;left:3px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}.cal div{background:#f4f5f9;border-radius:10px;min-height:92px;padding:8px;font-size:12px;color:#6b7090}.cal .ev{display:block;background:#4f5dff;color:#fff;border-radius:6px;padding:3px 6px;margin-top:6px;font-weight:600}
+</style></head><body>
+<aside><div class="logo"><i></i>Orbit</div>
+<div class="nav" id="n1"><b></b>Overview</div><div class="nav" id="n2"><b></b>Board</div><div class="nav" id="n3"><b></b>Insights</div><div class="nav" id="n4"><b></b>Calendar</div><div class="nav" id="n5"><b></b>Integrations</div></aside>
+<main id="m"></main>
+<script>
+const P={
+1:`<div class="top"><div><h1>Good morning, Maya</h1><div class="sub">Here is where your projects stand today</div></div><div class="btn">+ New project</div></div>
+<div class="cards"><div class="card"><div class="k">Active projects</div><div class="v">12</div><div class="d">+2 this week</div></div><div class="card"><div class="k">Tasks done</div><div class="v">148</div><div class="d">+18%</div></div><div class="card"><div class="k">On-time rate</div><div class="v">94%</div><div class="d">+3 pts</div></div><div class="card"><div class="k">Team hours</div><div class="v">326</div><div class="d">-4%</div></div></div>
+<div class="row grow"><div class="panel grow"><h3>Project progress</h3><div class="li"><span>Website relaunch</span><span>82%</span></div><div class="bar"><i style="width:82%"></i></div><div class="li"><span>Mobile app v2</span><span>56%</span></div><div class="bar"><i style="width:56%"></i></div><div class="li"><span>Brand refresh</span><span>34%</span></div><div class="bar"><i style="width:34%"></i></div></div>
+<div class="panel" style="width:380px"><h3>Due soon</h3><div class="li"><span>Review homepage copy</span><span class="tag t2">Today</span></div><div class="li"><span>Ship onboarding flow</span><span class="tag t1">Tomorrow</span></div><div class="li"><span>Update pricing page</span><span class="tag t3">Friday</span></div></div></div>`,
+2:`<div class="top"><div><h1>Mobile app v2</h1><div class="sub">Board · 14 tasks</div></div><div class="btn alt">Filter</div></div>
+<div class="kan"><div class="col"><h4>To do <span>4</span></h4><div class="task"><p>Design settings screen</p><span class="tag t1">Design</span></div><div class="task"><p>Write release notes</p><span class="tag t3">Docs</span></div><div class="task"><p>Audit accessibility</p><span class="tag t2">QA</span></div></div>
+<div class="col"><h4>In progress <span>5</span></h4><div class="task"><p>Build onboarding flow</p><span class="tag t1">Frontend</span><div class="bar"><i style="width:65%"></i></div></div><div class="task"><p>Sync offline data</p><span class="tag t2">Backend</span><div class="bar"><i style="width:30%"></i></div></div></div>
+<div class="col"><h4>Done <span>5</span></h4><div class="task"><p>Login with passkeys</p><span class="tag t3">Shipped</span></div><div class="task"><p>Dark mode palette</p><span class="tag t3">Shipped</span></div></div></div>`,
+3:`<div class="top"><div><h1>Insights</h1><div class="sub">Tasks completed per week, last 8 weeks</div></div><div class="btn alt">Export</div></div>
+<div class="panel grow"><h3>Throughput</h3><div class="chart"><div style="height:32%"></div><div style="height:41%"></div><div style="height:38%"></div><div style="height:55%"></div><div style="height:62%"></div><div style="height:58%"></div><div style="height:79%"></div><div style="height:92%"></div></div></div>
+<div class="cards" style="grid-template-columns:repeat(3,1fr)"><div class="card"><div class="k">Avg. cycle time</div><div class="v">3.2 d</div><div class="d">-0.8 d</div></div><div class="card"><div class="k">Completed this month</div><div class="v">148</div><div class="d">+18%</div></div><div class="card"><div class="k">Overdue</div><div class="v">3</div><div class="d">-5</div></div></div>`,
+4:`<div class="top"><div><h1>Calendar</h1><div class="sub">March</div></div><div class="btn">+ Add event</div></div>
+<div class="panel grow"><div class="cal"><div>Mon 3<span class="ev">Sprint kickoff</span></div><div>Tue 4</div><div>Wed 5<span class="ev">Design review</span></div><div>Thu 6</div><div>Fri 7<span class="ev">Release v2.1</span></div><div>Sat 8</div><div>Sun 9</div><div>Mon 10</div><div>Tue 11<span class="ev">Customer call</span></div><div>Wed 12</div><div>Thu 13<span class="ev">Planning</span></div><div>Fri 14</div><div>Sat 15</div><div>Sun 16</div></div></div>`,
+5:`<div class="top"><div><h1>Integrations</h1><div class="sub">Connect the tools your team already uses</div></div></div>
+<div class="panel"><div class="li" style="border:0"><span><b>Slack</b><br><span class="sub">Post updates to a channel</span></span><div class="tog"></div></div><div class="li"><span><b>GitHub</b><br><span class="sub">Link pull requests to tasks</span></span><div class="tog"></div></div><div class="li"><span><b>Google Calendar</b><br><span class="sub">Sync due dates</span></span><div class="tog off"></div></div><div class="li"><span><b>Figma</b><br><span class="sub">Attach designs to tasks</span></span><div class="tog off"></div></div></div>`};
+const n=+location.hash.slice(1)||1;document.getElementById('m').innerHTML=P[n];document.getElementById('n'+n).classList.add('on');
+</script></body></html>

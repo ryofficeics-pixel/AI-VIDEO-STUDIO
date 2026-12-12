@@ -10,3 +10,5 @@ projects/
 __pycache__/
 .DS_Store
 .env*
+**/composition.html
+**/.composition.html

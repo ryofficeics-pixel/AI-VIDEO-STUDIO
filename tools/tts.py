@@ -13,6 +13,10 @@ man = {}
 for ln in spec["lines"]:
     lang = spec.get("lang", "en-us")
     s, sr = k.create(ln["text"], voice=ln.get("voice", spec.get("voice", "af_heart")), speed=ln.get("speed", spec.get("speed", 1.0)), lang=lang)
+    import numpy as np
+    nz = np.where(np.abs(s) > 0.01)[0]
+    a, b = (int(nz[0]), int(nz[-1])) if len(nz) else (0, len(s) - 1)
+    s = s[max(0, a - int(0.04 * sr)): b + int(0.12 * sr)]  # trim silence, keep short pad
     p = os.path.join(out, ln["id"] + ".wav"); sf.write(p, s, sr)
     man[ln["id"]] = {"file": p, "duration": len(s) / sr, "text": ln["text"]}
 json.dump(man, open(os.path.join(out, "tts_manifest.json"), "w"), indent=1)

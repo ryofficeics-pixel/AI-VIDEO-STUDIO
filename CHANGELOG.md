@@ -1,3 +1,7 @@
 # Changelog
 ## 0.1.0 — unreleased
-- Docs foundation, toolchain evaluation, environment audit.
+- Docs foundation, tool evaluation, environment audit.
+- Toolchain: givemotion 0.1.8, Kokoro TTS (CPU), numpy music/SFX synth, Tesseract OCR, Playwright capture.
+- Pipeline CLI: analyze, voice, build, render, qa, make. Scene kinds: title, screenshot, statement, stat, outro.
+- First video: roblox-trending (portrait, 58 s). QA gate passes.
+- Not yet: web UI, heuristic director, product/steps/diagram scene kinds, demos A/B/C, install scripts.
