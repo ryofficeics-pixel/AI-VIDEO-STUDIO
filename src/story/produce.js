@@ -13,7 +13,10 @@ import { voiceLines } from '../voice/engine.js';
 export function voices(dir, story, opts = {}) {
   mkdirs(join(dir, 'build'));
   const r = voiceLines(dir, story, opts);
-  writeFileSync(join(dir, 'story.json'), JSON.stringify(story, null, 1) + '\n'); // measured `dur` committed with the story
+  // write ONLY the measured `dur` into the story as it is on disk now (a long voice job must not overwrite edits made while it ran)
+  const fresh = JSON.parse(readFileSync(join(dir, 'story.json'), 'utf8'));
+  for (const l of fresh.lines || []) { const m = story.lines.find((x) => x.id === l.id); if (m && m.text === l.text && m.dur != null) l.dur = m.dur; else delete l.dur; }
+  writeFileSync(join(dir, 'story.json'), JSON.stringify(fresh, null, 1) + '\n');
   console.error(`voice: engine=${r.engine}, segments generated=${r.generated}`);
   return r.timing;
 }

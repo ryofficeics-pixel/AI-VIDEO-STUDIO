@@ -12,3 +12,6 @@
 - EP01: fixed object clipping; motion in `episodes/ep01-giants-cup/path.js` + collision tests (`test/ep01-path.test.js`).
 - Physics bible: `docs/PHYSICS_RULES.md`; EP01 ballistic motion (G=40), no-teleport + airborne-accel tests.
 - Story: premise forge (`story ideas`), season slate proposal, per-line pitch/speed, Pip voice af_heart (dramatic delivery), measured `dur` in story.json.
+- Voice: Chatterbox (MIT) primary + Kokoro fallback; emotion-tagged script markup (`[excited 0.8]`, `[pause 0.3]`, `*stress*`); per-segment cache + ASR-gated takes; `story voice --only/--force/--engine`; `story retime`; docs VOICE_GUIDE/TTS_ARCHITECTURE/VOICE_TESTS/SETUP; 21 benchmark samples.
+- Episodes 02–12 authored (physics modules + tests): coin/gyro, bell/resonance, static/herd, refraction lens, rolling inertia, wave surfing, field lines, Newton's cradle, catenary arch, density layers, ring map. Shared `src/world/{sim,runtime,acting}.js`, `src/story/captions.js` (no overlapping captions), `dim()` lighting hook.
+- Fix: `voices()` now merges only measured `dur` into the on-disk story (a long voice job no longer overwrites edits made while it ran). `checkPip` airborne-accel check is per flight (contact bounces between hops are legal). `doctor` reports Chatterbox.

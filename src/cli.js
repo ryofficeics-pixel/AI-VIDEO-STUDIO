@@ -72,6 +72,7 @@ switch (cmd) {
     chk('node', 'node', ['--version']); chk('ffmpeg', 'ffmpeg', ['-version']); chk('givemotion', GM, ['--version']);
     chk('python venv', existsSync(join(ROOT, '.venv/bin/python')) ? join(ROOT, '.venv/bin/python') : 'python3', ['-c', 'import kokoro_onnx,soundfile,numpy;print("kokoro-onnx ok")']);
     console.log(existsSync(join(ROOT, 'models/kokoro-v1.0.int8.onnx')) ? '✔ kokoro model' : '✖ kokoro model (run scripts/install.sh)'); chk('tesseract (optional)', 'tesseract', ['--version']);
+    { const cb = join(ROOT, '.venv-chatterbox/bin/python'); if (existsSync(cb)) chk('chatterbox (optional)', cb, ['-c', 'import chatterbox,perth;print("chatterbox ok, watermarker", perth.PerthImplicitWatermarker is not None)']); else console.log('· chatterbox not installed (optional; Kokoro fallback). See docs/SETUP.md'); }
     run(GM, ['doctor'], { inherit: true }); break; }
   case 'new': { const p = resolve(projArg); mkdirSync(join(p, 'assets'), { recursive: true }); writeFileSync(join(p, 'project.json'), JSON.stringify({ name: basename(p), format: flag('format', 'landscape'), duration: +flag('duration', 45), brief: '' }, null, 1)); log('created', p); break; }
   case 'analyze': analyze(resolve(projArg)); break;
