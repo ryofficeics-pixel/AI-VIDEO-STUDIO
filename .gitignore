@@ -12,3 +12,6 @@ __pycache__/
 .env*
 **/composition.html
 **/.composition.html
+.venv-chatterbox/
+build-cache/
+bench/out_*/

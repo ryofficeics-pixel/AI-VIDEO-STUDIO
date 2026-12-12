@@ -8,17 +8,14 @@ const PY = existsSync(join(ROOT, '.venv/bin/python')) ? join(ROOT, '.venv/bin/py
 const run = (cmd, args) => { const r = spawnSync(cmd, args, { encoding: 'utf8', maxBuffer: 1 << 28 }); if (r.status !== 0) throw new Error(`${cmd} failed: ${(r.stderr || r.stdout || '').slice(-1500)}`); return r; };
 const SPEED = { narrator: 1.05, pip: 1.0 };
 
-export function voices(dir, story) {
-  const out = join(dir, 'build/tts'); mkdirs(out);
-  const spec = { lines: story.lines.map((l) => ({ id: l.id, text: l.text, voice: story.voices[l.who], speed: l.speed || SPEED[l.who] || 1, pitch: l.pitch || 0 })) };
-  writeFileSync(join(out, 'script.json'), JSON.stringify(spec, null, 1));
-  run(PY, [join(ROOT, 'tools/tts.py'), join(out, 'script.json'), out]);
-  const man = JSON.parse(readFileSync(join(out, 'tts_manifest.json'), 'utf8'));
-  const timing = Object.fromEntries(story.lines.map((l) => [l.id, { start: l.t, duration: man[l.id].duration, file: man[l.id].file, who: l.who, text: l.text }]));
-  for (const l of story.lines) l.dur = +man[l.id].duration.toFixed(2); // measured duration committed with the story (validator fallback without build/)
-  writeFileSync(join(dir, 'story.json'), JSON.stringify(story, null, 1) + '\n');
-  writeFileSync(join(dir, 'build/timing.json'), JSON.stringify(timing, null, 1));
-  return timing;
+import { voiceLines } from '../voice/engine.js';
+// opts: { engine:'chatterbox'|'kokoro'|'auto', only:[lineIds] regenerate just those, force }
+export function voices(dir, story, opts = {}) {
+  mkdirs(join(dir, 'build'));
+  const r = voiceLines(dir, story, opts);
+  writeFileSync(join(dir, 'story.json'), JSON.stringify(story, null, 1) + '\n'); // measured `dur` committed with the story
+  console.error(`voice: engine=${r.engine}, segments generated=${r.generated}`);
+  return r.timing;
 }
 const mkdirs = (p) => mkdirSync(p, { recursive: true });
 

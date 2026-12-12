@@ -1,0 +1,37 @@
+[
+ [
+  "b1_excited",
+  "excited",
+  "Oh my goodness, look at that! We did it! It actually worked, and I can hardly believe my eyes!"
+ ],
+ [
+  "b2_whisper",
+  "whisper",
+  "Shhh... quiet now. Do you hear that? Something is moving... right behind the pencil."
+ ],
+ [
+  "b3_suspense",
+  "suspense",
+  "The floor trembles. The shadow grows. And the cup... is falling... faster... and faster..."
+ ],
+ [
+  "b4_sad",
+  "sad",
+  "He was so close. So very close. And now the little scarf is gone, and the Nook feels so empty."
+ ],
+ [
+  "b5_laugh",
+  "laugh",
+  "Ha ha ha! Oh, that is the funniest thing I have ever seen! Stop it, you're making me cry!"
+ ],
+ [
+  "b6_urgent",
+  "urgent",
+  "Hurry, hurry! Get down! The giant is coming, and we have only seconds left!"
+ ],
+ [
+  "b7_theatrical",
+  "dramatic",
+  "And THAT, my friends, is the secret of the lever! One tiny push... one giant leap for little Pip!"
+ ]
+]
