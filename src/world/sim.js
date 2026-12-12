@@ -37,7 +37,7 @@ export function makePip(solids, beats, start) {
     if (b.kind === 'custom') return { ...b.fn(t, b), mode: b.mode };
     const u = seg(t, b.t0, b.t1), T = b.t1 - b.t0, f = b.from;
     const base = { ry: b.ry ?? f.ry, mode: b.mode, ph: t * (b.rate || 10) };
-    if (b.kind === 'hop') return { ...base, x: lerp(f.x, b.to.x, u), z: lerp(f.z, b.to.z, u), y: fly(u, T, f.y, b.yEnd), mode: b.mode || 'jump', air: true };
+    if (b.kind === 'hop') return { ...base, x: lerp(f.x, b.to.x, u), z: lerp(f.z, b.to.z, u), y: fly(u, T, f.y, b.yEnd), mode: b.mode || 'jump', air: true, fid: b.t0 };
     if (b.kind === 'walk') { const e = b.linear ? u : S(u); return { ...base, x: lerp(f.x, b.to.x, e), z: lerp(f.z, b.to.z, e), y: supportY(solids, lerp(f.x, b.to.x, e), lerp(f.z, b.to.z, e), t, f.y + 0.2) }; }
     return { ...base, x: b.to.x ?? f.x, z: b.to.z ?? f.z, y: b.kind === 'stand' ? (b.yEnd ?? f.y) : f.y, ...(b.extra ? b.extra(t, u) : {}) };
   };
@@ -52,7 +52,7 @@ export function checkPip(state, solids, { t0 = 0, t1 = 60, fps = 30, ignore = {}
     for (const o of solids) { if (ignore[o.id]?.(t, s)) continue; const q = at(o, t); if (!inside(o, s.x, s.z, t, PIP_R * 0.8)) continue;
       const top = topAt(o, s.x, s.z, t); if (s.y < top - 0.25 && s.y + PIP_H > q.y0 + 0.05) v.push(tag(`inside solid '${o.id}' (top ${top.toFixed(2)})`)); }
     if (p1) { const sp = Math.hypot(s.x - p1.x, s.y - p1.y, s.z - p1.z) / dt; if (sp > MAX_SPEED) v.push(tag(`speed ${sp.toFixed(1)} u/s (teleport)`)); }
-    if (p1 && p2 && s.air && p1.air && p2.air) { const a = (s.y - 2 * p1.y + p2.y) / (dt * dt); if (Math.abs(a + G) > tolerance * G) v.push(tag(`airborne accel ${a.toFixed(1)} ≠ −${G}`)); }
+    if (p1 && p2 && s.air && p1.air && p2.air && s.fid === p1.fid && p1.fid === p2.fid) { const a = (s.y - 2 * p1.y + p2.y) / (dt * dt); if (Math.abs(a + G) > tolerance * G) v.push(tag(`airborne accel ${a.toFixed(1)} ≠ −${G}`)); }
     p2 = p1; p1 = s;
   }
   return v.slice(0, 12);

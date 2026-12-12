@@ -103,7 +103,7 @@
   {
    "id": "l03",
    "who": "pip",
-   "t": 8.0,
+   "t": 8,
    "text": "[urgent 0.8]Oof! [surprise 0.9]It pushed... *sideways?*",
    "emotion": "surprise",
    "intensity": 0.9
@@ -119,7 +119,7 @@
   {
    "id": "l05",
    "who": "pip",
-   "t": 23.0,
+   "t": 23,
    "text": "[excited 0.8]So spinning... [excited 1]makes things *stable!*",
    "emotion": "excited",
    "intensity": 0.9
@@ -151,7 +151,7 @@
   {
    "id": "l09",
    "who": "pip",
-   "t": 41.0,
+   "t": 41,
    "text": "[suspense 0.9]It's slowing down... [suspense 1]wobbling faster... and faster...",
    "emotion": "suspense",
    "intensity": 0.9
@@ -159,7 +159,7 @@
   {
    "id": "l10",
    "who": "pip",
-   "t": 45.0,
+   "t": 45,
    "text": "[urgent 1]Uh-oh... [dramatic 1]*RATTLE!*",
    "emotion": "urgent",
    "intensity": 1
