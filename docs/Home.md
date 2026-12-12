@@ -10,3 +10,4 @@ Open `docs/` as an Obsidian vault. Agents: start at [[../AGENTS|AGENTS]].
 **Quality:** [[QUALITY_STANDARDS]] · [[TESTING]] · [[TROUBLESHOOTING]] · [[SECURITY]] · [[../CHANGELOG|CHANGELOG]]
 
 **Series:** [[UNIVERSE_BIBLE]] · [[characters/PIXEL_PIP|Pixel Pip]] · [[DECISION_LOG]] · [[../PROJECT_STATUS|PROJECT_STATUS]]
+**Story:** [[STORY_ENGINE]] · [[EPISODE_STRUCTURE]] · [[CONTINUITY_GUIDE]] · [[episodes/EPISODE_INDEX|Episode index]] · [[locations/README|Locations]]

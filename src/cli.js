@@ -8,6 +8,9 @@ import { compile, planTiming } from './compile.js';
 import { voice, mix } from './audio.js';
 import { qa } from './qa.js';
 import { FORMATS } from './styles.js';
+import { validate as validateStory } from './story/validate.js';
+import { loadLedger, saveLedger, commitEpisode } from './story/ledger.js';
+import * as ep from './story/produce.js';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const GM = join(ROOT, 'node_modules/.bin/givemotion');
 const [cmd, projArg, ...rest] = process.argv.slice(2);
@@ -77,5 +80,17 @@ switch (cmd) {
   case 'render': render(resolve(projArg), { quality: flag('quality', 'standard'), scene: flag('scene') }); break;
   case 'qa': { const p = resolve(projArg); const sb = J(join(p, 'storyboard.json')); const [W, H] = FORMATS[sb.format]; const { timing } = J(join(p, 'build/timing.json')); const r = qa(join(p, 'build/out/video.mp4'), { size: `${W}x${H}`, duration: timing.total }); writeFileSync(join(p, 'build/qa.json'), JSON.stringify(r, null, 1)); console.log(JSON.stringify(r, null, 1)); process.exit(r.pass ? 0 : 5); }
   case 'make': { const p = resolve(projArg); if (!existsSync(join(p, 'storyboard.json'))) { console.error('no storyboard.json — author it (see AGENTS.md) or run the director'); process.exit(1); } await build(p); render(p, { quality: flag('quality', 'standard') }); run(process.execPath, [fileURLToPath(import.meta.url), 'qa', p], { inherit: true }); break; }
-  default: console.log('studio <doctor|new|analyze|voice|build|render|qa|make> <project> [--quality draft|standard|high] [--scene id]');
+  case 'story': { // studio story <check|voice|mix|render|make|commit> <episode-dir>
+    const dir = resolve(rest[0] || '.'); const sp = join(dir, 'story.json'); const lp = join(ROOT, 'canon/continuity.json');
+    const story = J(sp); const tp = join(dir, 'build/timing.json'); const ledger = loadLedger(lp);
+    const check = () => { const r = validateStory(story, ledger, existsSync(tp) ? J(tp) : null); r.warnings.forEach((w) => log('warn:', w)); r.errors.forEach((e) => console.error('✖', e)); console.log(r.ok ? '✔ story valid' : '✖ story invalid'); return r.ok; };
+    if (projArg === 'check') process.exit(check() ? 0 : 2);
+    if (projArg === 'voice') { ep.voices(dir, story); log('voices + timing.json written'); break; }
+    if (projArg === 'mix') { const t = J(tp); const wav = ep.mix(dir, story, t); log('audio →', wav); break; }
+    if (projArg === 'commit') { if (!check()) process.exit(2); saveLedger(lp, commitEpisode(ledger, story)); log('committed', story.id, 'to canon/continuity.json'); break; }
+    if (projArg === 'render') { log('video →', ep.render(dir)); break; }
+    if (projArg === 'make') { mkdirSync(join(dir, 'build'), { recursive: true }); const t = ep.voices(dir, story); if (!validateStory(story, ledger, t).ok) { console.error('story invalid after voice timing; run: studio story check'); process.exit(2); }
+      const v = ep.render(dir); const wav = ep.mix(dir, story, t); const out = ep.mux(v, wav, join(dir, 'build', story.id + '.mp4')); const r = qa(out, { size: '1080x1920', duration: story.duration }); writeFileSync(join(dir, 'build/qa.json'), JSON.stringify(r, null, 1)); console.log(JSON.stringify(r.checks)); log(r.pass ? 'QA pass →' : 'QA FAIL →', out); process.exit(r.pass ? 0 : 5); }
+    console.log('studio story <check|voice|mix|render|make|commit> <episode-dir>'); break; }
+  default: console.log('studio <doctor|story|new|analyze|voice|build|render|qa|make> <project> [--quality draft|standard|high] [--scene id]');
 }

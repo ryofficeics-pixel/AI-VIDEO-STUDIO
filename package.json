@@ -15,7 +15,7 @@
     "studio": "node src/cli.js",
     "serve": "node src/cli.js serve",
     "doctor": "node src/cli.js doctor",
-    "test": "node --test test/"
+    "test": "node --test test/*.test.js"
   },
   "dependencies": {
     "givemotion": "0.1.8",

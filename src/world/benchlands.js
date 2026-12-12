@@ -1,5 +1,5 @@
 // The Benchlands — reusable environment builder (browser ES module). 1 cm ≈ 1.9 units. Pip ≈ 1.6 units tall.
-export function buildBenchlands(THREE) {
+export function buildBenchlands(THREE, opts = {}) { // opts.bare: floor + far landmarks only (episodes place their own props)
   const g = new THREE.Group(); g.name = 'benchlands';
   const std = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.7, ...o });
   const rnd = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
@@ -23,6 +23,7 @@ export function buildBenchlands(THREE) {
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(260, 150), std('#ffffff', { map: tex, roughness: 0.85 }));
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; floor.position.set(40, 0, -20); g.add(floor);
 
+  const propStart = g.children.length;
   // pencil (hex) lying across the path, along z
   const pencil = new THREE.Group(); const R = 1.25, L = 44;
   const body = sh(new THREE.Mesh(new THREE.CylinderGeometry(R, R, L, 6), std('#F2C14E', { roughness: 0.45 })));
@@ -53,6 +54,7 @@ export function buildBenchlands(THREE) {
   };
   [[22, -9, 6], [27.5, 1, 4.2], [33, -9, 7.5], [22, -6, 5], [34, -3, 6], [26, -12, 8], [38, 5, 5]].forEach(([x, z, h]) => screw(x, z, h, 1.2 + rnd() * 0.5, (rnd() - 0.5) * 0.15));
 
+  if (opts.bare) g.children.splice(propStart);
   // Mug Canyon (landmark)
   const mug = new THREE.Group(); const mr = 12, mh = 18;
   mug.add(sh(new THREE.Mesh(new THREE.CylinderGeometry(mr, mr * 0.95, mh, 48, 1, true), std('#C8553D', { roughness: 0.25, side: THREE.DoubleSide }))));
@@ -63,8 +65,8 @@ export function buildBenchlands(THREE) {
   mug.position.set(50, mh / 2, -16); g.add(mug);
 
   // Vise Cliffs (distant steel mass)
-  const vise = sh(new THREE.Mesh(new THREE.BoxGeometry(30, 34, 14), std('#6F7A86', { metalness: 0.2, roughness: 0.6 }))); vise.position.set(-30, 17, -42); g.add(vise);
-  const jaw = sh(new THREE.Mesh(new THREE.BoxGeometry(10, 26, 14), std('#59646F', { metalness: 0.2, roughness: 0.6 }))); jaw.position.set(-8, 13, -42); g.add(jaw);
+  const vise = sh(new THREE.Mesh(new THREE.BoxGeometry(30, 34, 14), std('#6F7A86', { metalness: 0.2, roughness: 0.6 }))); vise.position.set(-50, 17, -95); g.add(vise);
+  const jaw = sh(new THREE.Mesh(new THREE.BoxGeometry(10, 26, 14), std('#59646F', { metalness: 0.2, roughness: 0.6 }))); jaw.position.set(-28, 13, -95); g.add(jaw);
 
   // sawdust motes (animated by caller via g.userData.motes)
   const N = 220, pos = new Float32Array(N * 3);

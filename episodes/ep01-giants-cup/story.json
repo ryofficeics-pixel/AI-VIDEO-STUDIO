@@ -1,0 +1,53 @@
+{
+  "id": "ep01",
+  "title": "The Giant's Cup",
+  "series": "pip-benchlands",
+  "duration": 60,
+  "formats": ["9:16"],
+  "premise": "A Giant slams an espresso cup down on Pip's scarf and she has 60 seconds before he comes back for it.",
+  "principle": { "name": "lever", "fact": "A lever turns a small push into a big lift; the closer the pivot is to the heavy load, the more the same push does." },
+  "hook": { "type": "unexpected-event", "t": 1.8, "visual": "A shadow swallows the floor, a giant cup crashes down behind running Pip and snags her scarf." },
+  "cast": ["pip"],
+  "locations": ["plank-plains"],
+  "props": { "uses": ["ruler", "pencil-stub", "espresso-cup"], "introduces": ["espresso-cup", "pencil-stub"], "callbacks": ["ruler"] },
+  "unresolved": ["The Giant keeps putting things down on Pip."],
+  "beats": [
+    { "id": "b1", "kind": "hook", "t0": 0, "t1": 3, "summary": "Shadow, crash, Pip yanked back by her snagged scarf." },
+    { "id": "b2", "kind": "problem", "t0": 3, "t1": 13, "summary": "Scarf pinned under the cup; pulling fails; footsteps announce the Giant's return." },
+    { "id": "b3", "kind": "investigate", "t0": 13, "t1": 19, "summary": "Pip spots a ruler and a pencil stub: lever idea (narrator names the principle)." },
+    { "id": "b4", "kind": "complication", "t0": 19, "t1": 34, "summary": "First attempt with the pivot far from the cup fails; narrator explains pivot placement." },
+    { "id": "b5", "kind": "payoff", "t0": 34, "t1": 43, "summary": "She rolls the pencil close to the cup, stomps the ruler, the rim lifts, scarf slides free." },
+    { "id": "b6", "kind": "twist", "t0": 43, "t1": 50, "summary": "A giant-hand shadow lifts the cup away and leaves a coffee ring." },
+    { "id": "b7", "kind": "finale", "t0": 50, "t1": 60, "summary": "Pip recaps the rule; the cup comes down on her again." }
+  ],
+  "lines": [
+    { "id": "l01", "who": "pip", "t": 0.2, "text": "Uh-oh, uh-oh, uh-oh!" },
+    { "id": "l02", "who": "pip", "t": 2.7, "text": "My scarf! It's stuck!" },
+    { "id": "l03", "who": "pip", "t": 4.6, "text": "Pull... pull... PULL!" },
+    { "id": "l04", "who": "pip", "t": 7.5, "text": "Was that... a footstep?" },
+    { "id": "l05", "who": "pip", "t": 9.8, "text": "The Giant's coming back for his cup. Think, Pip. Think!" },
+    { "id": "l06", "who": "narrator", "t": 13.4, "text": "A lever turns a small push into a big lift." },
+    { "id": "l07", "who": "pip", "t": 16.9, "text": "A ruler and a pencil. Let's try it!" },
+    { "id": "l08", "who": "pip", "t": 20.2, "text": "Hup!" },
+    { "id": "l09", "who": "pip", "t": 23.0, "text": "Nothing?! It's way too heavy!" },
+    { "id": "l10", "who": "narrator", "t": 27.0, "text": "The secret is the pivot. Put it closer to the heavy thing, and the same push does much more." },
+    { "id": "l11", "who": "pip", "t": 34.3, "text": "Closer... closer..." },
+    { "id": "l12", "who": "pip", "t": 37.3, "text": "Here goes everything!" },
+    { "id": "l13", "who": "pip", "t": 40.6, "text": "Yes! I'm free!" },
+    { "id": "l14", "who": "pip", "t": 43.2, "text": "Hide!" },
+    { "id": "l15", "who": "pip", "t": 49.6, "text": "He took his cup... and left a ring." },
+    { "id": "l16", "who": "pip", "t": 53.0, "text": "Pivot close to the load. Got it!" },
+    { "id": "l17", "who": "pip", "t": 57.0, "text": "Oh, come ON!" }
+  ],
+  "cues": [
+    { "type": "whoosh", "t": 1.0, "gain": 0.8 }, { "type": "impact", "t": 1.8, "gain": 1.0 },
+    { "type": "impact", "t": 7.0, "gain": 0.45 }, { "type": "pop", "t": 16.6 }, { "type": "shimmer", "t": 16.6, "gain": 0.7 },
+    { "type": "pop", "t": 20.4 }, { "type": "pop", "t": 21.8 }, { "type": "impact", "t": 24.4, "gain": 0.6 },
+    { "type": "tick", "t": 34.6 }, { "type": "tick", "t": 35.0 }, { "type": "tick", "t": 35.4 }, { "type": "tick", "t": 35.8 }, { "type": "tick", "t": 36.2 },
+    { "type": "impact", "t": 39.8, "gain": 0.5 }, { "type": "pop", "t": 39.9 }, { "type": "shimmer", "t": 40.2 },
+    { "type": "impact", "t": 42.5, "gain": 0.9 }, { "type": "whoosh", "t": 43.2, "gain": 1.0 }, { "type": "whoosh", "t": 45.6, "gain": 0.9 },
+    { "type": "shimmer", "t": 51.0, "gain": 0.6 }, { "type": "impact", "t": 56.2, "gain": 0.7 }, { "type": "whoosh", "t": 56.8, "gain": 0.9 }, { "type": "impact", "t": 58.0, "gain": 1.0 }
+  ],
+  "music": { "mood": "cinematic", "bpm": 92, "seed": 11 },
+  "voices": { "pip": "af_sky", "narrator": "af_heart" }
+}

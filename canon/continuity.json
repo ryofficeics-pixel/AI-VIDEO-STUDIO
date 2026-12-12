@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "characters": { "pip": { "status": "proposal-v0.2", "traits": ["curious", "impatient", "talks to herself"] } },
+  "locations": ["plank-plains", "pencil-ridge", "mug-canyon", "the-under", "vise-cliffs", "pips-nook"],
+  "props": ["ruler", "pencil", "coin", "screw", "mug-canyon-mug"],
+  "episodes": [],
+  "gags": [],
+  "threads": []
+}

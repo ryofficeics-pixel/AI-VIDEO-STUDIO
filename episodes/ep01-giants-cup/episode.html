@@ -1,0 +1,238 @@
+<!doctype html>
+<!--
+EP01 "The Giant's Cup" — 60 s, 9:16, real 3D (Three.js via givemotion). Story/lines/cues: story.json; voice timing: build/timing.json (npm run story -- voice).
+World coords: cup centre = origin, camera mostly on +z. Ruler lever runs along z (load end under the cup rim at z=5.8, 15 long).
+Lever numbers: pivot (pencil top) y=1.0; load arm a = zf-5.8; rest tilt asin(1/a) puts the load end on the floor; pressing the effort end to the floor lifts the load end ≈1.4.
+-->
+<html data-width="1080" data-height="1920" data-fps="30" data-duration="60">
+<head><style>
+body{margin:0;background:#EBCB93}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.ui{position:absolute;inset:0;pointer-events:none;font-family:'Nunito',sans-serif}
+.ep{position:absolute;left:54px;top:70px;font-family:'Bebas Neue',sans-serif;font-size:58px;letter-spacing:.1em;color:#FFF8E7;text-shadow:0 4px 0 #7A3B66;opacity:0}
+.sub{position:absolute;left:60px;right:60px;bottom:210px;text-align:center;font-weight:900;font-size:60px;line-height:1.12;color:#fff;text-shadow:0 0 6px #3a1d33,0 4px 0 #7A3B66,0 0 18px rgba(58,29,51,.8);opacity:0}
+.sub.n{color:#C9F7EC;font-style:italic}
+.dia{position:absolute;left:90px;right:90px;top:190px;height:470px;border-radius:36px;background:rgba(255,248,231,.9);box-shadow:0 10px 0 #7A3B66;opacity:0}
+.dia svg{width:100%;height:100%}
+.end{position:absolute;left:0;right:0;top:760px;text-align:center;font-family:'Bebas Neue',sans-serif;font-size:130px;letter-spacing:.06em;color:#FFE27A;text-shadow:0 8px 0 #7A3B66;opacity:0}
+.end small{display:block;font-size:48px;color:#FFF8E7;letter-spacing:.2em}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<div class="ui" id="ui">
+  <div class="ep" id="ep">EP. 01 · THE GIANT'S CUP</div>
+  <div class="dia" id="dia"><svg viewBox="0 0 900 470">
+    <rect x="60" y="316" width="780" height="14" rx="7" fill="#C9A66B"/>
+    <g id="bar"><rect x="90" y="276" width="720" height="22" rx="8" fill="#F1E3BD" stroke="#7A3B66" stroke-width="5"/>
+      <rect x="92" y="228" width="120" height="48" rx="10" fill="#8B7B6B" stroke="#7A3B66" stroke-width="5"/><text x="152" y="260" font-size="30" font-weight="900" fill="#fff" text-anchor="middle">LOAD</text>
+      <text x="700" y="250" font-size="34" font-weight="900" fill="#FF4F81" text-anchor="middle">PUSH ↓</text></g>
+    <polygon id="fulc" points="0,0 -34,52 34,52" fill="#F2C14E" stroke="#7A3B66" stroke-width="5"/>
+    <text id="cap1" x="450" y="410" font-size="42" font-weight="900" fill="#7A3B66" text-anchor="middle">pivot far from load: weak lift</text>
+    <text id="cap2" x="450" y="410" font-size="42" font-weight="900" fill="#1C8F7A" text-anchor="middle" opacity="0">pivot near load: BIG lift</text>
+  </svg></div>
+  <div id="subs"></div>
+  <div class="end" id="end">THE GIANT'S CUP<small>PIP · THE BENCHLANDS</small></div>
+</div>
+<script type="module">
+import * as T from '../../node_modules/three/build/three.module.min.js';
+import { createPip } from '../../src/world/pip.js';
+import { buildBenchlands } from '../../src/world/benchlands.js';
+import { resetPose, idle, walk, wave, crouchSquash, ease, lerp } from '../../src/world/anim.js';
+import story from './story.json' with { type: 'json' };
+import timing from './build/timing.json' with { type: 'json' };
+const W = 1080, H = 1920, S = ease.smooth, cl = ease.clamp01, seg = (t, a, b) => cl((t - a) / (b - a));
+const r = new T.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true });
+r.setSize(W, H, false); r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap; r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.05;
+const sc = new T.Scene(); sc.background = new T.Color('#EBCB93'); sc.fog = new T.Fog('#EBCB93', 40, 150);
+const key = new T.DirectionalLight('#FFE2B0', 3.4); key.castShadow = true; key.shadow.mapSize.set(4096, 4096); key.shadow.radius = 3; key.shadow.bias = -0.0004;
+Object.assign(key.shadow.camera, { left: -32, right: 32, top: 32, bottom: -32, near: 1, far: 120 }); key.position.set(18, 34, 24); sc.add(key, key.target);
+const rim = new T.DirectionalLight('#9ED0FF', 1.0); rim.position.set(-20, 14, -20); sc.add(rim);
+const hemi = new T.HemisphereLight('#D6E6FF', '#B8864F', 1.0); sc.add(hemi);
+const world = buildBenchlands(T, { bare: true }); sc.add(world);
+const std = (c, o = {}) => new T.MeshStandardMaterial({ color: c, roughness: 0.6, ...o });
+const sh = (m) => { m.castShadow = m.receiveShadow = true; return m; };
+
+// ---- espresso cup (r 7.5, h 8) with pivot at the far (-z) bottom edge so lifting the +z rim tilts it
+const cupRoot = new T.Group(); sc.add(cupRoot);
+const cupPivot = new T.Group(); cupPivot.position.z = -7.5; cupRoot.add(cupPivot);
+const cup = new T.Group(); cup.position.z = 7.5; cupPivot.add(cup);
+const prof = [[0.001, 0], [5, 0], [5.4, 0.4], [7.5, 8], [7.0, 8], [5.1, 1.0], [0.001, 1.0]].map(([x, y]) => new T.Vector2(x, y));
+cup.add(sh(new T.Mesh(new T.LatheGeometry(prof, 64), std('#F7F2EA', { roughness: 0.25, side: T.DoubleSide }))));
+const band = sh(new T.Mesh(new T.CylinderGeometry(6.56, 6.16, 1.3, 64, 1, true), std('#6C8EBF', { roughness: 0.3, side: T.DoubleSide }))); band.position.y = 3.6; cup.add(band);
+const coffee = new T.Mesh(new T.CircleGeometry(6.0, 48), std('#3B2214', { roughness: 0.1 })); coffee.rotation.x = -Math.PI / 2; coffee.position.y = 5.6; cup.add(coffee);
+const handle = sh(new T.Mesh(new T.TorusGeometry(2.4, 0.6, 12, 32, Math.PI * 1.15), std('#F7F2EA', { roughness: 0.25 }))); handle.position.set(7.0, 4.4, 0); handle.rotation.z = -Math.PI * 0.575; cup.add(handle);
+// ---- lever
+const leverG = new T.Group(); sc.add(leverG);
+const ruler = new T.Group(); leverG.add(ruler);
+const rc = document.createElement('canvas'); rc.width = 512; rc.height = 128; const rx = rc.getContext('2d'); rx.fillStyle = '#F1E3BD'; rx.fillRect(0, 0, 512, 128); rx.fillStyle = '#3a2a18'; rx.font = 'bold 20px sans-serif';
+for (let i = 0; i <= 30; i++) { const x = 8 + i * 16; rx.fillRect(x, 0, 3, i % 5 === 0 ? 46 : 26); if (i % 5 === 0) rx.fillText(String(i / 5), x + 5, 74); }
+const rt = new T.CanvasTexture(rc); rt.colorSpace = T.SRGBColorSpace; rt.center.set(0.5, 0.5); rt.rotation = Math.PI / 2;
+const rulerMesh = sh(new T.Mesh(new T.BoxGeometry(3, 0.35, 15), [std('#D9C28F'), std('#D9C28F'), std('#fff', { map: rt }), std('#D9C28F'), std('#D9C28F'), std('#D9C28F')])); ruler.add(rulerMesh);
+const pencil = new T.Group(); leverG.add(pencil);
+const pb = sh(new T.Mesh(new T.CylinderGeometry(0.5, 0.5, 9, 6), std('#F2C14E', { roughness: 0.45 }))); pb.rotation.z = Math.PI / 2; pencil.add(pb);
+const pe = sh(new T.Mesh(new T.CylinderGeometry(0.46, 0.46, 0.8, 12), std('#F08A9B'))); pe.rotation.z = Math.PI / 2; pe.position.x = 4.7; pencil.add(pe);
+const pt = sh(new T.Mesh(new T.ConeGeometry(0.5, 1.2, 6), std('#E8C99B'))); pt.rotation.z = Math.PI / 2; pt.position.x = -5.1; pencil.add(pt);
+// ---- shadows, ring, hand shadow
+const dec = (mat, geo, y) => { const m = new T.Mesh(geo, mat); m.rotation.x = -Math.PI / 2; m.position.y = y; sc.add(m); return m; };
+const cupShadow = dec(new T.MeshBasicMaterial({ color: '#1a1008', transparent: true, opacity: 0, depthWrite: false }), new T.CircleGeometry(8.2, 48), 0.02);
+const rcv = document.createElement('canvas'); rcv.width = rcv.height = 512; const rg = rcv.getContext('2d');
+rg.strokeStyle = 'rgba(70,38,18,.85)'; rg.lineWidth = 16; rg.beginPath(); rg.arc(256, 256, 190, 0, 6.3); rg.stroke(); rg.strokeStyle = 'rgba(70,38,18,.35)'; rg.lineWidth = 34; rg.beginPath(); rg.arc(256, 256, 176, 0, 6.3); rg.stroke();
+rg.fillStyle = 'rgba(70,38,18,.8)'; [[256, 448, 18], [330, 440, 10], [150, 420, 9]].forEach(([x, y, q]) => { rg.beginPath(); rg.arc(x, y, q, 0, 6.3); rg.fill(); });
+const ringTex = new T.CanvasTexture(rcv); ringTex.colorSpace = T.SRGBColorSpace;
+const ringDecal = dec(new T.MeshBasicMaterial({ map: ringTex, transparent: true, opacity: 0, depthWrite: false }), new T.PlaneGeometry(15.5, 15.5), 0.03);
+const hc = document.createElement('canvas'); hc.width = hc.height = 1024; const hg = hc.getContext('2d'); hg.filter = 'blur(10px)'; hg.fillStyle = '#000';
+hg.beginPath(); hg.ellipse(512, 640, 190, 230, 0, 0, 6.3); hg.fill(); // palm
+[[-150, 360, -0.38, 260], [-55, 300, -0.12, 320], [50, 300, 0.1, 340], [150, 340, 0.3, 300], [-215, 560, -1.15, 210]].forEach(([dx, dy, rot, len]) => { hg.save(); hg.translate(512 + dx, 640 - 100 + (dy - 330)); hg.rotate(rot); hg.beginPath(); hg.roundRect(-34, -len, 68, len + 60, 34); hg.fill(); hg.restore(); });
+const handTex = new T.CanvasTexture(hc);
+const hand = dec(new T.MeshBasicMaterial({ map: handTex, transparent: true, opacity: 0, depthWrite: false, color: '#10080a' }), new T.PlaneGeometry(80, 80), 0.06); hand.rotation.z = -Math.PI / 2; // fingers point toward +x
+// ---- Pip + scarf ribbon
+const pip = createPip(T); pip.root.rotation.order = 'YXZ'; pip.tail.visible = false; sc.add(pip.root);
+const ribMat = std('#7FD8C8', { emissive: '#7FD8C8', emissiveIntensity: 0.15 }); let ribMesh = null;
+const PIN = new T.Vector3(2.2, 0.16, 6.7), RIB_LEN = 12.4;
+function ribbon(a, b, len, flutter = 0, t = 0) {
+  const d = a.distanceTo(b), slack = Math.sqrt(Math.max(0, len * len - d * d));
+  const mid = a.clone().lerp(b, 0.5); mid.y = Math.max(0.12, mid.y - slack * 0.32); mid.x += Math.sin(t * 6) * flutter + Math.sin(slack) * 0.3 * Math.min(1, slack / 3); 
+  const q1 = a.clone().lerp(mid, 0.5), q2 = mid.clone().lerp(b, 0.5); q1.y = Math.max(0.12, q1.y - slack * 0.1); q2.y = Math.max(0.12, q2.y - slack * 0.1);
+  const curve = new T.CatmullRomCurve3([a, q1, mid, q2, b]);
+  if (ribMesh) { sc.remove(ribMesh); ribMesh.geometry.dispose(); }
+  ribMesh = new T.Mesh(new T.TubeGeometry(curve, 28, 0.13, 6), ribMat); ribMesh.castShadow = true; sc.add(ribMesh);
+}
+
+// ---- scripted state
+const RUL = { x: -2.5, zl: 5.8, L: 15, py: 1.0 };
+const zf = (t) => 14.8 - 5 * S(seg(t, 34.4, 37.2));
+const alpha0 = (t) => Math.asin(RUL.py / (zf(t) - RUL.zl));
+function alphaNow(t) { // rad, + = effort end up
+  const a0 = alpha0(t); const dn = -0.0906;
+  if (t >= 39.55 && t < 40.5) return lerp(a0, dn, S(seg(t, 39.62, 39.8))) - 0; 
+  if (t >= 40.5 && t < 41.0) return lerp(dn, a0, S(seg(t, 40.5, 40.8)));
+  if (t > 19.8 && t < 25 && t < 34.4) return a0 - 0.004 * Math.sin(t * 9) * Math.exp(-((t - 20.4) % 1.4) * 5);
+  return a0;
+}
+const rulerTop = (z, t) => { const f = zf(t), al = alphaNow(t); return RUL.py + 0.35 + (z - f) * Math.tan(al); };
+const THUMPS = [[1.8, 1.0], [7.0, 0.35], [24.4, 0.45], [42.5, 0.9], [56.2, 0.7], [58.0, 1.1], [40.9, 0.3]];
+const PIPX = 2.2;
+function pipState(t) { // x,y,z, ry, rx, rz, mode, extra
+  if (t < 1.8) return { x: PIPX, y: 0, z: lerp(8.5, 19, t / 1.8), ry: 0, mode: 'runscared', ph: t * 17 };
+  if (t < 3.0) { const u = S(seg(t, 1.8, 2.5)), v = S(seg(t, 2.4, 3.0)); return { x: PIPX, y: 0.2 * u * (1 - v), z: 19 - 2.4 * u, ry: 0, rx: -1.45 * u * (1 - v), mode: 'flop' }; }
+  if (t < 7.2) { const p = Math.max(0, Math.sin((t - 4.5) * 4.2)); const pulling = t > 4.5 && t < 6.2; return { x: PIPX, y: 0, z: 16.6 + (pulling ? 1.2 * p : 0.4 * Math.sin(t * 2)), ry: 0, rx: pulling ? -0.3 * p : 0, mode: t < 4.5 ? 'tugidle' : (t < 6.2 ? 'pull' : 'tired'), p }; }
+  if (t < 9.2) return { x: PIPX, y: 0, z: 16.6, ry: lerp(0, Math.PI, S(seg(t, 7.3, 8.0))), mode: 'startled' };
+  if (t < 12.8) { const w = seg(t, 8.9, 10.6); return { x: PIPX, y: 0, z: lerp(16.6, 9.2, S(w)), ry: Math.PI, rx: 0, mode: w < 1 ? 'walk' : 'push', ph: t * 11, pu: Math.sin(t * 5) }; }
+  if (t < 16.4) { const w = seg(t, 12.9, 14.0); return { x: PIPX, y: 0, z: lerp(9.2, 16.4, S(w)), ry: lerp(Math.PI, 0, S(seg(t, 12.9, 13.5))), mode: w < 1 ? 'walkback' : 'look', ph: t * 9 }; }
+  if (t < 17.8) return { x: PIPX, y: Math.max(0, 1.6 * 4 * seg(t, 16.4, 17.2) * (1 - seg(t, 16.4, 17.2))), z: 16.4, ry: 0, mode: 'idea' };
+  if (t < 19.8) { const u = S(seg(t, 17.8, 19.0)); const z = lerp(16.4, 18.3, u), x = lerp(PIPX, RUL.x, u); const hop = seg(t, 19.0, 19.8); return { x, y: lerp(0, rulerTop(18.3, t), S(hop)) + Math.sin(hop * 3.14) * 1.2, z, ry: lerp(0, 0.0, 1), mode: hop > 0 && hop < 1 ? 'jump' : 'walk', ph: t * 10 }; }
+  if (t < 25.2) { // on ruler, failing attempts
+    const j1 = seg(t, 20.0, 20.75), j2 = seg(t, 21.4, 22.2); const jy = 2.6 * 4 * j1 * (1 - j1) * (j1 < 1 ? 1 : 0) + 3.4 * 4 * j2 * (1 - j2) * (j2 < 1 ? 1 : 0);
+    return { x: RUL.x, y: rulerTop(18.3, t) + jy, z: 18.3, ry: 0, mode: t < 22.4 ? ((j1 > 0 && j1 < 1) || (j2 > 0 && j2 < 1) ? 'jump' : 'crouch') : (t < 24 ? 'lookdown' : 'sit'), ph: 0, c: (t > 19.8 && t < 20.0) || (t > 21.2 && t < 21.4) ? 1 : 0 };
+  }
+  if (t < 33.4) return { x: RUL.x, y: rulerTop(18.3, t) - 0.35, z: 18.3, ry: 0, mode: t < 29 ? 'sit' : 'lookside' };
+  if (t < 34.4) { const u = S(seg(t, 33.4, 34.3)); return { x: lerp(RUL.x, 1.6, u), y: lerp(rulerTop(18.3, t), 0, S(seg(t, 33.4, 33.9))), z: lerp(18.3, zf(34.4) + 0.9, u), ry: Math.PI, mode: 'walk', ph: t * 10 }; }
+  if (t < 37.4) { const z = zf(t) + 0.9; return { x: 1.6, y: 0, z, ry: Math.PI, mode: 'push', pu: 1, ph: t * 8 }; }
+  if (t < 38.2) { const u = S(seg(t, 37.4, 38.1)); return { x: lerp(1.6, RUL.x, u), y: Math.sin(seg(t, 37.9, 38.2) * 1.5) * 0, z: lerp(zf(t) + 0.9, 17.8, u), ry: 0, mode: 'walkback', ph: t * 12 }; }
+  if (t < 39.55) { const hop = seg(t, 38.2, 38.8); const j = seg(t, 39.05, 39.55); const yb = rulerTop(17.8, t);
+    return { x: RUL.x, y: hop < 1 ? lerp(0, yb, S(hop)) + Math.sin(hop * 3.14) * 1.6 : yb + 4.2 * Math.sin(j * 3.14), z: 17.8, ry: 0, mode: hop < 1 ? 'jump' : (j > 0 ? 'jump' : 'crouch'), c: j <= 0 && hop >= 1 ? 1 : 0 }; }
+  if (t < 40.5) return { x: RUL.x, y: rulerTop(17.8, t), z: 17.8, ry: 0, mode: 'land' };
+  if (t < 41.1) { const u = seg(t, 40.5, 41.1); return { x: lerp(RUL.x, PIPX, S(u)), y: 3.4 * 4 * u * (1 - u) * (u < 1 ? 1 : 0), z: 17.8, ry: 0, mode: 'jump' }; }
+  if (t < 43.0) return { x: PIPX, y: Math.abs(Math.sin((t - 41.1) * 6)) * 0.6, z: 17.8, ry: (t - 41.1) * 6.0, mode: 'dance' };
+  if (t < 44.6) { const u = S(seg(t, 43.0, 43.9)); return { x: lerp(PIPX, -1, u), y: 0, z: lerp(17.8, 21.5, u), ry: lerp(0.3, 0.0, u), mode: u < 1 ? 'run' : 'hide', ph: t * 18 }; }
+  if (t < 49.4) return { x: -1, y: 0, z: 21.5, ry: 0, mode: 'hide' };
+  if (t < 53.0) { const u = S(seg(t, 49.4, 51.6)); return { x: lerp(-1, 0, u), y: 0, z: lerp(21.5, 4, u), ry: Math.PI * (1 - 0) * (u < 1 ? 1 : 0.0) + (u >= 1 ? Math.PI : 0), mode: u < 1 ? 'walk' : 'lookup', ph: t * 7 }; }
+  if (t < 56.4) { const u = seg(t, 53.0, 56.4); return { x: 0, y: Math.max(0, Math.sin(seg(t, 53.4, 54.0) * 3.14) * 1.2), z: 4, ry: Math.PI + (t > 53.4 && t < 54.4 ? (t - 53.4) * 6.28 : 0), mode: t < 54.6 ? 'cheer' : 'idle2' }; }
+  return { x: 0, y: 0, z: 4, ry: 0, mode: t < 57.4 ? 'lookup' : 'duck' };
+}
+const MOODS = [[0, 'surprised'], [2.6, 'worried'], [4.6, 'determined'], [6.2, 'worried'], [7.0, 'surprised'], [7.8, 'worried'], [9.0, 'determined'], [12.6, 'sad'], [13.2, 'worried'], [16.4, 'surprised'], [16.9, 'happy'], [19.8, 'determined'], [22.2, 'surprised'], [23.0, 'sad'], [29, 'worried'], [33.4, 'determined'], [39.6, 'happy'], [43.2, 'surprised'], [45, 'worried'], [49.2, 'neutral'], [50.8, 'happy'], [56.2, 'surprised'], [57.0, 'worried']];
+const mood = (t) => MOODS.reduce((m, x) => (t >= x[0] ? x[1] : m), 'neutral');
+
+// ---- camera keyframes [t, pos, look, fov]
+const CK = [
+  [0, [4.5, 1.6, 14.5], [1.8, 3.6, 5], 58], [1.8, [4.5, 2.0, 24.5], [1.8, 3.0, 11], 58], [2.6, [7, 4.2, 29], [1.5, 2.0, 14], 52], [8.0, [7, 4.2, 29], [1.5, 2.0, 13], 52],
+  [9.4, [8, 3.5, 21], [1.5, 2.2, 8.5], 52], [12.8, [6, 3.8, 24], [1.0, 2.0, 11], 52], [15.8, [4.5, 3.0, 25], [1.0, 2.2, 15], 50],
+  [16.0, [-9, 8, 31], [-1, 1.4, 12], 44], [34.0, [-9, 8, 31], [-1, 1.2, 12], 44], [34.6, [-8, 9, 34], [0, 1.0, 11], 46], [38.0, [-8, 9, 34], [0, 1.0, 12.5], 46],
+  [38.2, [-9, 7, 30], [-1.5, 2.0, 14], 42], [39.4, [-9, 7, 30], [-1.5, 2.2, 14], 42], [39.9, [-9, 2.2, 15], [0, 1.0, 6.8], 34], [40.8, [-9, 2.2, 15], [0, 1.0, 6.8], 34],
+  [41.4, [3, 5.5, 27], [1.5, 2.4, 14], 54], [43.0, [9, 11, 36], [0, 4, 6], 56], [49.0, [9, 11, 36], [0, 6, 4], 56], [53.0, [8, 6.5, 19], [0, 2.4, 3], 50], [56.0, [14, 17, 40], [0, 2, 3], 56],
+  [56.2, [4, 5.5, 21], [0, 4.5, 2], 56], [58.2, [3.5, 5.5, 25], [0, 4.2, 1], 56], [60, [3.5, 5.5, 25], [0, 4.2, 1], 56],
+];
+function camAt(t) { let i = 0; while (i < CK.length - 2 && t > CK[i + 1][0]) i++; const a = CK[i], b = CK[i + 1], u = S((t - a[0]) / Math.max(1e-3, b[0] - a[0])); return { p: a[1].map((v, j) => lerp(v, b[1][j], u)), l: a[2].map((v, j) => lerp(v, b[2][j], u)), f: lerp(a[3], b[3], u) }; }
+
+const cam = new T.PerspectiveCamera(55, W / H, 0.1, 400);
+const tmpN = new T.Vector3();
+gm.onFrame((t) => {
+  // --- cup
+  let cupY = 0, cupRotZ = 0, tilt = 0, flipped = false;
+  const alpha = alphaNow(t), a = zf(t) - RUL.zl; const loadY = Math.max(0, RUL.py - a * Math.sin(alpha)); const lam = (t > 39.5 && t < 41.0) ? loadY : 0;
+  if (t < 1.8) cupY = 55 * (1 - (t / 1.8) ** 2) + 0; else if (t < 44.8) { const tau = t - 1.8; cupY = 0.35 * Math.exp(-tau * 7) * Math.abs(Math.sin(tau * 26)); tilt = Math.atan(lam / 15) * (t > 40.9 ? Math.exp(-(t - 40.5) * 20) : 1); }
+  else if (t < 49.5) { const u = seg(t, 44.8, 48.4); cupY = 95 * u * u; cupRotZ = -0.5 * u; }
+  else cupY = 200;
+  cupRoot.position.set(0, cupY, 0); cupRoot.rotation.set(0, 0, cupRotZ); cupPivot.rotation.x = -tilt;
+  if (t >= 56.4) { // second cup: comes down upside-down over Pip
+    flipped = true; const u = seg(t, 56.6, 58.0); cupRoot.rotation.set(Math.PI, 0, 0); cupRoot.position.set(0, 8 + 70 * (1 - u * u), 0); cupPivot.rotation.x = 0;
+    if (u >= 1) cupRoot.position.y = 8 + 0.3 * Math.exp(-(t - 58.0) * 8) * Math.abs(Math.sin((t - 58.0) * 24));
+  }
+  const cupVisible = t < 49.4 || t >= 56.4; cupRoot.visible = cupVisible;
+  cupShadow.visible = cupVisible && !flipped; cupShadow.material.opacity = t < 1.8 ? 0.6 * S(t / 1.8) : (t < 44.8 ? 0.45 : 0.45 * (1 - seg(t, 44.8, 46.5))); cupShadow.scale.setScalar(t < 1.8 ? 0.3 + 0.7 * S(t / 1.8) : 1);
+  ringDecal.material.opacity = t > 44.9 && t < 57.9 ? 0.9 * S(seg(t, 44.9, 45.6)) : (t >= 57.9 ? 0 : 0);
+  // --- lever
+  const f = zf(t); ruler.position.set(RUL.x, 1.175, f); ruler.rotation.x = -alpha; rulerMesh.position.z = RUL.L / 2 - a;
+  const roll = (14.8 - f) / 0.5; pencil.position.set(0, 0.5, f); pencil.rotation.set(roll, 0, 0); pencil.position.x = -0.5; 
+  // --- hand shadow & light
+  const hz = t < 44.6 ? lerp(-90, -12, S(seg(t, 43.0, 44.6))) : (t < 48.4 ? -12 : lerp(-12, -100, S(seg(t, 48.4, 50.2))));
+  const hz2 = t >= 56.0 ? lerp(-90, -10, S(seg(t, 56.1, 57.9))) : 0;
+  const handOn = (t > 43.0 && t < 50.2) || t >= 56.0; hand.visible = handOn; hand.position.set(t >= 56 ? hz2 : hz, 0.06, 6); hand.material.opacity = handOn ? 0.7 * (t >= 56 ? S(seg(t, 56.1, 57.2)) : Math.min(S(seg(t, 43.0, 43.8)), 1 - S(seg(t, 49.4, 50.2)))) : 0;
+  key.intensity = 3.4 * (1 - (handOn ? hand.material.opacity * 0.9 : 0)); hemi.intensity = 1.0 - (handOn ? hand.material.opacity * 0.3 : 0);
+  // --- pip
+  const st = pipState(t); resetPose(pip); pip.root.position.set(st.x, st.y, st.z); pip.root.rotation.set(st.rx || 0, st.ry || 0, 0);
+  pip.setFace(mood(t));
+  const m = st.mode;
+  if (m === 'runscared') { walk(pip, st.ph, 1.15, 1.1); pip.updateFace({ lookX: 0, glow: 1.2 }); }
+  else if (m === 'flop') { pip.armL.rotation.z = 2.0; pip.armR.rotation.z = -2.0; pip.legL.rotation.x = -0.8; pip.legR.rotation.x = -0.4; pip.updateFace({ glow: 1.6, tipColor: '#FFFFFF' }); }
+  else if (m === 'tugidle') { idle(pip, t); pip.armL.rotation.x = -0.9; pip.armR.rotation.x = -0.9; }
+  else if (m === 'pull') { pip.armL.rotation.set(-1.0, 0, 0.1); pip.armR.rotation.set(-1.0, 0, -0.1); pip.legL.rotation.x = 0.3; pip.legR.rotation.x = -0.3; pip.torso.rotation.x = -0.2 * st.p; pip.updateFace({ glow: 0.9 }); }
+  else if (m === 'tired') { idle(pip, t); pip.head.rotation.x = 0.25; pip.updateFace({ glow: 0.3, tipColor: '#FF8A5C' }); }
+  else if (m === 'startled') { idle(pip, t); pip.head.rotation.x = -0.25; pip.updateFace({ lookY: 1, glow: 1.2 }); }
+  else if (m === 'walk' || m === 'walkback') { walk(pip, st.ph, 1, 0.5); }
+  else if (m === 'push') { pip.armL.rotation.set(-1.4, 0, 0.1); pip.armR.rotation.set(-1.4, 0, -0.1); pip.torso.rotation.x = 0.25 + 0.08 * (st.pu || 0); pip.legL.rotation.x = 0.5; pip.legR.rotation.x = -0.4; pip.updateFace({ glow: 0.9 }); }
+  else if (m === 'look') { idle(pip, t); pip.head.rotation.y = Math.sin((t - 14) * 2.2) * 0.7; pip.updateFace({ lookX: Math.sin((t - 14) * 2.2) }); }
+  else if (m === 'idea') { const u = seg(t, 16.4, 17.2); pip.armR.rotation.z = -2.6 * Math.sin(u * 3.14); pip.updateFace({ glow: 2, tipColor: '#FFFFFF' }); if (u > 0.4) pip.updateFace({ tipColor: '#FFE27A' }); }
+  else if (m === 'jump') { pip.legL.rotation.x = -0.9; pip.legR.rotation.x = 0.8; pip.armL.rotation.z = 2.4; pip.armR.rotation.z = -2.4; pip.updateFace({ glow: 1.3 }); }
+  else if (m === 'crouch') { crouchSquash(pip, st.c ? 1.2 : 0.3); pip.armL.rotation.set(0.4, 0, 0.3); pip.armR.rotation.set(0.4, 0, -0.3); pip.updateFace({ glow: 1 }); }
+  else if (m === 'land') { crouchSquash(pip, 0.9); pip.armL.rotation.z = 1.4; pip.armR.rotation.z = -1.4; pip.updateFace({ glow: 1.5 }); }
+  else if (m === 'lookdown') { idle(pip, t); pip.head.rotation.x = 0.5; pip.updateFace({ lookY: -1 }); }
+  else if (m === 'sit') { crouchSquash(pip, 1.4); pip.legL.rotation.x = -1.4; pip.legR.rotation.x = -1.4; pip.head.rotation.x = 0.35; pip.updateFace({ glow: 0.2, tipColor: '#7FA8FF' }); idle(pip, t); }
+  else if (m === 'lookside') { crouchSquash(pip, 1.4); pip.legL.rotation.x = -1.4; pip.legR.rotation.x = -1.4; pip.head.rotation.y = -0.8 * S(seg(t, 29, 30)); pip.updateFace({ lookX: -1, glow: 0.5 }); }
+  else if (m === 'dance') { wave(pip, t); pip.armL.rotation.z = 2.4 - Math.sin(t * 9) * 0.35; pip.updateFace({ glow: 1.8, tipColor: '#C77DFF' }); }
+  else if (m === 'run') { walk(pip, st.ph, 1.15, 1.2); pip.updateFace({ glow: 1.2 }); }
+  else if (m === 'hide') { crouchSquash(pip, 1.5); pip.armL.rotation.set(-2.6, 0, 0.6); pip.armR.rotation.set(-2.6, 0, -0.6); pip.head.rotation.x = 0.5; pip.updateFace({ eyeOpen: 0.4, glow: 0.4 }); }
+  else if (m === 'lookup') { idle(pip, t); pip.head.rotation.x = -0.5; pip.updateFace({ lookY: 1, glow: 0.6 + (t > 56.4 ? 1 : 0) }); }
+  else if (m === 'cheer') { pip.armL.rotation.z = 2.6; pip.armR.rotation.z = -2.6; pip.updateFace({ glow: 2, tipColor: '#FF8FB0' }); }
+  else if (m === 'idle2') { idle(pip, t); pip.updateFace({ glow: 1.2 }); }
+  else if (m === 'duck') { crouchSquash(pip, 1.6); pip.armL.rotation.set(-2.8, 0, 0.7); pip.armR.rotation.set(-2.8, 0, -0.7); pip.updateFace({ eyeOpen: 0.3 }); }
+  else idle(pip, t);
+  // --- scarf ribbon
+  pip.root.updateMatrixWorld(true); const neck = new T.Vector3(); pip.scarf.getWorldPosition(neck); neck.y += 0.05;
+  const pinned = t >= 1.8 && t < 39.82; let end, len = RIB_LEN;
+  if (t < 1.8) end = new T.Vector3(st.x + Math.sin(t * 20) * 0.5, 0.25 + Math.abs(Math.sin(t * 14)) * 0.4, st.z - 12.3);
+  else if (pinned) end = PIN.clone();
+  else { const w = S(seg(t, 39.82, 40.5)); len = lerp(RIB_LEN, 3.4, S(seg(t, 40.2, 41.6))); const back = new T.Vector3(-Math.sin(st.ry || 0), 0, -Math.cos(st.ry || 0)).multiplyScalar(len * 0.8); end = PIN.clone().lerp(neck.clone().add(back).setY(0.2 + Math.sin(t * 5) * 0.1), w); }
+  if (pinned && neck.distanceTo(end) > RIB_LEN) { const dir = neck.clone().sub(end).setLength(RIB_LEN); neck.copy(end.clone().add(dir)); }
+  ribbon(neck, end, len, t < 1.8 ? 0.4 : 0.05, t);
+  // --- camera (+ shakes)
+  const c = camAt(t); let shk = 0; for (const [ti, A] of THUMPS) if (t >= ti) shk += A * Math.exp(-(t - ti) * 7);
+  cam.fov = c.f; cam.updateProjectionMatrix(); cam.position.set(c.p[0] + Math.sin(t * 91) * shk * 0.5, c.p[1] + Math.cos(t * 83) * shk * 0.5, c.p[2]); cam.lookAt(c.l[0], c.l[1], c.l[2]);
+  world.userData.update(t); r.render(sc, cam);
+});
+
+// ---- subtitles from story/timing, title, lever diagram, end card
+const subs = document.getElementById('subs');
+const tl = gm.timeline('#ui');
+for (const l of story.lines) {
+  const d = timing[l.id].duration; const el = document.createElement('div'); el.className = 'sub' + (l.who === 'narrator' ? ' n' : ''); el.textContent = l.text; el.id = 'sub_' + l.id; subs.appendChild(el);
+  tl.to('#sub_' + l.id, { opacity: 1, duration: 0.12 }, l.t).to('#sub_' + l.id, { opacity: 0, duration: 0.12 }, l.t + Math.max(d + 0.2, 1 + 0.25 * l.text.split(' ').length));
+}
+tl.to('#ep', { opacity: 1, duration: 0.4 }, 3.6).to('#ep', { opacity: 0, duration: 0.4 }, 6.6)
+  .to('#dia', { opacity: 1, duration: 0.4 }, 27.6).to('#dia', { opacity: 0, duration: 0.4 }, 33.8)
+  .to('#end', { opacity: 1, duration: 0.5 }, 58.2);
+const fx = (x) => `translate(${x},316)`;
+tl.set('#fulc', { attr: { transform: fx(650) } }, 0).to('#fulc', { attr: { transform: fx(650) } }, 27.6).to('#fulc', { attr: { transform: fx(250) }, duration: 1.2, ease: 'power2.inOut' }, 31.0)
+  .to('#bar', { rotation: -2, transformOrigin: '650px 316px', duration: 0.5 }, 27.9).to('#bar', { rotation: 0, transformOrigin: '650px 316px', duration: 0.3 }, 28.6)
+  .to('#bar', { rotation: -9, transformOrigin: '250px 316px', duration: 0.6, ease: 'power2.out' }, 32.4)
+  .to('#cap1', { opacity: 0, duration: 0.3 }, 31.0).to('#cap2', { opacity: 1, duration: 0.3 }, 31.4);
+</script></body></html>
