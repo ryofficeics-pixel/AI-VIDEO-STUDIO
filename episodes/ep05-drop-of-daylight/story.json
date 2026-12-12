@@ -104,7 +104,8 @@
    "t": 0.6,
    "text": "[surprise 1]Lights out! [whisper 0.8]Pip? Where are you, Pip?",
    "emotion": "surprise",
-   "intensity": 0.9
+   "intensity": 0.9,
+   "dur": 1.05
   },
   {
    "id": "l02",
@@ -112,15 +113,17 @@
    "t": 3.49,
    "text": "[suspense 0.8]Something's dripping... [excited 0.8]a pipe!",
    "emotion": "suspense",
-   "intensity": 0.8
+   "intensity": 0.8,
+   "dur": 3.17
   },
   {
    "id": "l03",
    "who": "pip",
-   "t": 6.8,
+   "t": 6.86,
    "text": "[urgent 0.8]I need a light. [warm 0.8]And the Giant's lamp is far away.",
    "emotion": "urgent",
-   "intensity": 0.8
+   "intensity": 0.8,
+   "dur": 3.87
   },
   {
    "id": "l04",
@@ -128,31 +131,35 @@
    "t": 11.23,
    "text": "[warm 0.8]Refraction. [pause 0.25] Light bends as it enters water. [pause 0.2] A curved drop can focus a beam to a single bright spot.",
    "emotion": "warm",
-   "intensity": 0.8
+   "intensity": 0.8,
+   "dur": 8.17
   },
   {
    "id": "l05",
    "who": "pip",
-   "t": 18.74,
+   "t": 19.6,
    "text": "[excited 0.9]It's a *lens!* [excited 1]A lens made of water!",
    "emotion": "excited",
-   "intensity": 0.95
+   "intensity": 0.95,
+   "dur": 2.95
   },
   {
    "id": "l06",
    "who": "pip",
-   "t": 22.02,
+   "t": 22.75,
    "text": "[suspense 0.8]Come on, drip... [excited 0.8]bigger, rounder... [surprise 1]more!",
    "emotion": "suspense",
-   "intensity": 0.8
+   "intensity": 0.8,
+   "dur": 4.34
   },
   {
    "id": "l07",
    "who": "pip",
-   "t": 26,
+   "t": 27.29,
    "text": "[surprise 1]There! [excited 1]Daylight! [laugh 0.8]Ha ha!",
    "emotion": "surprise",
-   "intensity": 1
+   "intensity": 1,
+   "dur": 2.84
   },
   {
    "id": "l08",
@@ -160,7 +167,8 @@
    "t": 32,
    "text": "[warm 0.8]Look at the tiny sun on the floor.",
    "emotion": "warm",
-   "intensity": 0.8
+   "intensity": 0.8,
+   "dur": 1.96
   },
   {
    "id": "l09",
@@ -168,7 +176,8 @@
    "t": 37.5,
    "text": "[excited 0.8]Follow the light... [warm 0.9]step by step.",
    "emotion": "excited",
-   "intensity": 0.8
+   "intensity": 0.8,
+   "dur": 3.22
   },
   {
    "id": "l10",
@@ -176,7 +185,8 @@
    "t": 43,
    "text": "[dramatic 0.9]The brighter the spot, the stronger the lens.",
    "emotion": "dramatic",
-   "intensity": 0.9
+   "intensity": 0.9,
+   "dur": 0.64
   },
   {
    "id": "l11",
@@ -184,7 +194,8 @@
    "t": 48,
    "text": "[surprise 1]Wait... [dramatic 0.9]I'm standing inside a ring!",
    "emotion": "surprise",
-   "intensity": 0.95
+   "intensity": 0.95,
+   "dur": 3.11
   },
   {
    "id": "l12",
@@ -192,7 +203,8 @@
    "t": 54,
    "text": "[suspense 0.9]A fourth ring... [whisper 0.8]what are you hiding?",
    "emotion": "suspense",
-   "intensity": 0.9
+   "intensity": 0.9,
+   "dur": 1.72
   },
   {
    "id": "l13",
@@ -200,7 +212,8 @@
    "t": 57.4,
    "text": "[warm 0.8]I'll find out.",
    "emotion": "warm",
-   "intensity": 0.8
+   "intensity": 0.8,
+   "dur": 1.01
   }
  ],
  "cues": [
