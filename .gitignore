@@ -1,0 +1,12 @@
+node_modules/
+.venv/
+models/
+projects/
+**/build/
+**/.gm-parts/
+*.mp4
+*.webm
+*.mov
+__pycache__/
+.DS_Store
+.env*
