@@ -104,7 +104,8 @@
    "t": 0.6,
    "text": "[surprise 1]They're moving! [whisper 0.8]The dust is... *alive?*",
    "emotion": "surprise",
-   "intensity": 1
+   "intensity": 1,
+   "dur": 2.49
   },
   {
    "id": "l02",
@@ -112,7 +113,8 @@
    "t": 5,
    "text": "[suspense 0.8]Every needle turns... [excited 0.8]and follows my magnet!",
    "emotion": "suspense",
-   "intensity": 0.85
+   "intensity": 0.85,
+   "dur": 2.11
   },
   {
    "id": "l03",
@@ -120,7 +122,8 @@
    "t": 10,
    "text": "[excited 0.9]Come on, little worms... *crawl!*",
    "emotion": "excited",
-   "intensity": 0.9
+   "intensity": 0.9,
+   "dur": 1.16
   },
   {
    "id": "l04",
@@ -128,7 +131,8 @@
    "t": 14.5,
    "text": "[warm 0.8]Magnetic field lines. [pause 0.25] Each speck of iron becomes a tiny compass, and lines up with the invisible field.",
    "emotion": "warm",
-   "intensity": 0.8
+   "intensity": 0.8,
+   "dur": 4.31
   },
   {
    "id": "l05",
@@ -136,15 +140,17 @@
    "t": 23,
    "text": "[surprise 1]So the pattern... [excited 1]*is* the field!",
    "emotion": "surprise",
-   "intensity": 1
+   "intensity": 1,
+   "dur": 3.85
   },
   {
    "id": "l06",
    "who": "pip",
-   "t": 27,
+   "t": 27.05,
    "text": "[suspense 0.8]An invisible road... [warm 0.9]made visible.",
    "emotion": "suspense",
-   "intensity": 0.8
+   "intensity": 0.8,
+   "dur": 2.55
   },
   {
    "id": "l07",
@@ -152,7 +158,8 @@
    "t": 31,
    "text": "[excited 0.9]Let's walk it!",
    "emotion": "excited",
-   "intensity": 0.9
+   "intensity": 0.9,
+   "dur": 1.42
   },
   {
    "id": "l08",
@@ -160,7 +167,8 @@
    "t": 36.5,
    "text": "[dramatic 0.8]Out of the north... around... and into the south.",
    "emotion": "dramatic",
-   "intensity": 0.85
+   "intensity": 0.85,
+   "dur": 1.89
   },
   {
    "id": "l09",
@@ -168,7 +176,8 @@
    "t": 42.5,
    "text": "[surprise 1]It leads to the *centre!*",
    "emotion": "surprise",
-   "intensity": 1
+   "intensity": 1,
+   "dur": 2.33
   },
   {
    "id": "l10",
@@ -176,7 +185,8 @@
    "t": 45.5,
    "text": "[dramatic 0.8]Field lines never cross. They only loop back to the magnet.",
    "emotion": "dramatic",
-   "intensity": 0.8
+   "intensity": 0.8,
+   "dur": 1.53
   },
   {
    "id": "l11",
@@ -184,7 +194,8 @@
    "t": 50.5,
    "text": "[surprise 0.9]And look... [whisper 0.8]a seventh ring.",
    "emotion": "surprise",
-   "intensity": 0.9
+   "intensity": 0.9,
+   "dur": 2.79
   },
   {
    "id": "l12",
@@ -192,7 +203,8 @@
    "t": 55,
    "text": "[suspense 0.9]Seven rings... [whisper 0.8]what do they spell?",
    "emotion": "suspense",
-   "intensity": 0.9
+   "intensity": 0.9,
+   "dur": 3.03
   }
  ],
  "cues": [
