@@ -85,6 +85,7 @@ switch (cmd) {
     const story = J(sp); const tp = join(dir, 'build/timing.json'); const ledger = loadLedger(lp);
     const check = () => { const r = validateStory(story, ledger, existsSync(tp) ? J(tp) : null); r.warnings.forEach((w) => log('warn:', w)); r.errors.forEach((e) => console.error('✖', e)); console.log(r.ok ? '✔ story valid' : '✖ story invalid'); return r.ok; };
     if (projArg === 'ideas') { const { forgeMany } = await import('./story/ideas.js'); const n = +(rest[1] || 5), seed = +(rest[2] || Date.now() % 100000); console.log(JSON.stringify(forgeMany(n, seed, (ledger.episodes || []).map((e) => e.principle)), null, 1)); break; }
+    if (projArg === 'retime') { const { retime } = await import('./story/retime.js'); const r = retime(story, J(tp)); writeFileSync(sp, JSON.stringify(story, null, 1) + '\n'); console.log(JSON.stringify(r)); process.exit(r.problems.length ? 2 : 0); }
     if (projArg === 'check') process.exit(check() ? 0 : 2);
     if (projArg === 'voice') { const only = flag('only', ''); ep.voices(dir, story, { engine: flag('engine', ''), only: only ? only.split(',') : undefined, force: !!flag('force', '') }); log('voices + timing.json written'); break; }
     if (projArg === 'mix') { const t = J(tp); const wav = ep.mix(dir, story, t); log('audio →', wav); break; }
