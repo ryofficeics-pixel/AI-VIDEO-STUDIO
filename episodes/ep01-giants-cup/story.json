@@ -97,7 +97,8 @@
    "t": 0.2,
    "text": "[urgent 1]Uh-oh... [surprise 1]*UH-OH!*",
    "emotion": "urgent",
-   "intensity": 0.9
+   "intensity": 0.9,
+   "dur": 2.1
   },
   {
    "id": "l02",
@@ -105,23 +106,26 @@
    "t": 2.7,
    "text": "[surprise 0.9]My scarf! [urgent 0.8]It's *stuck!*",
    "emotion": "urgent",
-   "intensity": 0.8
+   "intensity": 0.8,
+   "dur": 2.57
   },
   {
    "id": "l03",
    "who": "pip",
-   "t": 5,
+   "t": 5.47,
    "text": "[urgent 1]*Pull!* [sad 0.5]Pleeease...",
    "emotion": "dramatic",
-   "intensity": 0.7
+   "intensity": 0.7,
+   "dur": 2.24
   },
   {
    "id": "l04",
    "who": "pip",
-   "t": 7.5,
+   "t": 7.91,
    "text": "[whisper 0.8]A... footstep?",
    "emotion": "suspense",
-   "intensity": 0.9
+   "intensity": 0.9,
+   "dur": 1.37
   },
   {
    "id": "l05",
@@ -129,7 +133,8 @@
    "t": 9.8,
    "text": "[urgent 0.9]The Giant! [dramatic 0.9]Think, Pip... *think!*",
    "emotion": "urgent",
-   "intensity": 0.9
+   "intensity": 0.9,
+   "dur": 2.63
   },
   {
    "id": "l06",
@@ -137,15 +142,17 @@
    "t": 13.4,
    "text": "[warm 0.9]Behold... the lever. [excited 0.7]Small push, *big* lift!",
    "emotion": "warm",
-   "intensity": 0.8
+   "intensity": 0.8,
+   "dur": 3.6
   },
   {
    "id": "l07",
    "who": "pip",
-   "t": 16.9,
+   "t": 17.2,
    "text": "[excited 0.9]A ruler and a pencil! [excited 1]*Genius!*",
    "emotion": "excited",
-   "intensity": 0.9
+   "intensity": 0.9,
+   "dur": 2.46
   },
   {
    "id": "l08",
@@ -162,7 +169,8 @@
    "t": 23,
    "text": "[surprise 1]Nothing?! [sad 0.6]Too... *heavy!*",
    "emotion": "surprise",
-   "intensity": 0.9
+   "intensity": 0.9,
+   "dur": 2.14
   },
   {
    "id": "l10",
@@ -170,7 +178,8 @@
    "t": 27,
    "text": "[warm 0.8]The secret is the pivot. [pause 0.2] [dramatic 0.7]Slide it closer to the load, [warm 0.8]and the same push does *so* much more.",
    "emotion": "warm",
-   "intensity": 0.8
+   "intensity": 0.8,
+   "dur": 6.47
   },
   {
    "id": "l11",
@@ -178,7 +187,8 @@
    "t": 34.3,
    "text": "[suspense 0.8]Closer... closer...",
    "emotion": "suspense",
-   "intensity": 0.8
+   "intensity": 0.8,
+   "dur": 0.81
   },
   {
    "id": "l12",
@@ -195,12 +205,13 @@
    "t": 40.6,
    "text": "[excited 1]Yes! [laugh 0.8]Ha ha! [excited 1]*Free!*",
    "emotion": "excited",
-   "intensity": 1
+   "intensity": 1,
+   "dur": 3.16
   },
   {
    "id": "l14",
    "who": "pip",
-   "t": 43.2,
+   "t": 43.96,
    "text": "[whisper 1]Hide! [urgent 0.8]*Hide!*",
    "dur": 2.21,
    "emotion": "urgent",
@@ -212,7 +223,8 @@
    "t": 49.6,
    "text": "[sad 0.6]He took his cup... and left a ring.",
    "emotion": "sad",
-   "intensity": 0.6
+   "intensity": 0.6,
+   "dur": 2.12
   },
   {
    "id": "l16",
@@ -220,7 +232,8 @@
    "t": 53,
    "text": "[warm 0.8]Pivot close to the load. [excited 0.9]*Got* it!",
    "emotion": "excited",
-   "intensity": 0.8
+   "intensity": 0.8,
+   "dur": 2.84
   },
   {
    "id": "l17",
@@ -228,7 +241,8 @@
    "t": 56.5,
    "text": "[urgent 0.8]Come *ON!*",
    "emotion": "surprise",
-   "intensity": 0.9
+   "intensity": 0.9,
+   "dur": 0.68
   }
  ],
  "cues": [

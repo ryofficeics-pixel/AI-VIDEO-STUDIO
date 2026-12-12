@@ -96,7 +96,7 @@
   {
    "id": "l02",
    "who": "pip",
-   "t": 4.4,
+   "t": 5.12,
    "text": "[warm 0.7]Hmm. [suspense 0.6]Let me tip it over.",
    "emotion": "warm",
    "intensity": 0.7,
@@ -132,7 +132,7 @@
   {
    "id": "l06",
    "who": "pip",
-   "t": 25.2,
+   "t": 26.36,
    "text": "[whisper 0.8]Watch the other coin...",
    "emotion": "suspense",
    "intensity": 0.8,
