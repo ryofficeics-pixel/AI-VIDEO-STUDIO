@@ -2,7 +2,7 @@
  "id": "ep01",
  "title": "The Giant's Cup",
  "series": "pip-benchlands",
- "duration": 60,
+ "duration": 65,
  "formats": [
   "9:16"
  ],
@@ -86,8 +86,8 @@
    "id": "b7",
    "kind": "finale",
    "t0": 50,
-   "t1": 60,
-   "summary": "Pip recaps the rule; the cup comes down on her again."
+   "t1": 65,
+   "summary": "Pip recaps the rule; the cup comes down on her again; closing diagram explains how a lever works."
   }
  ],
  "lines": [
