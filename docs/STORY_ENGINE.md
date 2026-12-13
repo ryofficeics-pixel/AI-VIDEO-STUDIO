@@ -9,7 +9,7 @@ Claude (or a human) writes `episodes/<id>/story.json`; the engine **validates, t
 One command: `node src/cli.js story make episodes/ep01-giants-cup`.
 
 ## story.json (schema = what the validator enforces)
-`id, title, duration (55–70; owner 2026-12-13: ≤ 70 s, ~67 s fine when the episode ends on an explainer card), premise, principle{name,fact}, hook{type,t≤3,visual}, cast[], locations[], props{uses,introduces,callbacks}, unresolved[], beats[], lines[], cues[], music, voices`.
+`id, title, duration (55–70; narrator lines of the closing explainer card are marked `explainer:true` and exempt from the 4-narrator-line cap; owner 2026-12-13: ≤ 70 s, ~67 s fine when the episode ends on an explainer card), premise, principle{name,fact}, hook{type,t≤3,visual}, cast[], locations[], props{uses,introduces,callbacks}, unresolved[], beats[], lines[], cues[], music, voices`.
 - **hook.type** ∈ unexpected-event · strange-object · bold-claim · experiment-gone-wrong · impossible-problem · visual-surprise.
 - **beats** are contiguous from 0 to `duration`, in order hook → problem → (investigate) → (complication) → payoff → (twist) → finale; hook, problem, payoff, finale required; hook beat ends ≤ 3.5 s.
 - **lines**: `{id, who: pip|narrator, t, text}`; no overlaps (real TTS durations used once `build/timing.json` exists).

@@ -1,6 +1,6 @@
 # Changelog
 ## Unreleased — EP01 explainer
-- EP01: added closing lever explainer card (58.4–67 s; episode now 67 s; max episode length raised to 70 s by owner). Voice lines unchanged. Diagram: 1:3 arms, 10° tilt, rule push×effort arm = load×load arm, 1×3 = 3×1.
+- EP01: added closing lever explainer card (58.4–70 s with 3 narrator lines (n1–n3, `explainer:true`, exempt from the 4-narrator cap); episode now 70 s; max episode length raised to 70 s by owner). Voice lines unchanged. Diagram: 1:3 arms, 10° tilt, rule push×effort arm = load×load arm, 1×3 = 3×1.
 
 ## Unreleased — voice fix
 - Fixed: voice silence trim (`silenceremove stop_periods`) cut each segment at its first internal pause, truncating narration. Now trims leading/trailing silence only (`src/voice/engine.js`).

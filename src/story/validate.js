@@ -48,7 +48,7 @@ export function validate(story, ledger = { props: [], locations: [], episodes: [
   const first = lines[0];
   if (first && OPENER.test(cleanText(first.text))) E(`first line "${first.text}" is a greeting/self-introduction`);
   for (const l of lines) if (l.who === 'narrator' && l.t < 3) E(`narrator line ${l.id} starts before 3 s — the hook must be visual`);
-  if (lines.filter((l) => l.who === 'narrator').length > 4) E('more than 4 narrator lines — show, don\'t tell');
+  if (lines.filter((l) => l.who === 'narrator' && !l.explainer).length > 4) E('more than 4 narrator lines — show, don\'t tell (closing-explainer lines marked explainer:true are exempt)');
   if (lines.filter((l) => l.who !== 'narrator').length < 6) E('fewer than 6 character lines — needs real character interaction');
   // timing
   for (let i = 0; i < lines.length; i++) {

@@ -2,7 +2,7 @@
  "id": "ep01",
  "title": "The Giant's Cup",
  "series": "pip-benchlands",
- "duration": 67,
+ "duration": 70,
  "formats": [
   "9:16"
  ],
@@ -86,7 +86,7 @@
    "id": "b7",
    "kind": "finale",
    "t0": 50,
-   "t1": 67,
+   "t1": 70,
    "summary": "Pip recaps the rule; the cup comes down on her again; closing diagram explains how a lever works."
   }
  ],
@@ -243,6 +243,36 @@
    "emotion": "surprise",
    "intensity": 0.9,
    "dur": 0.77
+  },
+  {
+   "id": "n1",
+   "who": "narrator",
+   "t": 58.6,
+   "text": "[warm 0.7]A lever trades distance for force. Push three steps down, and the load rises one.",
+   "emotion": "warm",
+   "intensity": 0.7,
+   "dur": 5.36,
+   "explainer": true
+  },
+  {
+   "id": "n2",
+   "who": "narrator",
+   "t": 64.6,
+   "text": "[warm 0.7]Push times arm equals load times arm.",
+   "emotion": "warm",
+   "intensity": 0.7,
+   "dur": 2.79,
+   "explainer": true
+  },
+  {
+   "id": "n3",
+   "who": "narrator",
+   "t": 67.6,
+   "text": "[excited 0.6]Pivot close, big lift.",
+   "emotion": "warm",
+   "intensity": 0.7,
+   "dur": 1.66,
+   "explainer": true
   }
  ],
  "cues": [
