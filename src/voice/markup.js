@@ -21,11 +21,21 @@ export function parseLine(line, cfg) {
   }
   push(line.text.slice(last));
   if (!segs.length) throw new Error(`line ${line.id} has no speakable text`);
+  // tiny segments ("Pull!", "Hup!") make the TTS babble/spell punctuation: merge any <3-word segment into its neighbour
+  const wc = (t) => (t.match(/[\p{L}\p{N}']+/gu) || []).length;
+  for (let i = 0; i < segs.length && segs.length > 1;) {
+    if (wc(segs[i].text) >= 3) { i++; continue; }
+    const k = i > 0 ? i - 1 : i + 1, a = Math.min(i, k), b = Math.max(i, k);
+    segs[a] = { ...segs[a], text: segs[a].text + ' ' + segs[b].text, pauseBefore: segs[a].pauseBefore }; segs.splice(b, 1); i = Math.max(0, a);
+  }
+  for (const sg of segs) sg.text = ttsClean(sg.text, wc(sg.text));
   segs[segs.length - 1].pauseAfter = line.pauseAfter || 0;
   return segs.map((s) => resolve(s, cfg));
 }
+// spoken-text cleanup: punctuation must shape delivery, never be read out
+const ttsClean = (t, n) => t.replace(/[“”"]/g, '').replace(/\b(\p{Lu})(\p{Lu}+)\b/gu, (_, a, b) => a + b.toLowerCase()).replace(/(\p{L})-(?=\p{L})/gu, '$1 ').replace(/(\p{L})\1{2,}/gu, '$1').replace(/\s*(\.{2,}|…)\s*/g, ', ').replace(/!+/g, n >= 3 ? '!' : '.').replace(/\?+/g, '?').replace(/,\s*([.!?])/g, '$1').replace(/,\s*$/, '.').replace(/\s+/g, ' ').trim();
 // *word* → WORD (engines read caps as stress)
-const emphasise = (t) => t.replace(/\*([^*]+)\*/g, (_, w) => (w.replace(/[^\p{L}]/gu, '').length >= 4 ? w.toUpperCase() : w)); // CAPS stress only on longer words (short ALL-CAPS interjections make Chatterbox babble)
+const emphasise = (t) => t.replace(/\*([^*]+)\*/g, '$1'); // no CAPS/asterisks: engines read them as spelled letters or noise
 
 // preset interpolated by intensity: 0 → neutral, 1 → full preset (values between blend linearly)
 export function resolve(seg, cfg) {
