@@ -1,308 +1,311 @@
 {
-  "id": "ep04",
-  "title": "The Static Stampede",
-  "series": "pip-benchlands",
-  "duration": 70,
-  "formats": [
-    "9:16"
+ "id": "ep04",
+ "title": "The Static Stampede",
+ "series": "pip-benchlands",
+ "duration": 69,
+ "formats": [
+  "9:16"
+ ],
+ "premise": "A charged ruler makes a herd of dust bunnies stampede toward Pip; once she understands static charge she leads them to a safe pen before the Giant's vacuum sweeps the plains.",
+ "principle": {
+  "name": "triboelectric charge",
+  "fact": "Rubbing two materials together moves electrons; the charged one pulls light objects, strongest when close."
+ },
+ "hook": {
+  "type": "visual-surprise",
+  "t": 0.6,
+  "visual": "Blue sparks leap from a ruler Pip is rubbing while a herd of dust bunnies hops toward it from every side."
+ },
+ "cast": [
+  "pip"
+ ],
+ "locations": [
+  "plank-plains"
+ ],
+ "props": {
+  "uses": [
+   "ruler"
   ],
-  "premise": "A charged ruler makes a herd of dust bunnies stampede toward Pip; once she understands static charge she leads them to a safe pen before the Giant's vacuum sweeps the plains.",
-  "principle": {
-    "name": "triboelectric charge",
-    "fact": "Rubbing two materials together moves electrons; the charged one pulls light objects, strongest when close."
+  "introduces": [
+   "dust-bunny-herd",
+   "matchbox-pen"
+  ],
+  "callbacks": [
+   "ruler"
+  ]
+ },
+ "unresolved": [
+  "A third ring: a clean circle where the vacuum nozzle passed."
+ ],
+ "beats": [
+  {
+   "id": "b1",
+   "kind": "hook",
+   "t0": 0,
+   "t1": 3,
+   "summary": "Sparks; bunnies converge."
   },
-  "hook": {
-    "type": "visual-surprise",
-    "t": 0.6,
-    "visual": "Blue sparks leap from a ruler Pip is rubbing while a herd of dust bunnies hops toward it from every side."
+  {
+   "id": "b2",
+   "kind": "problem",
+   "t0": 3,
+   "t1": 11,
+   "summary": "A stampede toward Pip."
   },
-  "cast": [
-    "pip"
-  ],
-  "locations": [
-    "plank-plains"
-  ],
-  "props": {
-    "uses": [
-      "ruler"
-    ],
-    "introduces": [
-      "dust-bunny-herd",
-      "matchbox-pen"
-    ],
-    "callbacks": [
-      "ruler"
-    ]
+  {
+   "id": "b3",
+   "kind": "investigate",
+   "t0": 11,
+   "t1": 20,
+   "summary": "Narrator names triboelectric charge."
   },
-  "unresolved": [
-    "A third ring: a clean circle where the vacuum nozzle passed."
-  ],
-  "beats": [
-    {
-      "id": "b1",
-      "kind": "hook",
-      "t0": 0,
-      "t1": 3,
-      "summary": "Sparks; bunnies converge."
-    },
-    {
-      "id": "b2",
-      "kind": "problem",
-      "t0": 3,
-      "t1": 11,
-      "summary": "A stampede toward Pip."
-    },
-    {
-      "id": "b3",
-      "kind": "investigate",
-      "t0": 11,
-      "t1": 20,
-      "summary": "Narrator names triboelectric charge."
-    },
-    {
-      "id": "b4",
-      "kind": "complication",
-      "t0": 20,
-      "t1": 34,
-      "summary": "Pip recharges the ruler and leads them, carefully."
-    },
-    {
-      "id": "b5",
-      "kind": "payoff",
-      "t0": 34,
-      "t1": 42,
-      "summary": "Herd safe in the pen."
-    },
-    {
-      "id": "b6",
-      "kind": "twist",
-      "t0": 42,
-      "t1": 53,
-      "summary": "The Giant's vacuum sweeps the plains."
-    },
-    {
-      "id": "b7",
-      "kind": "finale",
-      "t0": 53,
-      "t1": 70,
-      "summary": "A clean ring appears: ring three."
-    }
-  ],
-  "lines": [
-    {
-      "id": "l01",
-      "who": "pip",
-      "t": 0.6,
-      "text": "[surprise 1]Static! [excited 0.8]Look at it zap!",
-      "emotion": "excited",
-      "intensity": 0.8,
-      "dur": 3.2
-    },
-    {
-      "id": "l02",
-      "who": "pip",
-      "t": 4.26,
-      "text": "[surprise 1]Wait... [urgent 0.9]why are they *all* coming?",
-      "emotion": "surprise",
-      "intensity": 0.9,
-      "dur": 2.38
-    },
-    {
-      "id": "l03",
-      "who": "pip",
-      "t": 7.34,
-      "text": "[urgent 0.8]Dust bunnies! [urgent 1]Stampede!",
-      "emotion": "urgent",
-      "intensity": 0.9,
-      "dur": 2.6
-    },
-    {
-      "id": "l04",
-      "who": "narrator",
-      "t": 11,
-      "text": "[warm 0.8]Triboelectric charge. [pause 0.25] Rub two things together, and electrons move. [pause 0.2] The charged one grabs light bits of fluff.",
-      "emotion": "warm",
-      "intensity": 0.8,
-      "dur": 6.61
-    },
-    {
-      "id": "l05",
-      "who": "pip",
-      "t": 20,
-      "text": "[excited 0.8]So I'm the *magnet?* [excited 0.9]Then I can *lead* them!",
-      "emotion": "excited",
-      "intensity": 0.9,
-      "dur": 5.05
-    },
-    {
-      "id": "l06",
-      "who": "pip",
-      "t": 25.64,
-      "text": "[warm 0.8]Come on, fluffies... [warm 0.9]this way.",
-      "emotion": "warm",
-      "intensity": 0.8,
-      "dur": 1.5
-    },
-    {
-      "id": "l07",
-      "who": "pip",
-      "t": 31,
-      "text": "[suspense 0.7]Almost there... [whisper 0.7]gently...",
-      "emotion": "suspense",
-      "intensity": 0.8,
-      "dur": 1.23
-    },
-    {
-      "id": "l08",
-      "who": "narrator",
-      "t": 34.5,
-      "text": "[warm 0.8]The pull is strongest up close... and fades with distance.",
-      "emotion": "warm",
-      "intensity": 0.8,
-      "dur": 3.47
-    },
-    {
-      "id": "l09",
-      "who": "pip",
-      "t": 39,
-      "text": "[excited 1]Safe inside! [laugh 0.7]Ha ha!",
-      "emotion": "excited",
-      "intensity": 0.9,
-      "dur": 1.85
-    },
-    {
-      "id": "l10",
-      "who": "pip",
-      "t": 43.5,
-      "text": "[surprise 1]Whoa! [urgent 0.8]The vacuum!",
-      "emotion": "surprise",
-      "intensity": 0.9,
-      "dur": 3.23
-    },
-    {
-      "id": "l11",
-      "who": "narrator",
-      "t": 47.2,
-      "text": "[suspense 0.7]Giants clean with wind... but little ones know better.",
-      "emotion": "suspense",
-      "intensity": 0.7,
-      "dur": 2.66
-    },
-    {
-      "id": "l12",
-      "who": "pip",
-      "t": 52.5,
-      "text": "[sad 0.5]Look... a clean circle.",
-      "emotion": "sad",
-      "intensity": 0.6,
-      "dur": 1.78
-    },
-    {
-      "id": "l13",
-      "who": "pip",
-      "t": 56.5,
-      "text": "[whisper 0.9]Another ring. [suspense 0.9]That's *three.*",
-      "emotion": "suspense",
-      "intensity": 0.9,
-      "dur": 2.08
-    },
-    {
-      "id": "n1",
-      "who": "narrator",
-      "t": 58.6,
-      "text": "[warm 0.7]Rubbing moves electrons onto the ruler. That charge pulls light things.",
-      "emotion": "warm",
-      "intensity": 0.7,
-      "explainer": true
-    },
-    {
-      "id": "n2",
-      "who": "narrator",
-      "t": 64.6,
-      "text": "[warm 0.7]The closer, the stronger the pull.",
-      "emotion": "warm",
-      "intensity": 0.7,
-      "explainer": true
-    },
-    {
-      "id": "n3",
-      "who": "narrator",
-      "t": 68.1,
-      "text": "[excited 0.6]Rub, then hold close.",
-      "emotion": "warm",
-      "intensity": 0.7,
-      "explainer": true
-    }
-  ],
-  "cues": [
-    {
-      "type": "zap",
-      "t": 0.3,
-      "gain": 0.9
-    },
-    {
-      "type": "zap",
-      "t": 1.2,
-      "gain": 0.7
-    },
-    {
-      "type": "pop",
-      "t": 3,
-      "gain": 0.4
-    },
-    {
-      "type": "zap",
-      "t": 20.2,
-      "gain": 0.8
-    },
-    {
-      "type": "zap",
-      "t": 21,
-      "gain": 0.7
-    },
-    {
-      "type": "plink",
-      "t": 24.8,
-      "gain": 0.4
-    },
-    {
-      "type": "plink",
-      "t": 30,
-      "gain": 0.4
-    },
-    {
-      "type": "pop",
-      "t": 38.6,
-      "gain": 0.5
-    },
-    {
-      "type": "whirr",
-      "t": 43.2,
-      "gain": 0.9
-    },
-    {
-      "type": "whoosh",
-      "t": 45,
-      "gain": 1
-    },
-    {
-      "type": "shimmer",
-      "t": 53.2,
-      "gain": 0.7
-    },
-    {
-      "type": "ding",
-      "t": 56.6,
-      "gain": 0.6
-    }
-  ],
-  "music": {
-    "mood": "curious",
-    "bpm": 112,
-    "seed": 44
+  {
+   "id": "b4",
+   "kind": "complication",
+   "t0": 20,
+   "t1": 34,
+   "summary": "Pip recharges the ruler and leads them, carefully."
   },
-  "voices": {
-    "pip": "af_heart",
-    "narrator": "bf_emma"
+  {
+   "id": "b5",
+   "kind": "payoff",
+   "t0": 34,
+   "t1": 42,
+   "summary": "Herd safe in the pen."
+  },
+  {
+   "id": "b6",
+   "kind": "twist",
+   "t0": 42,
+   "t1": 53,
+   "summary": "The Giant's vacuum sweeps the plains."
+  },
+  {
+   "id": "b7",
+   "kind": "finale",
+   "t0": 53,
+   "t1": 69,
+   "summary": "A clean ring appears: ring three."
   }
+ ],
+ "lines": [
+  {
+   "id": "l01",
+   "who": "pip",
+   "t": 0.6,
+   "text": "[surprise 1]Static! [excited 0.8]Look at it zap!",
+   "emotion": "excited",
+   "intensity": 0.8,
+   "dur": 2.21
+  },
+  {
+   "id": "l02",
+   "who": "pip",
+   "t": 4.26,
+   "text": "[surprise 1]Wait... [urgent 0.9]why are they *all* coming?",
+   "emotion": "surprise",
+   "intensity": 0.9,
+   "dur": 1.86
+  },
+  {
+   "id": "l03",
+   "who": "pip",
+   "t": 7.34,
+   "text": "[urgent 0.8]Dust bunnies! [urgent 1]Stampede!",
+   "emotion": "urgent",
+   "intensity": 0.9,
+   "dur": 1.94
+  },
+  {
+   "id": "l04",
+   "who": "narrator",
+   "t": 11,
+   "text": "[warm 0.8]Triboelectric charge. [pause 0.25] Rub two things together, and electrons move. [pause 0.2] The charged one grabs light bits of fluff.",
+   "emotion": "warm",
+   "intensity": 0.8,
+   "dur": 7.05
+  },
+  {
+   "id": "l05",
+   "who": "pip",
+   "t": 20,
+   "text": "[excited 0.8]So I'm the *magnet?* [excited 0.9]Then I can *lead* them!",
+   "emotion": "excited",
+   "intensity": 0.9,
+   "dur": 2.68
+  },
+  {
+   "id": "l06",
+   "who": "pip",
+   "t": 25.64,
+   "text": "[warm 0.8]Come on, fluffies... [warm 0.9]this way.",
+   "emotion": "warm",
+   "intensity": 0.8,
+   "dur": 1.51
+  },
+  {
+   "id": "l07",
+   "who": "pip",
+   "t": 31,
+   "text": "[suspense 0.7]Almost there... [whisper 0.7]gently...",
+   "emotion": "suspense",
+   "intensity": 0.8,
+   "dur": 1.34
+  },
+  {
+   "id": "l08",
+   "who": "narrator",
+   "t": 34.5,
+   "text": "[warm 0.8]The pull is strongest up close... and fades with distance.",
+   "emotion": "warm",
+   "intensity": 0.8,
+   "dur": 3.65
+  },
+  {
+   "id": "l09",
+   "who": "pip",
+   "t": 39,
+   "text": "[excited 1]Safe inside! [laugh 0.7]Ha ha!",
+   "emotion": "excited",
+   "intensity": 0.9,
+   "dur": 1.87
+  },
+  {
+   "id": "l10",
+   "who": "pip",
+   "t": 43.5,
+   "text": "[surprise 1]Whoa! [urgent 0.8]The vacuum!",
+   "emotion": "surprise",
+   "intensity": 0.9,
+   "dur": 2.17
+  },
+  {
+   "id": "l11",
+   "who": "narrator",
+   "t": 47.2,
+   "text": "[suspense 0.7]Giants clean with wind... but little ones know better.",
+   "emotion": "suspense",
+   "intensity": 0.7,
+   "dur": 2.42
+  },
+  {
+   "id": "l12",
+   "who": "pip",
+   "t": 52.5,
+   "text": "[sad 0.5]Look... a clean circle.",
+   "emotion": "sad",
+   "intensity": 0.6,
+   "dur": 1.54
+  },
+  {
+   "id": "l13",
+   "who": "pip",
+   "t": 56.5,
+   "text": "[whisper 0.9]Another ring. [suspense 0.9]That's *three.*",
+   "emotion": "suspense",
+   "intensity": 0.9,
+   "dur": 1.91
+  },
+  {
+   "id": "n1",
+   "who": "narrator",
+   "t": 58.91,
+   "text": "[warm 0.7]Rubbing moves electrons onto the ruler. That charge pulls light things.",
+   "emotion": "warm",
+   "intensity": 0.7,
+   "explainer": true,
+   "dur": 4.58
+  },
+  {
+   "id": "n2",
+   "who": "narrator",
+   "t": 63.89,
+   "text": "[warm 0.7]The closer, the stronger the pull.",
+   "emotion": "warm",
+   "intensity": 0.7,
+   "explainer": true,
+   "dur": 1.94
+  },
+  {
+   "id": "n3",
+   "who": "narrator",
+   "t": 66.18,
+   "text": "[excited 0.6]Rub, then hold close.",
+   "emotion": "warm",
+   "intensity": 0.7,
+   "explainer": true,
+   "dur": 1.59
+  }
+ ],
+ "cues": [
+  {
+   "type": "zap",
+   "t": 0.3,
+   "gain": 0.9
+  },
+  {
+   "type": "zap",
+   "t": 1.2,
+   "gain": 0.7
+  },
+  {
+   "type": "pop",
+   "t": 3,
+   "gain": 0.4
+  },
+  {
+   "type": "zap",
+   "t": 20.2,
+   "gain": 0.8
+  },
+  {
+   "type": "zap",
+   "t": 21,
+   "gain": 0.7
+  },
+  {
+   "type": "plink",
+   "t": 24.8,
+   "gain": 0.4
+  },
+  {
+   "type": "plink",
+   "t": 30,
+   "gain": 0.4
+  },
+  {
+   "type": "pop",
+   "t": 38.6,
+   "gain": 0.5
+  },
+  {
+   "type": "whirr",
+   "t": 43.2,
+   "gain": 0.9
+  },
+  {
+   "type": "whoosh",
+   "t": 45,
+   "gain": 1
+  },
+  {
+   "type": "shimmer",
+   "t": 53.2,
+   "gain": 0.7
+  },
+  {
+   "type": "ding",
+   "t": 56.6,
+   "gain": 0.6
+  }
+ ],
+ "music": {
+  "mood": "curious",
+  "bpm": 112,
+  "seed": 44
+ },
+ "voices": {
+  "pip": "af_heart",
+  "narrator": "bf_emma"
+ }
 }
