@@ -1,4 +1,8 @@
 # Changelog
+## Unreleased — voice v3 + explainers
+- All 12 episodes re-voiced (cleaned TTS text, tiny-segment merge, exaggeration ≤0.6, Pip −1.5 st / narrator −3 st) and re-rendered, 60–70 s.
+- Every episode ends with a narrated "how it works" card (`src/world/explainer.js`, per-episode `explainer.js`, narrator lines n1–n3 `explainer:true`). Max episode length 70 s.
+
 ## Unreleased — EP01 explainer
 - EP01: added closing lever explainer card (58.4–70 s with 3 narrator lines (n1–n3, `explainer:true`, exempt from the 4-narrator cap); episode now 70 s; max episode length raised to 70 s by owner). Voice lines unchanged. Diagram: 1:3 arms, 10° tilt, rule push×effort arm = load×load arm, 1×3 = 3×1.
 
