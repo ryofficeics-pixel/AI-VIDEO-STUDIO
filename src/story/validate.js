@@ -13,7 +13,7 @@ export function validate(story, ledger = { props: [], locations: [], episodes: [
   const errors = [], warnings = [];
   const E = (m) => errors.push(m), W = (m) => warnings.push(m);
   const dur = story.duration;
-  if (!(dur >= 55 && dur <= 65)) E(`duration ${dur}s outside 55–65 s`);
+  if (!(dur >= 55 && dur <= 70)) E(`duration ${dur}s outside 55–70 s`);
   if (!story.premise) E('missing premise');
   if (!story.principle?.name || !story.principle?.fact) E('missing principle (name + fact): every episode teaches one idea');
 
