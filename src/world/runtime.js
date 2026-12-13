@@ -1,5 +1,6 @@
 // Episode runtime: stage, lights, Benchlands, Pip, collider-matched solids, camera, captions, title/end card.
 // An episode module supplies { solids, pip(t), moods, camera, bare?, build?(ctx) }; this file renders it. Browser only.
+import { mountExplainer } from './explainer.js';
 import { createPip } from './pip.js';
 import { buildBenchlands } from './benchlands.js';
 import { actPip } from './acting.js';
@@ -53,7 +54,8 @@ export function startEpisode(T, { story, timing, ep }) {
   }
   document.getElementById('ep').textContent = `EP. ${story.id.slice(2, 4)} · ${story.title.toUpperCase()}`;
   document.getElementById('end').innerHTML = `${story.title.toUpperCase()}<small>PIP · THE BENCHLANDS</small>`;
-  tl.to('#ep', { opacity: 1, duration: 0.4 }, 3.6).to('#ep', { opacity: 0, duration: 0.4 }, 6.6).to('#end', { opacity: 1, duration: 0.5 }, dur - 1.8);
+  tl.to('#ep', { opacity: 1, duration: 0.4 }, 3.6).to('#ep', { opacity: 0, duration: 0.4 }, 6.6);
+  if (ep.explainer) mountExplainer(ep.explainer, tl, timing, story); else tl.to('#end', { opacity: 1, duration: 0.5 }, dur - 1.8);
   if (ep.ui) ep.ui(tl);
   return ctx;
 }

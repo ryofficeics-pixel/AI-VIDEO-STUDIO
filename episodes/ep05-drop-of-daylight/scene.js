@@ -40,3 +40,5 @@ export function build({ T, sc, std, sh }) {
     ring.material.opacity = 0.9 * S(seg(t, 54, 56.5));
   } };
 }
+
+export { explainer } from './explainer.js';

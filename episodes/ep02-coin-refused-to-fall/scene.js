@@ -63,3 +63,5 @@ export function build({ T, sc, std, sh }) {
   } };
 }
 const lerpN = (a, b, u) => a + (b - a) * u;
+
+export { explainer } from './explainer.js';

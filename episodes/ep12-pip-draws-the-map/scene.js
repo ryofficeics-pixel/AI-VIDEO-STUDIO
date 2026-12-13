@@ -25,3 +25,5 @@ export function build({ T, sc, std, sh }) {
     cup.material.opacity = 0.95 * S(seg(t, 52, 56)); xm.visible = t > T_END - 3; xm.children.forEach((b) => { b.material.opacity = S(seg(t, T_END - 3, T_END)); });
   } };
 }
+
+export { explainer } from './explainer.js';

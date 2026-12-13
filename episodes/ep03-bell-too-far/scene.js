@@ -33,3 +33,5 @@ export function build({ T, sc, std, sh }) {
     shadow.position.x = -40 + 40 * S(seg(t, 52.2, 53.6)); shadow.material.opacity = 0.45 * (t > 52.2 ? 1 : 0) * (1 - seg(t, 58, 59.5));
   } };
 }
+
+export { explainer } from './explainer.js';

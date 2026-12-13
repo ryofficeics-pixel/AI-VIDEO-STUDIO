@@ -46,3 +46,5 @@ export function build({ T, sc, std, sh }) {
     const hr = rope2.geometry.attributes.position; hr.setXYZ(0, 0, k.y + THK / 2, k.z); hr.setXYZ(1, 0, 22, k.z); hr.needsUpdate = true; const h3 = rope3.geometry.attributes.position; h3.setXYZ(0, 0, 22, k.z); h3.setXYZ(1, 0, 22, Z - 6); h3.needsUpdate = true; const h4 = rope4.geometry.attributes.position; h4.setXYZ(0, 0, 22, Z - 6); h4.setXYZ(1, st.x + 0.9, 1.3, st.z); h4.needsUpdate = true; rope2.visible = rope3.visible = rope4.visible = t < 16.5; 
     ring.material.opacity = 0.9 * S(seg(t, 49, 52)); } };
 }
+
+export { explainer } from './explainer.js';

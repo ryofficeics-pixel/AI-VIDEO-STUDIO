@@ -30,3 +30,5 @@ export function build({ T, sc, std, sh }) {
   return { update(t) { capM.position.set(CAP.x, capY(t), CAP.z); stone.position.set(CAP.x + CAP.r + 1, t >= T_BALLAST ? stoneY(t) : -50, CAP.z); stone.rotation.y = t * 2;
     contour.material.opacity = 1 * S(seg(t, 49, 52)); } };
 }
+
+export { explainer } from './explainer.js';

@@ -2,7 +2,7 @@
  "id": "ep02",
  "title": "The Coin That Refused to Fall",
  "series": "pip-benchlands",
- "duration": 60,
+ "duration": 68,
  "formats": [
   "9:16"
  ],
@@ -79,7 +79,7 @@
    "id": "b7",
    "kind": "finale",
    "t0": 56,
-   "t1": 60,
+   "t1": 68,
    "summary": "Pip counts: two rings."
   }
  ],
@@ -91,7 +91,7 @@
    "text": "[surprise 0.8]Whoa! [excited 0.7]A coin that *won't* fall?",
    "emotion": "surprise",
    "intensity": 0.9,
-   "dur": 3.98
+   "dur": 2.48
   },
   {
    "id": "l02",
@@ -100,7 +100,7 @@
    "text": "[warm 0.7]Hmm. [suspense 0.6]Let me tip it over.",
    "emotion": "warm",
    "intensity": 0.7,
-   "dur": 1.27
+   "dur": 1.55
   },
   {
    "id": "l03",
@@ -109,7 +109,7 @@
    "text": "[urgent 0.7]Oof! [surprise 0.7]It pushed *sideways?*",
    "emotion": "surprise",
    "intensity": 0.9,
-   "dur": 1.97
+   "dur": 1.84
   },
   {
    "id": "l04",
@@ -118,7 +118,7 @@
    "text": "[warm 0.8]Gyroscopic precession. [pause 0.25] Push a spinning thing, and it won't tip toward you... [pause 0.2] it turns sideways instead. [pause 0.2] Spin makes it stubborn.",
    "emotion": "warm",
    "intensity": 0.8,
-   "dur": 9.36
+   "dur": 7.87
   },
   {
    "id": "l05",
@@ -127,7 +127,7 @@
    "text": "[excited 0.8]Spinning makes things *stable!*",
    "emotion": "excited",
    "intensity": 0.9,
-   "dur": 1.81
+   "dur": 1.46
   },
   {
    "id": "l06",
@@ -136,7 +136,7 @@
    "text": "[whisper 0.8]Watch the other coin...",
    "emotion": "suspense",
    "intensity": 0.8,
-   "dur": 1.02
+   "dur": 1.34
   },
   {
    "id": "l07",
@@ -145,7 +145,7 @@
    "text": "[surprise 1]*Timber!* [excited 0.8]The still one fell... the spinning one *didn't!*",
    "emotion": "surprise",
    "intensity": 0.9,
-   "dur": 3.8
+   "dur": 3.69
   },
   {
    "id": "l08",
@@ -154,7 +154,7 @@
    "text": "[warm 0.8]Spin stores angular momentum. [pause 0.2] The faster the spin... the harder it is to tip.",
    "emotion": "warm",
    "intensity": 0.8,
-   "dur": 5.15
+   "dur": 5.12
   },
   {
    "id": "l09",
@@ -163,7 +163,7 @@
    "text": "[suspense 0.9]It's slowing down... [suspense 1]wobbling faster... and faster...",
    "emotion": "suspense",
    "intensity": 0.9,
-   "dur": 2.75
+   "dur": 3.25
   },
   {
    "id": "l10",
@@ -172,7 +172,7 @@
    "text": "[urgent 0.8]Uh-oh... [dramatic 0.8]*RATTLE!*",
    "emotion": "urgent",
    "intensity": 1,
-   "dur": 1.51
+   "dur": 1.12
   },
   {
    "id": "l11",
@@ -181,7 +181,7 @@
    "text": "[laugh 0.7]Ha! [excited 0.8]Gotcha! *Not* afraid!",
    "emotion": "excited",
    "intensity": 0.9,
-   "dur": 2.37
+   "dur": 1.83
   },
   {
    "id": "l12",
@@ -190,7 +190,7 @@
    "text": "[sad 0.5]But look... [suspense 0.7]under the coin... a ring.",
    "emotion": "suspense",
    "intensity": 0.6,
-   "dur": 2.71
+   "dur": 1.88
   },
   {
    "id": "l13",
@@ -199,7 +199,37 @@
    "text": "[whisper 0.9]Another ring... [suspense 0.9]that makes *two.*",
    "emotion": "suspense",
    "intensity": 0.9,
-   "dur": 2.1
+   "dur": 1.63
+  },
+  {
+   "id": "n1",
+   "who": "narrator",
+   "t": 58.6,
+   "text": "[warm 0.7]A spinning coin resists tipping. A push turns its axis sideways instead.",
+   "emotion": "warm",
+   "intensity": 0.7,
+   "explainer": true,
+   "dur": 4.91
+  },
+  {
+   "id": "n2",
+   "who": "narrator",
+   "t": 63.91,
+   "text": "[warm 0.7]Faster spin, slower wobble.",
+   "emotion": "warm",
+   "intensity": 0.7,
+   "explainer": true,
+   "dur": 1.81
+  },
+  {
+   "id": "n3",
+   "who": "narrator",
+   "t": 66.07,
+   "text": "[excited 0.6]Keep it spinning.",
+   "emotion": "warm",
+   "intensity": 0.7,
+   "explainer": true,
+   "dur": 0.98
   }
  ],
  "cues": [
