@@ -116,6 +116,10 @@
     "targetLufs": -19,
     "trimSilenceDb": -45,
     "padMs": 60,
-    "crossfadeMs": 8
+    "crossfadeMs": 8,
+    "pitchSt": {
+      "pip": -1.5,
+      "narrator": -3
+    }
   }
 }

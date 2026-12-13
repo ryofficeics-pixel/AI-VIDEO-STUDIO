@@ -38,7 +38,7 @@ export function voiceLines(dir, story, opts = {}) {
   if (todo.length) synth(engine, cfg, todo, cache);
   const man = {}, timing = {}, post = cfg.post;
   for (const { line, segs } of plan) {
-    const parts = segs.map((s, i) => condition(join(cache, s.key + '.wav'), s, post, join(cache, s.key + '.n.wav')));
+    const parts = segs.map((s, i) => condition(join(cache, s.key + '.wav'), s, engine === 'chatterbox' ? post : { ...post, pitchSt: null }, join(cache, s.key + '.n.wav')));
     const file = join(out, line.id + '.wav'); assemble(segs, parts, file, post);
     const dur = probe(file); man[line.id] = { file, duration: dur, text: line.text, segments: segs.map((s) => ({ key: s.key, emotion: s.emotion, intensity: s.intensity })) };
     timing[line.id] = { start: line.t, duration: dur, file, who: line.who, text: line.text.replace(/\[[^\]]*\]/g, '').replace(/\*/g, '').replace(/\s+/g, ' ').trim() };
@@ -64,7 +64,8 @@ function synth(engine, cfg, todo, cache) {
 }
 // trim silence → loudness-normalise → emotion gain
 function condition(src, seg, post, dst) {
-  const af = [`silenceremove=start_periods=1:start_threshold=${post.trimSilenceDb}dB`, 'areverse', `silenceremove=start_periods=1:start_threshold=${post.trimSilenceDb}dB`, 'areverse', `loudnorm=I=${post.targetLufs}:TP=-2:LRA=9`, `volume=${seg.params.gainDb}dB`, 'aresample=44100', 'aformat=channel_layouts=mono'].join(',');
+  const st = post.pitchSt && post.pitchSt[seg.who] || 0, f = 2 ** (st / 12);  // static pitch shift (semitones) per voice: lowers Chatterbox's raised pitch
+  const af = [st ? `asetrate=24000*${f.toFixed(5)},aresample=24000,atempo=${(1 / f).toFixed(5)}` : 'anull', `silenceremove=start_periods=1:start_threshold=${post.trimSilenceDb}dB`, 'areverse', `silenceremove=start_periods=1:start_threshold=${post.trimSilenceDb}dB`, 'areverse', `loudnorm=I=${post.targetLufs}:TP=-2:LRA=9`, `volume=${seg.params.gainDb}dB`, 'aresample=44100', 'aformat=channel_layouts=mono'].join(',');
   run('ffmpeg', ['-y', '-v', 'error', '-i', src, '-af', af, dst]); return dst;
 }
 function assemble(segs, parts, dst, post) {

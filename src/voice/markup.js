@@ -31,7 +31,7 @@ const emphasise = (t) => t.replace(/\*([^*]+)\*/g, (_, w) => (w.replace(/[^\p{L}
 export function resolve(seg, cfg) {
   const P = cfg.emotions[seg.emotion], N = cfg.emotions.neutral, k = clamp(seg.intensity, 0, 1) * 1.25 / 1; // 0.8 ≈ full preset
   const mix = (key) => N[key] + (P[key] - N[key]) * Math.min(k, 1.25);
-  const params = { exaggeration: clamp(mix('exaggeration'), 0.25, 2), cfg: clamp(mix('cfg'), 0.1, 1), temperature: mix('temperature'), pace: mix('pace') * seg.pace, gainDb: mix('gainDb'), kSpeed: mix('kSpeed') * seg.pace, kPitch: mix('kPitch') };
+  const params = { exaggeration: clamp(mix('exaggeration'), 0.25, 0.6), cfg: clamp(mix('cfg'), 0.5, 1), temperature: mix('temperature'), pace: mix('pace') * seg.pace, gainDb: mix('gainDb'), kSpeed: mix('kSpeed') * seg.pace, kPitch: mix('kPitch') };
   return { ...seg, params };
 }
 // cache key: changing text/emotion/params/engine/voice regenerates ONLY that segment

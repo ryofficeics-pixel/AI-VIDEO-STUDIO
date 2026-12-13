@@ -36,7 +36,7 @@ for sg in job["segments"]:
     p = os.path.join(out, sg["key"] + ".wav")
     if os.path.exists(p): man["segments"][sg["key"]] = {"cached": True}; continue
     t = time.time(); cap_s = expected_s(sg["text"]) * 2.0 + 1.0; best = None; ex0 = sg.get("exaggeration", 0.5)
-    for attempt in range(3):  # take: new seed, calmer exaggeration each retry; accept the first take the ASR can read back; else keep the best
+    for attempt in range(4):  # take: new seed, calmer exaggeration each retry; accept the first take the ASR can read back; else keep the best
         torch.manual_seed(job.get("seed", 1234) + attempt)
         model.t3.inference = _cap(int(cap_s * 25))
         ex = max(0.3, ex0 * (0.85 ** attempt)) if attempt else ex0
