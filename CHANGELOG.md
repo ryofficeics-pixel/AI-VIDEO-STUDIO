@@ -1,4 +1,7 @@
 # Changelog
+## Pip agility pass
+- `src/world/dyn.js` (finite-difference velocity context) + `agile()` in `anim.js`: lean into motion, turn roll, torso/hip counter-twist in gait, air stretch, landing squash, take-off anticipation, antenna/tail follow-through. Additive on poses, never moves the root → physics/clearance unchanged. Look and voice untouched. All 12 episodes re-rendered.
+
 ## Unreleased — voice v3 + explainers
 - All 12 episodes re-voiced (cleaned TTS text, tiny-segment merge, exaggeration ≤0.6, Pip −1.5 st / narrator −3 st) and re-rendered, 60–70 s.
 - Every episode ends with a narrated "how it works" card (`src/world/explainer.js`, per-episode `explainer.js`, narrator lines n1–n3 `explainer:true`). Max episode length 70 s.

@@ -1,5 +1,5 @@
 // Pip acting table: maps a path state {mode, ph, p, pu, c...} to a rig pose. Shared by all episodes. Add modes here, never inline in an episode.
-import { resetPose, idle, walk, wave, crouchSquash, ease } from './anim.js';
+import { resetPose, idle, walk, wave, crouchSquash, agile, ease } from './anim.js';
 const S = ease.smooth, cl = ease.clamp01, seg = (t, a, b) => cl((t - a) / (b - a));
 export function actPip(pip, st, t) {
   resetPose(pip);
@@ -28,4 +28,5 @@ export function actPip(pip, st, t) {
   else if (m === 'idle2') { idle(pip, t); pip.updateFace({ glow: 1.2 }); }
   else if (m === 'duck') { crouchSquash(pip, 1.6); pip.armL.rotation.set(-2.8, 0, 0.7); pip.armR.rotation.set(-2.8, 0, -0.7); pip.updateFace({ eyeOpen: 0.3 }); }
   else idle(pip, t);
+  agile(pip, st, t);
 }

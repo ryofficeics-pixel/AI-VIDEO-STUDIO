@@ -60,6 +60,7 @@ import * as T from '../../node_modules/three/build/three.module.min.js';
 import { createPip } from '../../src/world/pip.js';
 import { buildBenchlands } from '../../src/world/benchlands.js';
 import { resetPose, idle, walk, wave, crouchSquash, ease, lerp } from '../../src/world/anim.js';
+import { dyn } from '../../src/world/dyn.js';
 import { captionWindows } from '../../src/story/captions.js';
 import { actPip } from '../../src/world/acting.js';
 import { G, bounceY, RUL, PENCIL, PIN, RIB_LEN, PIPX, zf, alpha0, alphaNow, rulerTop, THUMPS, pipState } from './path.js';
@@ -164,7 +165,7 @@ gm.onFrame((t) => {
   const handOn = (t > 43.0 && t < 50.2) || t >= 56.0; hand.visible = handOn; hand.position.set(t >= 56 ? hz2 : hz, 0.06, 6); hand.material.opacity = handOn ? 0.7 * (t >= 56 ? S(seg(t, 56.1, 57.2)) : Math.min(S(seg(t, 43.0, 43.8)), 1 - S(seg(t, 49.4, 50.2)))) : 0;
   key.intensity = 3.4 * (1 - (handOn ? hand.material.opacity * 0.9 : 0)); hemi.intensity = 1.0 - (handOn ? hand.material.opacity * 0.3 : 0);
   // --- pip
-  const st = pipState(t); resetPose(pip); pip.root.position.set(st.x, st.y, st.z); pip.root.rotation.set(st.rx || 0, st.ry || 0, 0);
+  const st = pipState(t); st.dyn = dyn(pipState, t); resetPose(pip); pip.root.position.set(st.x, st.y, st.z); pip.root.rotation.set(st.rx || 0, st.ry || 0, 0);
   pip.setFace(mood(t));
   actPip(pip, st, t);
   // --- scarf ribbon
