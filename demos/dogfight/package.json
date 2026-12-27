@@ -1,0 +1,3 @@
+{ "name": "dogfight", "private": true, "type": "module",
+  "scripts": { "frames": "node render.js" },
+  "dependencies": { "three": "^0.170.0" } }

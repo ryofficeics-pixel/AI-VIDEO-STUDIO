@@ -15,6 +15,7 @@ Method: registry metadata (npm, PyPI, HuggingFace) — GitHub API access was lim
 | Wan 2.1 T2V-1.3B | 2025-03 | Apache-2.0 | ~8 GB VRAM | heavy | partial | via ComfyUI | DEFER |
 | FLUX.1-schnell | 2026-11 | Apache-2.0 | ≥12 GB VRAM (quantized less) | heavy | yes | via ComfyUI | DEFER — image b-roll only, never for UI |
 | Blender | active | GPL | CPU render slow | 300 MB+ | yes | `bpy` | DEFER — only for 3D hero shots |
+| three.js | 0.170 | MIT | CPU ok (SwiftShader) | npm | yes | — | USE: `demos/dogfight` only |
 | Remotion | 4.0.549 | company license (not OSI) | CPU | npm | yes | good | REJECT — license |
 | GSAP | 3.15 | "no charge" custom | — | npm | yes | — | REJECT — givemotion ships equivalent API |
 | piper-tts | 1.9.1 | GPL-3.0 | CPU | pip | yes | — | ALT TTS if Kokoro unusable (GPL caveat) |

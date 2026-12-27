@@ -12,5 +12,6 @@ tags: [setup]
 | onnxruntime, numpy, soundfile | see `requirements.txt` | MIT/BSD | TTS + synth | yes |
 | Tesseract | ≥ 5 | Apache-2.0 | OCR boxes | optional (analysis degrades gracefully) |
 | playwright-core | 1.66.0 | Apache-2.0 | website capture (`studio capture`) | optional |
+| three (`demos/dogfight` only) | ^0.170.0 | MIT | 3D scene for dogfight demo | demo only |
 Fonts bundled by givemotion (OFL): Inter, Space Grotesk, Playfair Display, Bebas Neue, JetBrains Mono, Nunito, Caveat.
 Rejected: Remotion (source-available, company license), GSAP (restrictive license; givemotion ships its own GSAP-like API). Details: [[TOOL_EVALUATION]].
