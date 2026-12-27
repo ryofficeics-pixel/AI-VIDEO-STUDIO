@@ -70,3 +70,9 @@ const CAM = [[-4,70,40,30,50,0],[0,55,34,22,48,0],[4,34,20,7,46,-6],[8,-24,10,6,
 export const camKey = t => spline(CAM, t);
 // extra look-at weight toward a bandit around each kill: [bandit, weight]
 export const focus = t => [[0, 0.75 * bump(t, 34.6, 36, 38.2, 39.6)], [1, 0.7 * bump(t, 48.2, 49.1, 50, 50.8)], [2, 0.75 * bump(t, 54.8, 55.8, 57, 58)]];
+
+// events shared by picture and sound: [shooter (-1 = hero), start, end]
+export const GUNS = [[0, 11.5, 13], [2, 15.8, 17.6], [0, 26, 27.6], [2, 32, 33.6], [1, 41.5, 43.2], [-1, 46.6, 48], [2, 52, 53.2]];
+export const HITS = [16.9, 27.1, 33.1, 42.6, 52.8]; // rounds that strike the hero
+export const LAUNCHES = [[18.4, 21.3], [48.3, DEATHS[1]], [55.0, DEATHS[2]]];
+export const FLARES = 19.4;
