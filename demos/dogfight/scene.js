@@ -565,6 +565,8 @@ function frame(t) {
   for (const h of F.HITS) if (t > h) blast += .45 * Math.exp(-(t - h) * 6);
   shake += .25 * (cam.y < 40 ? 1 : 0) + .2 * narrow;
   cam.x += Math.sin(t * 53) * shake * .3; cam.y += Math.sin(t * 41 + 1) * shake * .4; cam.z += Math.sin(t * 47 + 2) * shake * .3;
+  // never let the lens pass through an airframe
+  for (const j of [heroJet, ...foes]) if (j.visible) { const d = j.position.distanceTo(cam); if (d < 24) cam.y += (24 - d) ** 1.5 / Math.sqrt(24); }
   camera.position.copy(cam); camera.up.set(0, 1, 0); camera.fov = fov; camera.updateProjectionMatrix(); camera.lookAt(look);
   camera.rotateZ(-.22 * Math.atan(ha.fwd[2] * 0) + clamp(F.attitude(F.hero, t).bank, -.8, .8) * .22);
   const jit = (f, ph) => Math.sin(t * f + ph) * .6 + Math.sin(t * f * 1.73 + ph * 2.1) * .4;

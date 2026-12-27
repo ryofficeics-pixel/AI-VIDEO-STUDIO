@@ -177,7 +177,7 @@ for t in E["deaths"]:
 mix = sfx * 0.75 + mus * duck * 1.1
 mix = np.stack([band(mix[0], 25), band(mix[1], 25)])
 mix = np.tanh(mix / np.percentile(np.abs(mix), 99.5) * 1.1)
-mix *= 0.92 / np.abs(mix).max() * np.clip(T / 0.4, 0, 1) * np.clip((DUR - T) / 1.2, 0, 1)
+mix *= 0.84 / np.abs(mix).max() * np.clip(T / 0.4, 0, 1) * np.clip((DUR - T) / 1.2, 0, 1)
 with wave.open(str(B / "audio.wav"), "wb") as w:
     w.setnchannels(2)
     w.setsampwidth(2)
