@@ -11,3 +11,5 @@
 - Demo `demos/evidence-noir-ep01`: 90 s episode 1 (Indonesian on-screen text).
 - Indonesian narration: `tools/tts_id.py` (Supertonic 3, voice M2) + `demos/evidence-noir-ep01/narrate.js`.
 - Kantong Bukti is now the main series; unrelated demos and reports moved to branch `archive/non-kantong-bukti`.
+- Kantong Bukti: 15 s teaser for Eps 1 (`demos/evidence-noir-ep01-teaser`).
+- Eps 1 and teaser use the owner's reference renders and Blender Cycles plates; phone clock 02.17; watch exactly 23.44 with crown out; Nadya face from eps 4; PROMPT.md synced to STORY.md.

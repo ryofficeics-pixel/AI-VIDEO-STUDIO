@@ -12,7 +12,7 @@ export const SHOTS = [
   { dur: 11, item: 'doctor', tag: 'E', lines: ['Masalahnya, Wongso\npunya sakit jantung.', 'Dia *tidak pernah*\nminum kopi.'] },
   { dur: 8, item: 'back', tag: 'A', lines: ['Di balik struk,\nada tulisan tangan.'] },
   { dur: 9, item: 'crown', tag: 'B', lines: ['Kenop jamnya\n*ditarik keluar*.', 'Jarumnya bisa diputar\n*siapa saja*.'] },
-  { dur: 6, item: 'newmsg', tag: 'D', lines: ['Lalu ponsel Wongso\nmenyala lagi.'] },
+  { dur: 6, item: 'newmsg', tag: 'D', msgAt: 2.6, lines: ['Lalu ponsel Wongso\nmenyala lagi.'] },
   { dur: 3, item: 'end', lines: [] },
 ];
-export const timed = () => { let t = 0; return SHOTS.map((s) => { const o = { ...s, start: t, lineDur: s.lines.length ? (s.dur - 0.4) / s.lines.length : 0 }; t += s.dur; return o; }); };
+export const timed = (shots = SHOTS) => { let t = 0; return shots.map((s) => { const o = { ...s, start: t, lineDur: s.lines.length ? (s.dur - 0.4) / s.lines.length : 0 }; t += s.dur; return o; }); };

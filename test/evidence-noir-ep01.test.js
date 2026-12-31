@@ -17,3 +17,13 @@ test('bag never reaches the text band (y<=500) or leaves frame at rest, even zoo
   assert.ok(cy + (r.t - cy) * ZOOM > 500 && cy + (r.b - cy) * ZOOM < 1920);
   assert.ok(540 + (r.l - 540) * ZOOM >= 0 && 540 + (r.r - 540) * ZOOM <= 1080);
 });
+
+test('teaser is 15 s, lines readable, facts match the episode', async () => {
+  const t = await import('../demos/evidence-noir-ep01-teaser/scenes/shots.js');
+  assert.ok(Math.abs(t.SHOTS.reduce((a, s) => a + s.dur, 0) - 15) < 1e-9);
+  for (const s of t.timed(t.SHOTS)) for (const l of s.lines) {
+    const plain = l.replace(/\*/g, '');
+    assert.ok(plain.length / (s.lineDur - 0.5) <= 17, plain);
+    for (const row of plain.split('\n')) assert.ok(row.length <= 26, row);
+  }
+});

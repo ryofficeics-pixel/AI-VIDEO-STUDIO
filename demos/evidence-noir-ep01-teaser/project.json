@@ -1,0 +1,1 @@
+{"name": "evidence-noir-ep01-teaser", "format": "portrait", "duration": 15, "brief": "Kantong Bukti, teaser 15 detik untuk Eps 1. Narasi Indonesia (Supertonic 3, M2): node demos/evidence-noir-ep01/narrate.js demos/evidence-noir-ep01-teaser, lalu build --no-voice."}

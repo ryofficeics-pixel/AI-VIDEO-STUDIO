@@ -114,7 +114,7 @@ plain grey background, even studio lighting, consistent face and outfit, origina
 - **Ekspresi:** `same face and framing as reference, 8 expressions clearly readable at phone size: neutral; happy (eyes and mouth smile); sad (inner brows raised, mouth corners down); angry (brows drawn, jaw tight); suspicious (one brow raised, side glance); shocked (eyes wide, mouth open); tired (heavy lids); fearful (brows up and together, lips parted).`
 - **Turnaround:** `turntable of the same character, 8 views at exactly 0, 45, 90, 135, 180, 225, 270, 315 degrees, same pose and height.`
 - **Varian hujan (Bram, Nadya, Sari, Hendra):** `same character, wet hair and clothing from night rain.`
-- **Siluet Nadya (eps 2-3):** `same character, hood up, backlit, face in shadow, identifiable only by raincoat and crossbody bag.`
+- **Siluet Nadya (sampai eps 3):** `same character, hood up, backlit, face in shadow, identifiable only by raincoat and crossbody bag.`
 
 ## 5. Lineup
 ```
@@ -138,3 +138,26 @@ Hendra 178, Dimas 175, Bram 172, Wongso 170, Nadya 163, Dr. Ratna 160, Sari 158 
 
 ## 8. Kendaraan
 `plain old dark sedan (Bram), dark grey executive sedan (Hendra), generic underbone motorcycle (Nadya); no brand marks; front, side, back, top views.`
+
+## 9. Revisi gambar yang gagal cek konsistensi
+Unggah gambar lama + master sebagai referensi, lalu tambahkan:
+
+| Aset | Revisi |
+|---|---|
+| Jam Wongso | `hands exactly at 11:44, hour hand almost at 12; winding crown visibly pulled out with a gap showing the stem` |
+| Foto wisuda | `graduation portrait of the exact Wongso master face, thin metal-framed glasses` |
+| Sedan Hendra | `generic unbranded dark grey executive sedan, three-box shape, plain grille, plain tail lamps, no sheet title text` |
+| Kantor Wongso B | `true 180-degree reverse of view A matching the floor plan C, not a mirrored copy` |
+| Rumah ibu Wongso B | `stacked chairs and mats stay against the same walls as in view A` |
+| Ruang interogasi B | `the single wall clock stays on the same wall as in view A` |
+| Night Owl B | `true reverse angle: front door with brass bell and red neon visible or behind camera, table count as floor plan` |
+| Kartu ID 2291 | `same design as Wongso master badge: white card, round logo top left, photo, number, blue diagonal corner` |
+| Lineup Nadya | `black ankle boots exactly as her detail sheet` |
+| Kamar kos | `raincoat identical to Nadya master: drawstring hood, toggles, waist drawcord` |
+| Kantong bukti | `police evidence bag with red tamper-evident seal strip, no retail hang hole` |
+| Struk depan | `one item line only` |
+| Satpam | `holding a flashlight in right hand` |
+| Ruang bukti B | `windows on the same wall as in view A` |
+| Meja Wongso | `family photo frame lying face down flat` |
+
+Suara pendukung: Bu Sulastri pelan dan serak; AKP Rudi tegas dan pendek; Yoga datar dan ramah; satpam mengantuk.

@@ -1,5 +1,5 @@
 # AI-VIDEO-STUDIO
-**Main series: Kantong Bukti** (Indonesian dark-noir detective shorts). [Story](series/kantong-bukti/STORY.md) · [Characters and universe](series/kantong-bukti/PROMPT.md) · episodes: `demos/evidence-noir-ep01`, teaser: `demos/evidence-noir`.
+**Main series: Kantong Bukti** (Indonesian dark-noir detective shorts). [Story](series/kantong-bukti/STORY.md) · [Characters and universe](series/kantong-bukti/PROMPT.md) · episodes: `demos/evidence-noir-ep01`, teaser Eps 1: `demos/evidence-noir-ep01-teaser`. [Aset](series/kantong-bukti/assets/README.md).
 Other earlier demos: branch `archive/non-kantong-bukti`.
 
 Give it screenshots, images or an idea → get a directed, professionally animated MP4. Local, free, open-source; no API keys, no subscriptions.

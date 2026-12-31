@@ -12,3 +12,4 @@ __pycache__/
 .env*
 **/composition.html
 **/.composition.html
+.venv-blender/

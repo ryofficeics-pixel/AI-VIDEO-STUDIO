@@ -24,26 +24,26 @@ Semua karakter fiksi dan orisinal, tidak boleh mirip orang nyata.
 - Wongso punya aritmia, dilarang kafein, tidak pernah minum kopi.
 - 23.39 masuk pesan dari "N": "Aku sudah di depan." Tidak dibalas.
 - Di balik struk ada tulisan tangan: "jangan percaya jamnya".
-- Ponsel Wongso, sudah jadi barang bukti, menerima pesan dari N: "Kamu sudah buka kantongnya?"
+- Pukul 02.17, ponsel Wongso, sudah jadi barang bukti, menerima pesan dari N: "Kamu sudah buka kantongnya?"
 
-## 3. KEBENARAN DI BALIK KASUS (rahasia penulis, jangan dibuka sebelum episode 9-10)
+## 3. KEBENARAN DI BALIK KASUS (rahasia penulis, penonton baru tahu pelaku mulai episode 4)
 - Wongso menemukan penggelapan dana oleh atasannya, Hendra, dan menyalin buktinya.
 - N (Nadya) datang 23.39. Sekitar 23.55 Wongso menemuinya di pintu, masih hidup, dan menyuruhnya menunggu.
-- Kopi yang dibeli 23.47 milik Nadya sendiri.
+- Kopi yang dibeli 23.47 milik Nadya sendiri. Ia menunggu di kafe.
 - Hendra membunuh Wongso sekitar 00.10, lalu memutar jam ke 23.44, saat ia punya alibi rekaman CCTV.
-- Nadya kembali 00.20, melihat jam itu, sadar jamnya palsu, menulis di struk, meninggalkannya, lalu kabur.
+- Nadya kembali 00.20 (masuk dengan kartu akses cadangan titipan Wongso), melihat jam itu, sadar jamnya palsu, menulis di struk, meninggalkannya, lalu kabur.
 
-## 4. ALUR 10 EPISODE
-1. Struk 23.47: waktu tidak cocok.
-2. Pesan dari N: siapa N.
-3. Kopi hitam: barista ingat perempuan berjas hujan.
-4. Surat dokter: korban mustahil memesan kopi.
-5. Kenop jam: waktu kematian direkayasa.
-6. CCTV: alibi Hendra terlalu sempurna.
-7. Kartu akses: ada yang masuk setelah 00.00.
-8. Buku kas: motif.
-9. Tulisan tangan: cocok dengan Nadya; dia muncul.
-10. Kantong terakhir: alibi runtuh; satu petunjuk membuka kasus berikutnya.
+## 4. ALUR 10 EPISODE (acuan: STORY.md)
+1. Wongso mati, jamnya janggal. Siapa N?
+2. N bernama Nadya, teman Wongso; sidik jarinya di struk.
+3. Barista Sari mengenali jas hujannya.
+4. Wajah Nadya muncul: "23.55 dia masih hidup"; tanpa bukti.
+5. Bram membuktikan jam direkayasa; Nadya dianggap pelaku.
+6. Alibi CCTV Hendra punya celah; rekaman hilang.
+7. Dimas menyimpan salinan; Nadya ditahan.
+8. Buku kas Wongso ditemukan; ibunya menolak percaya.
+9. Halaman terakhir ketemu; Bram diskors.
+10. Hendra ditahan, Nadya bebas; orang dalam masih bebas.
 
 ## 5. UNIVERSE
 - Kota fiksi Sagara: kota pelabuhan Indonesia, masa kini, hampir selalu hujan malam.
@@ -74,7 +74,7 @@ Semua karakter fiksi dan orisinal, tidak boleh mirip orang nyata.
    Teliti, pendiam, jujur, cemas. Selalu membawa botol air putih.
 3) NADYA LARASATI, 29, "N", auditor lepas, teman lama Wongso.
    163 cm, ramping, rambut bob hitam, jas hujan hijau tua bertudung, tas selempang.
-   Cerdas, waspada, merasa bersalah. Tampil sebagai siluet sampai episode 9.
+   Cerdas, waspada, merasa bersalah. Siluet sampai episode 3; wajah mulai episode 4.
 4) HENDRA WIJAYA, 50, direktur, pelaku.
    178 cm, tegap, rambut hitam klimis, setelan abu arang, cincin, jam mahal.
    Ramah, terukur, terobsesi ketepatan waktu.
