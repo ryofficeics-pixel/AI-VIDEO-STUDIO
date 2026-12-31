@@ -1,0 +1,20 @@
+[
+ ["dimas", "M4", "N itu perempuan, Pak. Namanya Nadya Larasati.", 0.6],
+ ["bram", "M2", "Dapat dari mana?", 6.0],
+ ["dimas", "M4", "Nomor pengirimnya terdaftar pakai NIK dia.", 9.0],
+ ["dimas", "M4", "Dua puluh sembilan tahun, auditor lepas. Dari chatnya, mereka teman lama.", 14.2, "29 tahun, auditor lepas. Dari chatnya, mereka teman lama."],
+ ["bram", "M2", "Bagus. Berarti ada orang yang kenal Wongso, dan masih hidup.", 22.4],
+ ["dimas", "M4", "Sudah saya telepon balik. Nomornya mati.", 29.0],
+ ["bram", "M2", "Kosnya?", 34.0],
+ ["dimas", "M4", "Kosong. Tetangganya lihat dia pergi sebelum subuh.", 36.6],
+ ["dimas", "M4", "Satu lagi, Pak. Sidik jari di struk itu cocok dengan data e-KTP.", 43.0],
+ ["bram", "M2", "Punya siapa?", 49.4],
+ ["dimas", "M4", "Nadya.", 52.4],
+ ["bram", "M2", "Struk ini dicetak jam dua puluh tiga empat puluh tujuh, dan ketemunya di meja Wongso.", 55.2, "Struk ini dicetak jam 23.47, dan ketemunya di meja Wongso."],
+ ["dimas", "M4", "Artinya, malam itu dia masuk ke kantornya.", 61.4],
+ ["dimas", "M4", "Pak, ini sudah cukup buat jadikan dia tersangka.", 66.0],
+ ["bram", "M2", "Saya pernah salah tahan orang, Dim. Jangan buru-buru.", 71.0],
+ ["bram", "M2", "Peringatan di balik struk itu, kemungkinan dia juga yang tulis.", 75.4],
+ ["bram", "M2", "Orang yang cuma mau hilang, nggak akan repot ninggalin peringatan.", 80.8],
+ ["bram", "M2", "Jadi, kenapa dia kabur?", 86.6]
+]
