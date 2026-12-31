@@ -13,7 +13,7 @@ Semua karakter fiksi dan orisinal, tidak boleh mirip orang nyata.
 
 ## 1. CERITA
 - Genre: dark noir, misteri kriminal, realistis, tanpa supernatural, tanpa gore.
-- Format: 90 detik per episode, 60 episode = 6 kasus x 10 episode.
+- Format: 90 detik per episode. Season 1 = 30 episode (3 kasus), Season 2 = 40 episode (4 kasus), 10 episode per kasus.
 - Ciri khas: tiap episode membuka satu barang bukti dalam kantong, ditutup cliffhanger.
 - Kasus 0417, "Struk 23.47": Wongso Pratama, akuntan 31 tahun, ditemukan tewas di kantornya,
   400 meter dari Night Owl Cafe.

@@ -23,4 +23,5 @@ Disepakati: penonton tahu pelaku (mulai eps 4) sementara polisi salah sasaran; e
 | 10 | Hendra ditahan, Nadya bebas | Nadya kehilangan kerja, Bram kena sanksi, ibu Wongso terlambat minta maaf | Orang dalam masih bebas |
 
 ## Season
-Usulan (belum disetujui): Season 1 = Kasus 1-3 (30 eps), Season 2 = Kasus 4-6. Benang merah: si orang dalam.
+Disepakati: Season 1 = 30 episode, Season 2 = 40 episode (total 70).
+Usulan: 10 episode per kasus (S1 = Kasus 1-3, S2 = Kasus 4-7). Benang merah: si orang dalam.
