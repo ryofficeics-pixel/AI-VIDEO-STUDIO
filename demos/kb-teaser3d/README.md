@@ -1,4 +1,4 @@
 # Teaser 3D 15 dtk (Bram + Dimas)
-1. `voice.py` (python .venv, Supertonic 3; wajib disclose suara AI)
-2. `scene.py <dir blend> <frames>` (bpy, Cycles; bisa dilanjutkan bila terputus)
-3. `finish.py <frames> <out.mp4>`
+1. `python tools/scene3d/voice.py demos/kb-teaser3d` (.venv; suara AI: wajib disclose)
+2. `scene.py <dir blend> <frames_dir> [daftar frame]` (`QUALITY=draft|standard|high`, `CHECK=1`)
+3. `python tools/scene3d/finish.py demos/kb-teaser3d <frames_dir> <out.mp4>`

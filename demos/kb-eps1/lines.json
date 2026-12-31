@@ -1,0 +1,20 @@
+[
+ ["bram", "M2", "Jadi gini loh, struk ini dicetak jam dua puluh tiga empat puluh tujuh.", 0.6, "Jadi gini loh, struk ini dicetak jam 23.47."],
+ ["bram", "M2", "Padahal jam tangan korban mati jam dua puluh tiga empat puluh empat.", 7.4, "Padahal jam tangan korban mati jam 23.44."],
+ ["dimas", "M4", "Artinya, dia sudah tewas tiga menit sebelumnya?", 13.0, "Artinya, dia sudah tewas 3 menit sebelumnya?"],
+ ["bram", "M2", "Kantong bukti, kasus nol empat satu tujuh.", 18.4, "Kantong bukti, kasus 0417."],
+ ["dimas", "M4", "Korbannya Wongso, tiga puluh satu tahun, akuntan.", 22.6, "Korbannya Wongso, 31 tahun, akuntan."],
+ ["dimas", "M4", "Ditemukan di kantornya, empat ratus meter dari kafe.", 27.4, "Ditemukan di kantornya, 400 meter dari kafe."],
+ ["dimas", "M4", "Jam dua puluh tiga tiga puluh sembilan, ada satu pesan masuk.", 32.6, "Jam 23.39, ada satu pesan masuk."],
+ ["dimas", "M4", "Pengirimnya cuma N, dan nggak pernah dibalas.", 38.0],
+ ["dimas", "M4", "Pesanan di struk ini satu kopi hitam.", 43.6],
+ ["dimas", "M4", "Dibayar tunai, tanpa nama.", 48.4],
+ ["bram", "M2", "Masalahnya, Wongso ini punya sakit jantung.", 53.6],
+ ["bram", "M2", "Dia nggak pernah minum kopi.", 58.8],
+ ["bram", "M2", "Dan di balik struknya, ada tulisan tangan, jangan percaya jamnya.", 64.8, "Dan di balik struknya ada tulisan tangan: \"Jangan percaya jamnya.\""],
+ ["dimas", "M4", "Ternyata kenop jam tangannya ditarik keluar.", 72.6],
+ ["bram", "M2", "Jadi jarumnya bisa diputar siapa saja.", 76.8],
+ ["dimas", "M4", "Terus, HP Wongso nyala lagi.", 81.4],
+ ["dimas", "M4", "Kamu sudah buka kantongnya?", 84.4, "\"Kamu sudah buka kantongnya?\""],
+ ["bram", "M2", "Nah, siapa N ini?", 87.6]
+]

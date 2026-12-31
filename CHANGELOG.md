@@ -1,5 +1,6 @@
 # Changelog
 ## Unreleased (3D)
+- Episode 1 in 3D (`demos/kb-eps1`); shared `tools/scene3d`; 37% faster Cycles profile; free GitHub Actions render.
 - Face texture: close-up photo confined to the face contour, seams relaxed; jaw, wide/round/frown shape keys; skin/cloth roughness; lamp moved so it no longer cuts a shadow line across faces.
 - `docs/PRODUCTION_RULES.md`, `PROGRESS.md`.
 - Canon 2D -> rigged 3D characters (Bram, Dimas) with jaw/blink/brow keys and glasses (`tools/image3d`).

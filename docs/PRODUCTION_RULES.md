@@ -30,6 +30,7 @@ Wajib untuk semua pengembangan. Bila bentrok dengan permintaan terbaru owner, pe
 - Natural, tidak kaku. Ekspresi mengikuti tanda baca naskah.
 - Hanya lisensi gratis yang boleh dimonetisasi. Umumkan bahwa suara = AI.
 - Kirim sampel untuk disetujui sebelum dipakai.
+- Dipakai: Supertonic 3, Bram = M2, Dimas = M4 (owner 2026-12-31; VoxCPM2 ditolak: jelek).
 
 ## Platform
 - Gratis (tanpa API/GPU/VPS/langganan berbayar). Owner bekerja hanya dari HP, tanpa komputer render.
