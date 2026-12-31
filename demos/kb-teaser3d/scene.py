@@ -1,0 +1,271 @@
+"""15 s Kantong Bukti teaser: Bram and Dimas in the evidence room (walk, turn, hand-over, lip-synced dialogue).
+Run: scene.py <dir with bram.blend/dimas.blend> <out_dir> [frame,...]   (no list = all, skipping rendered ones)"""
+import json, math, os, sys
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import bpy
+from mathutils import Matrix, Quaternion, Vector
+
+bpy.ops.wm.read_factory_settings(use_empty=True)
+import env
+from env import box, mat, smooth
+
+FPS, N = 24, 360
+BLENDS, OUT = sys.argv[1], sys.argv[2]
+sc = bpy.context.scene
+dlg = json.load(open(os.path.join(HERE, "build/env.json")))
+Z = Vector((0, 0, 1))
+
+
+def V(*a):
+    return Vector(a)
+
+
+def track(t, keys):
+    """Piecewise smooth interpolation: keys = [(time, value), ...]."""
+    if t <= keys[0][0]:
+        return keys[0][1]
+    for (t0, a), (t1, b) in zip(keys, keys[1:]):
+        if t < t1:
+            u = smooth(t0, t1, t)
+            return a.lerp(b, u) if isinstance(a, Vector) else a + (b - a) * u
+    return keys[-1][1]
+
+
+class Actor:
+    def __init__(self, name, pos, yaw):
+        with bpy.data.libraries.load(os.path.join(BLENDS, name + ".blend")) as (src, dst):
+            dst.objects = [n for n in ("body", "rig", "mouth", "glasses") if n in src.objects]
+        objs = dst.objects
+        for o in objs:
+            sc.collection.objects.link(o)
+        parts = [o.name.split(".")[0] for o in objs]
+        self.body, self.rig = objs[parts.index("body")], objs[parts.index("rig")]
+        for o, part in zip(objs, parts):
+            o.name = f"{name}_{part}"
+        img = self.body.material_slots[0].material.node_tree
+        for node in img.nodes:  # every texture of this actor must come from this actor's own references
+            if node.type == "TEX_IMAGE":
+                assert f"work_{name}" in node.image.filepath, (name, node.image.filepath)
+        self.name, self.rig.location, self.rig.rotation_euler = name, pos, (0, 0, yaw)
+        self.keys = self.body.data.shape_keys.key_blocks
+        self.rest = {b.name: (b.head_local.copy(), b.tail_local.copy(), b.matrix_local.copy()) for b in self.rig.data.bones}
+        for pb in self.rig.pose.bones:
+            pb.rotation_mode = "QUATERNION"
+
+    def M(self):  # rig -> world for the current root transform
+        return Matrix.Translation(self.rig.location) @ self.rig.rotation_euler.to_matrix().to_4x4()
+
+    def point(self, bone, tail=False):
+        return self.M() @ self.rest[bone][1 if tail else 0]
+
+    def aim(self, bone, parent_pose, head, tail):
+        """Pose `bone` (rig space) so it runs head->tail; returns its pose matrix."""
+        rh, rt, rm = self.rest[bone]
+        q = (rt - rh).rotation_difference(tail - head)
+        m = Matrix.Translation(head) @ q.to_matrix().to_4x4() @ rm.to_3x3().to_4x4()
+        self.set(bone, parent_pose, m)
+        return m
+
+    def set(self, bone, parent_pose, m):
+        pb = self.rig.pose.bones[bone]
+        rm = self.rest[bone][2]
+        if pb.parent:
+            basis = (parent_pose @ self.rest[pb.parent.name][2].inverted() @ rm).inverted() @ m
+        else:
+            basis = rm.inverted() @ m
+        pb.location, pb.rotation_quaternion = basis.to_translation(), basis.to_quaternion()
+
+    def inherit(self, bone, parent_pose, rot=None):
+        """Pose matrix of a child that follows its parent, optionally turned by a rig-space rotation about its head."""
+        pb = self.rig.pose.bones[bone]
+        m = parent_pose @ self.rest[pb.parent.name][2].inverted() @ self.rest[bone][2]
+        if rot is not None:
+            h = m.to_translation()
+            m = Matrix.Translation(h) @ rot.to_matrix().to_4x4() @ Matrix.Translation(-h) @ m
+        self.set(bone, parent_pose, m)
+        return m
+
+    def two_bone(self, upper, lower, parent_pose, root, target, pole):
+        a = (self.rest[upper][1] - self.rest[upper][0]).length
+        b = (self.rest[lower][1] - self.rest[lower][0]).length
+        d = target - root
+        dist = max(abs(a - b) + 1e-4, min(a + b - 1e-4, d.length))
+        d.normalize()
+        x = (a * a - b * b + dist * dist) / (2 * dist)
+        side = pole - d * pole.dot(d)
+        joint = root + d * x + side.normalized() * math.sqrt(max(a * a - x * x, 0))
+        end = root + d * dist
+        m1 = self.aim(upper, parent_pose, root, joint)
+        m2 = self.aim(lower, m1, joint, end)
+        return m2
+
+    def pose(self, f, *, turn, nod, lean, hands, feet):
+        """turn/nod of the head (radians), lean of the chest, hands/feet = world targets per side."""
+        inv = self.M().inverted()
+        I = self.rest["spine"][2].copy()
+        self.set("spine", None, I)
+        chest = self.inherit("chest", I, Quaternion((1, 0, 0), lean * .5))
+        chest2 = self.inherit("chest2", chest, Quaternion((1, 0, 0), lean * .5))
+        neck = self.inherit("neck", chest2, Quaternion((0, 0, 1), turn * .4) @ Quaternion((1, 0, 0), nod * .4))
+        self.inherit("head", neck, Quaternion((0, 0, 1), turn * .6) @ Quaternion((1, 0, 0), nod * .6))
+        for s, sx in (("L", 1), ("R", -1)):
+            sh = self.inherit(f"upperarm.{s}", chest2).to_translation()
+            m = self.two_bone(f"upperarm.{s}", f"forearm.{s}", chest2, sh, inv @ hands[s], V(sx * .5, 1, -.2))
+            self.inherit(f"hand.{s}", m)
+            hip = self.inherit(f"thigh.{s}", I).to_translation()
+            m = self.two_bone(f"thigh.{s}", f"shin.{s}", I, hip, inv @ feet[s], V(0, -1, 0))
+            foot = self.rest[f"foot.{s}"]
+            self.aim(f"foot.{s}", m, (m @ Vector((0, (self.rest[f'shin.{s}'][1] - self.rest[f'shin.{s}'][0]).length, 0))), inv @ feet[s] + (foot[1] - foot[0]))
+        for pb in self.rig.pose.bones:
+            pb.keyframe_insert("rotation_quaternion", frame=f)
+            pb.keyframe_insert("location", frame=f)
+
+    def face(self, f, t, blinks, brow):
+        opening = 0.0
+        for ln in dlg:
+            if ln["who"] == self.name and ln["start"] <= t < ln["start"] + ln["dur"]:
+                env_ = ln["env"][min(len(ln["env"]) - 1, int((t - ln["start"]) * FPS))]
+                letters = [c for c in ln["text"].lower() if c.isalpha()]
+                c = letters[min(len(letters) - 1, int((t - ln["start"]) / ln["dur"] * len(letters)))]
+                opening = min(1.0, env_ * 1.6) * dict(a=1.0, o=.8, e=.65, i=.4, u=.4, m=0, b=0, p=0).get(c, .35)
+        blink = max(max(0.0, 1 - abs(t - b) / .09) for b in blinks)
+        for name, v in (("open", opening * .85), ("blink.L", min(1, blink * 1.3)), ("blink.R", min(1, blink * 1.3)), ("brow_up", brow)):
+            self.keys[name].value = v
+            self.keys[name].keyframe_insert("value", frame=f)
+        return opening
+
+
+BYAW, DYAW = math.radians(52), math.radians(-55)
+B = Actor("bram", V(-.38, .05, 0), BYAW)
+D = Actor("dimas", V(1.55, .02, 0), DYAW)
+D_START, D_END = D.rig.location.copy(), V(.42, .02, 0)
+WALK0, WALK1, STEPS = .2, 2.5, 4
+
+
+def walk_u(t):
+    u = min(1, max(0, (t - WALK0) / (WALK1 - WALK0)))
+    return u - math.sin(2 * math.pi * u) / (2 * math.pi) * .3
+
+
+def feet_for(a, t):
+    out = {}
+    for s in "LR":
+        rest = a.rest[f"foot.{s}"][0]
+        if a is B:
+            out[s] = a.M() @ rest
+            continue
+        side = a.rig.rotation_euler.to_matrix() @ V(rest.x, rest.y, 0)
+        k = walk_u(t) * STEPS
+        stride = (D_END - D_START) / STEPS
+        plant = lambda i: D_START + stride * min(STEPS, max(0, i + 1))
+        pos, lift = D_START.copy(), 0.0
+        for i in range(0 if s == "L" else 1, STEPS + 2, 2):
+            if k >= i + 1:
+                pos = plant(i)
+            elif k > i:
+                q = smooth(i, i + 1, k)
+                lift = math.sin(math.pi * q) * .07 if (plant(i) - pos).length > .01 else 0
+                pos = pos.lerp(plant(i), q)
+                break
+        p = pos + side
+        p.z = rest.z + lift
+        out[s] = p
+    return out
+
+
+def rest_hand(a, s, swing=0.0):
+    fwd = a.rig.rotation_euler.to_matrix() @ V(0, -1, 0)
+    return a.point(f"hand.{s}") + fwd * swing + V(0, 0, .004)
+
+
+# the case folder: carried by Dimas, then taken by Bram
+folder = bpy.data.objects.new("folder", None); sc.collection.objects.link(folder)
+manila = mat("manila", (.42, .29, .11), .75, grain=18)
+box("fold_back", (.235, .006, .31), (0, .004, 0), manila, .002, folder)
+box("fold_front", (.235, .006, .31), (0, -.004, 0), manila, .002, folder)
+box("fold_label", (.1, .002, .035), (0, -.0085, .09), mat("lbl", (.7, .68, .62), .8), 0, folder)
+box("fold_tab", (.07, .006, .022), (.06, 0, .165), manila, .001, folder)
+MID = V(.02, -.2, 1.13)          # hand-over point between them
+TURN_B = lambda t: track(t, [(0, math.radians(-28)), (2.0, math.radians(-28)), (2.7, math.radians(16)), (8.3, math.radians(16)), (8.7, math.radians(2)), (10.4, math.radians(2)), (11.0, math.radians(18)), (15, math.radians(20))])
+NOD_B = lambda t: track(t, [(0, .2), (2.0, .2), (2.6, -.02), (7.6, -.02), (8.2, .24), (10.2, .22), (10.8, 0), (13.5, 0), (14.0, .1), (15, .1)])
+
+cam = bpy.data.objects.new("c", bpy.data.cameras.new("c")); sc.collection.objects.link(cam); sc.camera = cam
+SHOTS = [  # end, camera from, to, look from, look to, lens
+    (3.0, V(.75, -3.7, 1.55), V(.45, -3.2, 1.52), V(.2, 0, 1.08), V(.05, 0, 1.18), 52),
+    (4.45, V(-.55, -1.75, 1.66), V(-.45, -1.65, 1.65), V(.33, 0, 1.52), V(.34, 0, 1.53), 62),
+    (5.3, V(.62, -1.35, 1.62), V(.58, -1.28, 1.62), V(-.34, .03, 1.53), V(-.34, .03, 1.53), 70),
+    (8.45, V(.02, -2.55, 1.52), V(.02, -2.25, 1.5), V(.02, 0, 1.27), V(.02, 0, 1.3), 52),
+    (11.6, V(.55, -1.6, 1.55), V(.4, -1.42, 1.58), V(-.3, -.02, 1.42), V(-.32, 0, 1.47), 58),
+    (13.7, V(-.55, -1.55, 1.64), V(-.45, -1.45, 1.64), V(.34, 0, 1.54), V(.35, 0, 1.55), 70),
+    (15.1, V(.05, -2.9, 1.55), V(.05, -3.15, 1.55), V(.02, 0, 1.2), V(.02, 0, 1.2), 50),
+]
+contacts = []
+for f in range(1, N + 1):
+    t = (f - 1) / FPS
+    u = walk_u(t)
+    walking = smooth(WALK0, WALK0 + .25, t) * (1 - smooth(WALK1 - .25, WALK1, t))
+    D.rig.location = D_START.lerp(D_END, u) + V(0, 0, -.016 * walking * abs(math.cos(math.pi * u * STEPS)) - .008)
+    D.rig.rotation_euler.z = track(t, [(0, math.radians(-74)), (2.0, math.radians(-74)), (2.9, DYAW)])
+    B.rig.location = V(-.38, .05, -.006 + .002 * math.sin(t * 1.8))
+    B.rig.rotation_euler.z = track(t, [(0, math.radians(30)), (2.2, math.radians(30)), (3.2, BYAW)])
+    for a in (B, D):
+        a.rig.keyframe_insert("location", frame=f); a.rig.keyframe_insert("rotation_euler", frame=f)
+    bpy.context.view_layer.update()
+    # folder path: Dimas carries it at his side of the chest, offers it, Bram takes it and lowers it to read
+    carry = D.rig.location + V(-.2, -.24, 1.1)
+    read = B.rig.location + V(.27, -.2, 1.12)
+    fp = track(t, [(0, V(0, 0, 0)), (15, V(0, 0, 0))])
+    fp = carry.lerp(MID, smooth(6.0, 6.9, t)).lerp(read, smooth(7.7, 8.5, t))
+    folder.location = fp
+    folder.rotation_euler = (track(t, [(0, 0.0), (7.8, 0.0), (8.6, -.32), (10.6, -.32), (11.3, -.1)]), 0, track(t, [(0, -.45), (6.0, -.45), (6.9, 0.0), (7.7, 0.0), (8.5, .42)]))
+    folder.keyframe_insert("location", frame=f); folder.keyframe_insert("rotation_euler", frame=f)
+    R = folder.rotation_euler.to_matrix()
+    grip_d = fp + R @ V(.215, -.012, -.05)     # wrist outside the right edge: only the fingers reach the folder
+    grip_b = fp + R @ V(-.215, -.012, -.07)
+    d_holds = 1 - smooth(7.75, 8.5, t)
+    b_holds = smooth(6.6, 7.4, t)
+    glasses = smooth(11.7, 12.2, t) * (1 - smooth(13.2, 13.8, t))
+    swing = math.sin(math.pi * u * STEPS) * .09 * walking
+    hd = {"L": rest_hand(D, "L", swing).lerp(grip_d, d_holds), "R": rest_hand(D, "R", -swing)}
+    head_d = D.point("head")
+    fwd_d = D.rig.rotation_euler.to_matrix() @ V(0, -1, 0)
+    side_d = D.rig.rotation_euler.to_matrix() @ V(-1, 0, 0)
+    hd["R"] = hd["R"].lerp(head_d + side_d * .13 + fwd_d * .12 + V(0, 0, .01), glasses)
+    hb = {"R": rest_hand(B, "R").lerp(grip_b, b_holds), "L": rest_hand(B, "L")}
+    B.pose(f, turn=TURN_B(t), nod=NOD_B(t), lean=track(t, [(0, .05), (7.0, .0), (8.3, .04), (15, .02)]), hands=hb, feet=feet_for(B, t))
+    D.pose(f, turn=track(t, [(0, math.radians(6)), (2.4, math.radians(6)), (3.0, math.radians(-4)), (7.9, math.radians(-4)), (11.8, math.radians(-12)), (13.6, math.radians(-2))]),
+           nod=track(t, [(0, 0.0), (5.3, 0.0), (5.9, .14), (7.0, .0), (11.6, 0.0), (12.2, .08), (13.4, -.04)]),
+           lean=track(t, [(0, .03), (6.0, .03), (6.9, .09), (8.0, .02)]), hands=hd, feet=feet_for(D, t))
+    B.face(f, t, (1.3, 4.3, 7.9, 11.4, 14.4), .8 * smooth(4.5, 4.8, t) * (1 - smooth(5.4, 5.9, t)) + .5 * smooth(13.3, 13.8, t))
+    D.face(f, t, (.8, 3.9, 6.3, 9.6, 11.8, 14.1), .6 * smooth(12.0, 12.4, t) * (1 - smooth(13.4, 13.9, t)))
+    start = 0.0
+    for end, p0, p1, l0, l1, lens in SHOTS:
+        if t < end:
+            q = smooth(start, end, t)
+            cam.location = p0.lerp(p1, q)
+            cam.rotation_euler = (l0.lerp(l1, q) - cam.location).to_track_quat("-Z", "Y").to_euler()
+            cam.data.lens = lens
+            break
+        start = end
+    cam.keyframe_insert("location", frame=f); cam.keyframe_insert("rotation_euler", frame=f); cam.data.keyframe_insert("lens", frame=f)
+
+sc.render.engine = "CYCLES"
+sc.cycles.samples = 20
+sc.cycles.use_denoising = True
+sc.cycles.max_bounces = 4
+sc.render.use_persistent_data = True
+sc.render.resolution_x, sc.render.resolution_y = 720, 1280
+sc.view_settings.view_transform = "AgX"
+sc.view_settings.look = "AgX - Medium High Contrast"
+sc.view_settings.exposure = .2
+
+frames = [int(v) for v in sys.argv[3].split(",")] if len(sys.argv) > 3 else range(1, N + 1)
+os.makedirs(OUT, exist_ok=True)
+for f in frames:
+    path = os.path.join(OUT, f"f{f:04d}.png")
+    if len(sys.argv) <= 3 and os.path.exists(path):
+        continue
+    sc.frame_set(f)
+    sc.render.filepath = path
+    bpy.ops.render.render(write_still=True)
+    print("frame", f, flush=True)

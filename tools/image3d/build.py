@@ -69,6 +69,55 @@ def smooth(a, b, v):
 
 
 x, y, z = co.T
+L = np.array(info["landmarks_front"])
+LW = np.array([from_front(px, py) for px, py in L])          # landmarks as world (x, z)
+face_c = LW[[10, 152, 234, 454]].mean(0)
+half_w, half_h = np.ptp(LW[:, 0]) / 2, np.ptp(LW[:, 1]) / 2
+UPL = [78, 191, 80, 81, 82, 13, 312, 311, 310, 415, 308]
+order = np.argsort(LW[UPL, 0]); lip_x, lip_z = LW[UPL, 0][order], LW[UPL, 1][order]
+mouth_mid = np.array([(lip_x[0] + lip_x[-1]) / 2, np.interp((lip_x[0] + lip_x[-1]) / 2, lip_x, lip_z)])
+bm = bmesh.new(); bm.from_mesh(me)
+for _ in range(2):
+    edges = [e for e in bm.edges if all(v.co.y < 0 and abs(v.co.x - face_c[0]) < half_w and abs(v.co.z - face_c[1]) < half_h for v in e.verts)]
+    bmesh.ops.subdivide_edges(bm, edges=edges, cuts=1, use_grid_fill=True)
+bmesh.ops.triangulate(bm, faces=bm.faces)
+def in_mouth(p):
+    return p.y < -.03 and lip_x[0] < p.x < lip_x[-1] and abs(p.z - mouth_mid[1]) < .02
+geom = [f for f in bm.faces if in_mouth(f.calc_center_median())]
+geom = list({g for f in geom for g in [f, *f.edges, *f.verts]})
+# cut along the lip line, segment by segment, then separate the two lips
+for i in range(len(lip_x) - 1):
+    a_, b_ = Vector((lip_x[i], 0, lip_z[i])), Vector((lip_x[i + 1], 0, lip_z[i + 1]))
+    nrm = Vector((-(b_.z - a_.z), 0, b_.x - a_.x)).normalized()
+    fs = [f for f in bm.faces if f.calc_center_median().y < -.03 and a_.x - .001 <= f.calc_center_median().x <= b_.x + .001 and abs(f.calc_center_median().z - a_.z) < .025]
+    g = list({g for f in fs for g in [f, *f.edges, *f.verts]})
+    res = bmesh.ops.bisect_plane(bm, geom=g, plane_co=a_, plane_no=nrm, dist=1e-6)
+seam = [e for e in bm.edges if all(v.co.y < -.03 and lip_x[0] - .001 <= v.co.x <= lip_x[-1] + .001 and abs(v.co.z - np.interp(v.co.x, lip_x, lip_z)) < 4e-4 for v in e.verts)]
+bmesh.ops.split_edges(bm, edges=seam)
+bm.to_mesh(me); bm.free(); me.update()
+lower_tag = np.zeros(len(me.vertices), bool)                  # which side of the slit each vertex belongs to
+for p in me.polygons:
+    c = p.center
+    if c.y < 0 and c.z < np.interp(c.x, lip_x, lip_z):
+        lower_tag[list(p.vertices)] = True
+for p in me.polygons:
+    if p.center.z >= np.interp(p.center.x, lip_x, lip_z):
+        for vi in p.vertices:
+            if abs(me.vertices[vi].co.z - np.interp(me.vertices[vi].co.x, lip_x, lip_z)) > 4e-4:
+                lower_tag[vi] = False
+co = np.array([v.co for v in me.vertices])
+for p in me.polygons:
+    p.use_smooth = True
+normals = np.array([v.normal for v in me.vertices])
+x, y, z = co.T
+print("lip seam edges", len(seam))
+def surface_y(px, pz):
+    near = y[(np.abs(x - px) < .006) & (np.abs(z - pz) < .006)]
+    return float(near.min()) if len(near) else float(y[np.abs(z - pz) < .01].min())
+
+
+mouth_mid_y = surface_y(*mouth_mid)
+eye_y = surface_y(*LW[[33, 133]].mean(0))
 # skeleton from joint positions marked on the front photo; depth = middle of the mesh there
 J = {}
 for name, (px, py) in spec["joints"].items():
@@ -101,6 +150,27 @@ for s in "LR":
 bpy.ops.object.mode_set(mode="OBJECT")
 o.select_set(True); rig.select_set(True)
 bpy.ops.object.parent_set(type="ARMATURE_AUTO")
+if any(not v.groups for v in me.vertices):
+    # bone-heat fails on this mesh: solve on a watertight voxel remesh, then copy the weights back
+    proxy = o.copy(); proxy.data = o.data.copy(); bpy.context.scene.collection.objects.link(proxy)
+    proxy.modifiers.clear(); proxy.parent = None; proxy.vertex_groups.clear()
+    proxy.data.remesh_voxel_size = .012
+    bpy.ops.object.select_all(action="DESELECT"); proxy.select_set(True); bpy.context.view_layer.objects.active = proxy
+    bpy.ops.object.voxel_remesh()
+    rig.select_set(True); bpy.context.view_layer.objects.active = rig
+    bpy.ops.object.parent_set(type="ARMATURE_AUTO")
+    assert all(v.groups for v in proxy.data.vertices), "bone heat failed on the proxy too"
+    for g in proxy.vertex_groups:
+        if g.name not in o.vertex_groups:
+            o.vertex_groups.new(name=g.name)
+    t = o.modifiers.new("w", "DATA_TRANSFER")
+    t.object, t.use_vert_data, t.data_types_verts = proxy, True, {"VGROUP_WEIGHTS"}
+    t.vert_mapping, t.layers_vgroup_select_src, t.layers_vgroup_select_dst = "POLYINTERP_NEAREST", "ALL", "NAME"
+    bpy.ops.object.select_all(action="DESELECT"); o.select_set(True); bpy.context.view_layer.objects.active = o
+    bpy.ops.object.modifier_move_to_index(modifier=t.name, index=0)
+    bpy.ops.object.modifier_apply(modifier=t.name)
+    bpy.data.objects.remove(proxy)
+assert all(v.groups for v in me.vertices), "unweighted vertices left"
 uv, weight = {}, {}
 x, y, z = co.T
 nx, ny = normals[:, 0], normals[:, 1]
@@ -134,7 +204,7 @@ cell = .012
 occ = set()
 for cy_, cz_ in zip((y[is_arm] / cell).astype(int), (z[is_arm] / cell).astype(int)):
     occ.update((cy_ + i, cz_ + j) for i in (-1, 0, 1) for j in (-1, 0, 1))
-hidden = np.array([(int(a_ / cell), int(b_ / cell)) in occ for a_, b_ in zip(y, z)]) & ~is_arm & (z < 1.3)
+hidden = np.array([(int(a_ / cell), int(b_ / cell)) in occ for a_, b_ in zip(y, z)]) & ~is_arm & (z < H * .755)
 weight["side"][hidden] = 0
 
 M = np.array(info["face"]["from_front"]); Wd, Ht = info["face"]["size"]
@@ -147,7 +217,7 @@ face_mask = (1 - smooth(.8, 1.05, r)) * smooth(.3, .75, -ny) * (y < 0)
 weight["face"] = face_mask * 60
 
 # side of the head: the front photo sees it edge-on (smears the ear), so the profile wins there
-headside = smooth(1.44, 1.5, z) * smooth(.45, .75, np.abs(nx))
+headside = smooth(H * .835, H * .87, z) * smooth(.45, .75, np.abs(nx))
 weight["side"] = weight["side"] * (1 + 40 * headside)
 total = sum(weight.values())
 loops = np.array([l.vertex_index for l in me.loops])
@@ -177,6 +247,92 @@ for name in uv:
 nt.links.new(acc, bsdf.inputs["Base Color"])
 me.materials.clear(); me.materials.append(mat)
 
+def smooth_np(a, b, v):
+    return smooth(a, b, v)
+
+
+o.shape_key_add(name="Basis")
+
+
+def key(name, dz):
+    k = o.shape_key_add(name=name)
+    p = co.copy(); p[:, 2] += dz
+    k.data.foreach_set("co", p.ravel().astype(np.float32))
+    k.value = 0.0          # Blender 5 creates new keys at 1.0
+
+
+front = (y < mouth_mid_y + .035)
+half = (lip_x[-1] - lip_x[0]) / 2
+across = np.clip(1 - ((x - mouth_mid[0]) / (half * 1.05)) ** 2, 0, 1) ** .6
+line = np.interp(x, lip_x, lip_z)
+chin_z = LW[152, 1]
+below = lower_tag & front
+key("open", -.014 * across * below * smooth(chin_z - .02, line - .012, z))
+for side, ids in (("L", (362, 263, 386, 374, 385, 387)), ("R", (33, 133, 159, 145, 158, 160))):
+    a_, b_, top, bot = ids[:4]
+    ex = (LW[a_, 0] + LW[b_, 0]) / 2; ew = abs(LW[a_, 0] - LW[b_, 0]) / 2 * 1.15
+    u = np.clip(1 - ((x - ex) / ew) ** 2, 0, 1)
+    zu = LW[[a_, b_], 1].mean() + (LW[top, 1] - LW[[a_, b_], 1].mean()) * u
+    zl = LW[[a_, b_], 1].mean() + (LW[bot, 1] - LW[[a_, b_], 1].mean()) * u - .0006
+    zt = zu + .011
+    newz = z.copy()
+    eye = (z >= zl) & (z <= zu); lid = (z > zu) & (z < zt)
+    newz[eye] = zl[eye] + (z[eye] - zl[eye]) * .06
+    at_zu = zl + (zu - zl) * .06
+    newz[lid] = at_zu[lid] + (z[lid] - zu[lid]) / (zt[lid] - zu[lid]) * (zt[lid] - at_zu[lid])
+    key("blink." + side, (newz - z) * (u > 0) * (y < eye_y + .02))
+brow = np.zeros(len(z))
+for ids in ([70, 63, 105, 66, 107], [336, 296, 334, 293, 300]):
+    bx_, bz_ = LW[ids].mean(0)
+    brow += np.exp(-(((x - bx_) / .022) ** 2 + ((z - bz_) / .010) ** 2))
+key("brow_up", .005 * brow * (y < eye_y + .02))
+# dark mouth interior just behind the slit, carried by the head bone
+pts = []
+for xx_ in np.linspace(lip_x[0] + .003, lip_x[-1] - .003, 9):
+    zz = float(np.interp(xx_, lip_x, lip_z))
+    deep = max(surface_y(xx_, zz), surface_y(xx_, zz - .012), mouth_mid_y) + .012      # follow the face's curve
+    taper = max(0.0, 1 - ((xx_ - mouth_mid[0]) / (half * 1.05)) ** 2) ** .5
+    pts += [(xx_, deep, zz + .003 * taper), (xx_, deep, zz - .017 * taper)]
+mm = bpy.data.meshes.new("mouth"); mm.from_pydata(pts, [], [(i, i + 1, i + 3, i + 2) for i in range(0, 16, 2)])
+dark = bpy.data.materials.new("mouth"); b = dark.node_tree.nodes["Principled BSDF"]
+b.inputs["Base Color"].default_value = (.035, .008, .008, 1); b.inputs["Roughness"].default_value = .8
+mm.materials.append(dark)
+mo = bpy.data.objects.new("mouth", mm); bpy.context.scene.collection.objects.link(mo)
+mo.parent = rig; mo.parent_type = "BONE"; mo.parent_bone = "head"
+bpy.context.view_layer.update()
+mo.matrix_world.identity()
 unweighted = sum(1 for v in me.vertices if not v.groups)
 print("verts", len(me.vertices), "faces", len(me.polygons), "unweighted", unweighted)
+if "glasses" in spec:  # real frames traced on the front photo, rigid on the head
+    g = spec["glasses"]["front.jpg"]
+    front_y = surface_y(*LW[[6, 197]].mean(0)) - .012
+    frame = bpy.data.materials.new("frame"); b = frame.node_tree.nodes["Principled BSDF"]
+    b.inputs["Base Color"].default_value = (.018, .018, .02, 1); b.inputs["Roughness"].default_value = .35
+    cu = bpy.data.curves.new("glasses", "CURVE"); cu.dimensions = "3D"; cu.bevel_depth, cu.bevel_resolution = .0021, 2
+    cu.use_fill_caps = True
+
+    def stroke(points, closed=False):
+        sp = cu.splines.new("POLY"); sp.points.add(len(points) - 1)
+        for i, p in enumerate(points):
+            sp.points[i].co = (*p, 1)
+        sp.use_cyclic_u = closed
+
+    def at(px, py, depth=0.0):
+        wx, wz = from_front(px, py)
+        return (wx, front_y + depth, wz)
+
+    for poly in g["lenses"]:
+        xs = [p[0] for p in poly]; mid = (min(xs) + max(xs)) / 2; wrap = (max(xs) - min(xs)) / 2
+        stroke([at(px, py, .006 * ((px - mid) / wrap) ** 2) for px, py in poly], True)
+    stroke([at(*p) for p in g["lines"][0]])
+    for line, ids in ((g["lines"][1], (234, 127)), (g["lines"][2], (454, 356))):  # temples run back to the ears
+        hinge = at(*(line[0] if line is g["lines"][2] else line[-1]), .006)
+        side = -1 if hinge[0] < face_c[0] else 1
+        ear_x = hinge[0] + side * .012
+        stroke([hinge, (ear_x, hinge[1] + .045, hinge[2] + .001), (ear_x, hinge[1] + .1, hinge[2] - .004), (ear_x - side * .004, hinge[1] + .118, hinge[2] - .022)])
+    go = bpy.data.objects.new("glasses", cu); bpy.context.scene.collection.objects.link(go)
+    cu.materials.append(frame)
+    go.parent = rig; go.parent_type = "BONE"; go.parent_bone = "head"
+    bpy.context.view_layer.update()
+    go.matrix_world.identity()
 bpy.ops.wm.save_as_mainfile(filepath=out)

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Canon 2D image -> 3D mesh with TripoSG (MIT), CPU. The flashvdm folder and RMBG are deliberately not used.
 Usage: shape.py <triposg_repo> <weights_dir> <image> <out.glb> [steps]"""
-import os, sys, time
+import json, os, sys, time
 import cv2
 import numpy as np
 import torch
@@ -9,15 +9,15 @@ import trimesh
 from PIL import Image
 
 sys.path.insert(0, sys.argv[1])
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+from cutout import cutout
 from triposg.pipelines.pipeline_triposg import TripoSGPipeline
 from triposg.inference_utils import hierarchical_extract_geometry
 
 img = cv2.imread(sys.argv[3]); H, W = img.shape[:2]
-mask = np.zeros((H, W), np.uint8)  # flat studio background -> grabCut
-cv2.grabCut(img, mask, (int(W * .08), int(H * .03), int(W * .84), int(H * .94)), np.zeros((1, 65)), np.zeros((1, 65)), 8, cv2.GC_INIT_WITH_RECT)
-alpha = ((mask == 1) | (mask == 3)).astype(np.uint8)
-n, lab, st, _ = cv2.connectedComponentsWithStats(alpha)
-alpha = (lab == 1 + np.argmax(st[1:, 4])).astype(np.float32)
+spec = os.path.join(os.path.dirname(sys.argv[3]), "spec.json")
+diff_thr = json.load(open(spec)).get("cutout_diff") if os.path.exists(spec) else None
+alpha = cutout(img, diff_thr).astype(np.float32)
 x, y, w, h = cv2.boundingRect(alpha.astype(np.uint8))
 side = int(max(w, h) * 1.2)
 canvas = np.full((side, side, 3), 255, np.uint8)
@@ -25,6 +25,8 @@ a = alpha[y:y + h, x:x + w, None]
 ox, oy = (side - w) // 2, (side - h) // 2
 canvas[oy:oy + h, ox:ox + w] = (img[y:y + h, x:x + w] * a + 255 * (1 - a)).astype(np.uint8)
 cv2.imwrite(sys.argv[4] + ".input.png", canvas)
+if os.environ.get("CUTOUT_ONLY"):
+    sys.exit(0)
 
 torch.set_num_threads(4)
 t0 = time.time()

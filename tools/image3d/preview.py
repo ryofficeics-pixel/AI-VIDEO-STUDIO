@@ -36,8 +36,15 @@ def turn(bone, axis, degrees):
 
 for i, yaw in enumerate((0, 40, 90, 180)):
     shot(f"r{i}", yaw, (0, 0, .87), 1.85, (500, 900))
-shot("face", 0, (0, 0, 1.57), .42, (600, 600))
-shot("face34", 35, (0, 0, 1.57), .42, (600, 600))
+shot("face", 0, (0, 0, rig.data.bones["head"].head_local.z + .03), .42, (600, 600))
+shot("face34", 35, (0, 0, rig.data.bones["head"].head_local.z + .03), .42, (600, 600))
+keys = bpy.data.objects["body"].data.shape_keys.key_blocks
+for name, vals in (("talk", {"open": .8}), ("blink", {"blink.L": 1, "blink.R": 1}), ("brow", {"brow_up": 1, "open": .35})):
+    for k in keys:
+        k.value = vals.get(k.name, 0)
+    shot(name, 0, (0, 0, rig.data.bones["head"].head_local.z + .06), .3, (600, 600))
+for k in keys:
+    k.value = 0
 turn("forearm.L", "X", -75); turn("upperarm.L", "X", -20); turn("upperarm.R", "Y", 25); turn("head", "Z", 25)
 turn("thigh.R", "X", -35); turn("shin.R", "X", 45)
 shot("pose0", 25, (0, 0, .87), 1.95, (700, 900))
