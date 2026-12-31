@@ -14,6 +14,7 @@ tags: [setup]
 | Supertonic 3 weights | v3 | OpenRAIL-M (commercial OK; disclose AI voice, use restrictions) | Indonesian voice | optional |
 | bpy (Blender as a module) | 5.1.2 | GPL-3.0 (tool only; rendered images are yours) | Cycles evidence plates (`demos/evidence-noir-ep01/cycles/`) | optional; plates are committed |
 | MPFB2 + MakeHuman asset packs | git main (2026-12) | code GPL-3.0; system assets CC0 (check faceunits/visemes packs before release) | WIP test only (`demos/kb-scene10`) | no |
+| TripoSG (weights + code) | 1.5B, 2026-12 | MIT (flashvdm folder excluded) | image -> 3D character mesh (`tools/image3d`) | no |
 | Tesseract | ≥ 5 | Apache-2.0 | OCR boxes | optional (analysis degrades gracefully) |
 | playwright-core | 1.66.0 | Apache-2.0 | website capture (`studio capture`) | optional |
 Fonts bundled by givemotion (OFL): Inter, Space Grotesk, Playfair Display, Bebas Neue, JetBrains Mono, Nunito, Caveat.
