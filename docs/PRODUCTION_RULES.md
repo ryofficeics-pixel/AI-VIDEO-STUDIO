@@ -42,5 +42,5 @@ Wajib untuk semua pengembangan. Bila bentrok dengan permintaan terbaru owner, pe
 - Revisi saat ini (2026-12-31): render ulang still saja.
 - Superpowers (rencana), Ponytail (kode ramping), anti-slop (audit UI).
 - Dokumentasikan; perbarui `CHANGELOG.md` dan `PROGRESS.md`. Jangan klaim yang belum diuji.
-- Setiap video selesai dikirim beserta caption TikTok (owner).
+- Setiap video selesai dikirim beserta caption TikTok dan cover (owner).
 - Jangan commit video, kecuali diminta owner (mis. `series/kantong-bukti/releases/`).

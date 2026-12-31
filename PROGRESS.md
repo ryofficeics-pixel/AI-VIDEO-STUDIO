@@ -10,3 +10,4 @@
 - Jari (finger bones).
 - render.yml: video jadi juga dilampirkan ke draft release `video-<episode>`.
 - Upload Drive kualitas penuh: workflow `drive` siap, menunggu 4 secret dari owner (docs/DRIVE_UPLOAD.md). Belum diuji ke Google asli.
+- Eps 2: naskah disetujui; cek fisika + still lolos; render penuh di GitHub.

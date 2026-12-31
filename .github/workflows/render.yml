@@ -3,7 +3,7 @@ name: render
 on:
   workflow_dispatch:
     inputs:
-      project: { type: choice, options: [demos/kb-eps1, demos/kb-teaser3d], default: demos/kb-eps1 }
+      project: { type: choice, options: [demos/kb-eps1, demos/kb-eps2, demos/kb-teaser3d], default: demos/kb-eps1 }
       quality: { type: choice, options: [draft, standard, high], default: standard }
   push:
     branches: [main]
@@ -28,7 +28,7 @@ jobs:
           req = json.load(open("render/request.json"))
           project = os.environ["IN_PROJECT"] or req["project"]
           quality = os.environ["IN_QUALITY"] or req["quality"]
-          assert project in ("demos/kb-eps1", "demos/kb-teaser3d") and quality in ("draft", "standard", "high")
+          assert project in ("demos/kb-eps1", "demos/kb-eps2", "demos/kb-teaser3d") and quality in ("draft", "standard", "high")
           print(f"project={project}\nquality={quality}")
           print("chunks=" + json.dumps(list(range(20))))     # free plan: 20 jobs at once
           P
