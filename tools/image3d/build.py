@@ -176,6 +176,7 @@ x, y, z = co.T
 nx, ny = normals[:, 0], normals[:, 1]
 pu, pv = to_front(x, z)
 Wd, Ht = info["front"]["size"]
+Wd_f, Ht_f = Wd, Ht
 uv["front"] = np.c_[pu / Wd, 1 - pv / Ht]
 weight["front"] = np.maximum(0, -ny) ** 3 + 1e-4
 
@@ -212,14 +213,41 @@ M = np.array(info["face"]["from_front"]); Wd, Ht = info["face"]["size"]
 q = np.c_[pu, pv] @ M[:, :2].T + M[:, 2]
 uv["face"] = np.c_[q[:, 0] / Wd, 1 - q[:, 1] / Ht]
 oval = np.array(info["face"]["oval_front"])
-cx, cy = oval.mean(0); rx, ry = np.ptp(oval, 0) / 2
-r = np.hypot((pu - cx) / (rx * 1.25), (pv - (cy - ry * .12)) / (ry * 1.35))
-face_mask = (1 - smooth(.8, 1.05, r)) * smooth(.3, .75, -ny) * (y < 0)
+# signed distance (front pixels, + inside) to the face contour: the close-up must not spill into hair, temples or collar
+P_ = np.c_[pu, pv]; A_ = oval; B_ = np.roll(oval, -1, 0)
+dist, inside = np.full(len(P_), np.inf), np.zeros(len(P_), bool)
+for p0, p1 in zip(A_, B_):
+    d_ = p1 - p0
+    u = np.clip(((P_ - p0) @ d_) / max(d_ @ d_, 1e-9), 0, 1)
+    dist = np.minimum(dist, np.linalg.norm(P_ - p0 - u[:, None] * d_, axis=1))
+    if p0[1] != p1[1]:
+        inside ^= ((p0[1] > P_[:, 1]) != (p1[1] > P_[:, 1])) & (P_[:, 0] < p0[0] + (P_[:, 1] - p0[1]) / (p1[1] - p0[1]) * d_[0])
+sd = np.where(inside, dist, -dist)
+fw_px = np.ptp(oval[:, 0])
+cx = oval[:, 0].mean()
+face_mask = smooth(-.02 * fw_px, .16 * fw_px, sd) * smooth(.25, .8, -ny) * (y < 0)
+# above the brows the mesh corners are hair: keep forehead skin from the photos off them
+browz = LW[[70, 300], 1].mean()
+corner = smooth(browz, browz + .03, z) * smooth(.28 * fw_px, .42 * fw_px, np.abs(pu - cx)) * (y < 0)
+face_mask *= 1 - corner
+weight["front"] = weight["front"] * (1 - corner * .98)
+# neck and collar seen from the front: the profile photo sits a few mm off there and ghosts
+weight["side"] = weight["side"] * (1 - (1 - smooth(LW[152, 1] - .012, LW[152, 1], z)) * smooth(.2, .6, -ny) * (z > H * .72))
 weight["face"] = face_mask * 60
 
 # side of the head: the front photo sees it edge-on (smears the ear), so the profile wins there
 headside = smooth(H * .835, H * .87, z) * smooth(.45, .75, np.abs(nx))
-weight["side"] = weight["side"] * (1 + 40 * headside)
+weight["side"] = weight["side"] * (1 + 40 * headside) + corner * .5
+# blend weights relaxed over the surface so no seam between photos shows a hard or jagged edge
+E = np.array([e.vertices[:] for e in me.edges])
+deg = np.bincount(E.ravel(), minlength=len(co)).astype(float)
+total = sum(weight.values())
+for name in weight:
+    w_ = weight[name] / total
+    for _ in range(8):
+        acc_ = np.bincount(E[:, 0], w_[E[:, 1]], len(co)) + np.bincount(E[:, 1], w_[E[:, 0]], len(co))
+        w_ = .5 * w_ + .5 * acc_ / np.maximum(deg, 1)
+    weight[name] = w_
 total = sum(weight.values())
 loops = np.array([l.vertex_index for l in me.loops])
 for name in uv:
@@ -245,7 +273,35 @@ for name in uv:
     else:
         add = nt.nodes.new("ShaderNodeVectorMath")
         nt.links.new(acc, add.inputs[0]); nt.links.new(mul.outputs[0], add.inputs[1]); acc = add.outputs[0]
+if "temple_hair" in spec:  # temples where the mesh hair is wider than in any photo: paint the canon hair colour
+    paint = (smooth(browz + .006, browz + .022, z) * smooth(half_w * spec["temple_hair"], half_w * (spec["temple_hair"] + .22), np.abs(x - face_c[0]))
+             * (y < mouth_mid_y + .075))
+    img = bpy.data.images.load(os.path.join(os.path.abspath(W), "front.png"))
+    px_ = np.array(img.pixels, np.float32).reshape(Ht_f, Wd_f, 4)[:, :, :3]
+    fore = from_front(*L[10])
+    top_px = to_front(fore[0], (fore[1] + H) / 2)             # middle of the hair above the forehead
+    cu_, cv_ = int(top_px[0]), int(Ht_f - top_px[1])
+    hair = np.median(px_[cv_ - 8:cv_ + 8, cu_ - 20:cu_ + 20].reshape(-1, 3), 0)
+    hair = np.where(hair <= .04045, hair / 12.92, ((hair + .055) / 1.055) ** 2.4)    # stored sRGB -> linear
+    attr = me.attributes.new("w_temple", "FLOAT", "POINT"); attr.data.foreach_set("value", paint.astype(np.float32))
+    a = nt.nodes.new("ShaderNodeAttribute"); a.attribute_name = "w_temple"
+    mix = nt.nodes.new("ShaderNodeMix"); mix.data_type = "RGBA"
+    nt.links.new(a.outputs["Fac"], mix.inputs[0]); nt.links.new(acc, mix.inputs[6]); mix.inputs[7].default_value = (*hair, 1)
+    acc = mix.outputs[2]
 nt.links.new(acc, bsdf.inputs["Base Color"])
+# skin catches a soft sheen, cloth stays matte; folds in the photo cloth get a slight relief
+is_hand = np.array([sum(g.weight for g in v.groups if groups[g.group].startswith("hand")) > .5 for v in me.vertices])
+skin = np.clip(face_mask + is_hand, 0, 1)
+attr = me.attributes.new("skin", "FLOAT", "POINT"); attr.data.foreach_set("value", skin.astype(np.float32))
+sk = nt.nodes.new("ShaderNodeAttribute"); sk.attribute_name = "skin"
+rough = nt.nodes.new("ShaderNodeMapRange"); rough.inputs["To Min"].default_value, rough.inputs["To Max"].default_value = .82, .52
+nt.links.new(sk.outputs["Fac"], rough.inputs["Value"]); nt.links.new(rough.outputs["Result"], bsdf.inputs["Roughness"])
+lum = nt.nodes.new("ShaderNodeRGBToBW"); nt.links.new(acc, lum.inputs["Color"])
+amp = nt.nodes.new("ShaderNodeMapRange"); amp.inputs["To Min"].default_value, amp.inputs["To Max"].default_value = .35, .08
+nt.links.new(sk.outputs["Fac"], amp.inputs["Value"])
+bump = nt.nodes.new("ShaderNodeBump"); bump.inputs["Distance"].default_value = .004
+nt.links.new(amp.outputs["Result"], bump.inputs["Strength"]); nt.links.new(lum.outputs["Val"], bump.inputs["Height"])
+nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
 me.materials.clear(); me.materials.append(mat)
 
 def smooth_np(a, b, v):
@@ -255,9 +311,9 @@ def smooth_np(a, b, v):
 o.shape_key_add(name="Basis")
 
 
-def key(name, dz):
+def key(name, dz, dx=0):
     k = o.shape_key_add(name=name)
-    p = co.copy(); p[:, 2] += dz
+    p = co.copy(); p[:, 2] += dz; p[:, 0] += dx
     k.data.foreach_set("co", p.ravel().astype(np.float32))
     k.value = 0.0          # Blender 5 creates new keys at 1.0
 
@@ -268,7 +324,16 @@ across = np.clip(1 - ((x - mouth_mid[0]) / (half * 1.05)) ** 2, 0, 1) ** .6
 line = np.interp(x, lip_x, lip_z)
 chin_z = LW[152, 1]
 below = lower_tag & front
-key("open", -.014 * across * below * smooth(chin_z - .02, line - .012, z))
+# jaw: lower lip and chin drop together, fading out towards the cheeks and into the neck
+jaw = np.clip(1 - (np.abs(x - mouth_mid[0]) / (half_w * .95)) ** 2, 0, 1)
+t_ = smooth(line - .016, line - .004, z)                 # 1 right under the lip line, 0 on the chin
+drop = below * (t_ * across + (1 - t_) * jaw * .8)
+key("open", -.012 * drop * smooth(chin_z - .035, chin_z - .004, z))
+# lip shapes for vowels: corners pulled out (i, e) or gathered in (o, u)
+near_mouth = np.exp(-(((np.abs(x - mouth_mid[0]) - half) / .016) ** 2 + ((z - mouth_mid[1]) / .012) ** 2)) * front
+side_ = np.sign(x - mouth_mid[0])
+key("wide", .0012 * near_mouth, .0035 * near_mouth * side_)
+key("round", 0, -.0042 * near_mouth * side_)
 for side, ids in (("L", (362, 263, 386, 374, 385, 387)), ("R", (33, 133, 159, 145, 158, 160))):
     a_, b_, top, bot = ids[:4]
     ex = (LW[a_, 0] + LW[b_, 0]) / 2; ew = abs(LW[a_, 0] - LW[b_, 0]) / 2 * 1.15
@@ -287,6 +352,12 @@ for ids in ([70, 63, 105, 66, 107], [336, 296, 334, 293, 300]):
     bx_, bz_ = LW[ids].mean(0)
     brow += np.exp(-(((x - bx_) / .022) ** 2 + ((z - bz_) / .010) ** 2))
 key("brow_up", .005 * brow * (y < eye_y + .02))
+inner = np.zeros(len(z)); toward = np.zeros(len(z))
+for ids in ([55, 65, 107], [285, 295, 336]):          # inner brow ends pull down and together
+    bx_, bz_ = LW[ids].mean(0)
+    g_ = np.exp(-(((x - bx_) / .014) ** 2 + ((z - bz_) / .009) ** 2)) * (y < eye_y + .02)
+    inner += g_; toward += g_ * np.sign(face_c[0] - bx_)
+key("frown", -.0038 * inner, .0022 * toward)
 # dark mouth interior just behind the slit, carried by the head bone
 pts = []
 for xx_ in np.linspace(lip_x[0] + .003, lip_x[-1] - .003, 9):

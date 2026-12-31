@@ -2,6 +2,7 @@
 Local AI video studio. Free/open-source only, local-first. Docs map: `docs/Home.md`.
 
 ## Before any change
+0. Read `docs/PRODUCTION_RULES.md` (owner rules, mandatory).
 1. Read this file + the doc for the area you touch (`docs/ARCHITECTURE.md`, `STORYBOARD_SPECIFICATION.md`, `SCENE_SPECIFICATION.md`).
 2. Run `node src/cli.js doctor`. Run `npm test` before committing.
 

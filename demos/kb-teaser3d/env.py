@@ -139,6 +139,11 @@ box("cord", (.008, .008, 1.0), (-.2, .1, 2.78), rack, 0)
 box("bulb", (.07, .07, .04), (-.2, .1, 2.18), mat("bulb", (1, .75, .45), .5, emit=14), .02)
 
 
+for o in col.objects:                                  # the lamp body must not slice its own light into hard edges
+    if o.type == "MESH" and o.location.z > 2.1 and abs(o.location.x + .2) < .01:
+        o.visible_shadow = False
+
+
 def light(kind, loc, energy, color, size=.3, target=(0, .1, 1.2)):
     o = bpy.data.objects.new("l", bpy.data.lights.new("l", kind))
     col.objects.link(o)
@@ -149,7 +154,7 @@ def light(kind, loc, energy, color, size=.3, target=(0, .1, 1.2)):
     return o
 
 
-light("AREA", (-.2, .0, 2.12), 30, (1.0, .72, .46), .28, (-.1, 0, 1.0))   # lamp pool
+light("AREA", (-.2, .55, 2.12), 30, (1.0, .72, .46), .4, (-.1, -.05, 1.0))  # lamp pool, behind the faces: hair light, no nose shadow
 light("AREA", (1.4, -1.9, 1.9), 34, (1.0, .86, .72), 1.0)                  # soft key for faces
 light("AREA", (-2.0, -.9, 1.6), 14, (.45, .6, 1.0), 1.2)                   # cool fill
 light("AREA", (1.6, 1.25, 2.3), 26, (.4, .58, 1.0), .6, (.2, .2, 1.4))     # rim

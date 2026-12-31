@@ -6,6 +6,7 @@ import bpy
 from mathutils import Matrix, Quaternion, Vector
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
+import numpy as np
 import env
 from env import box, mat, smooth
 
@@ -128,16 +129,21 @@ class Actor:
             pb.keyframe_insert("rotation_quaternion", frame=f)
             pb.keyframe_insert("location", frame=f)
 
-    def face(self, f, t, blinks, brow):
-        opening = 0.0
-        for ln in dlg:
-            if ln["who"] == self.name and ln["start"] <= t < ln["start"] + ln["dur"]:
-                env_ = ln["env"][min(len(ln["env"]) - 1, int((t - ln["start"]) * FPS))]
-                letters = [c for c in ln["text"].lower() if c.isalpha()]
-                c = letters[min(len(letters) - 1, int((t - ln["start"]) / ln["dur"] * len(letters)))]
-                opening = min(1.0, env_ * 1.6) * dict(a=1.0, o=.8, e=.65, i=.4, u=.4, m=0, b=0, p=0).get(c, .35)
+    def face(self, f, t, blinks, brow, frown=0.0):
+        def shape(tt):                                   # (jaw, wide, round) from loudness x vowel
+            for ln in dlg:
+                if ln["who"] == self.name and ln["start"] <= tt < ln["start"] + ln["dur"]:
+                    env_ = ln["env"][min(len(ln["env"]) - 1, int((tt - ln["start"]) * FPS))]
+                    letters = [c for c in ln["text"].lower() if c.isalpha()]
+                    c = letters[min(len(letters) - 1, int((tt - ln["start"]) / ln["dur"] * len(letters)))]
+                    loud = min(1.0, env_ * 1.6)
+                    jaw_ = loud * dict(a=1.0, o=.75, e=.6, i=.35, u=.3, m=0, b=0, p=0).get(c, .35)
+                    return np.array([jaw_, loud * dict(i=1.0, e=.7, a=.25).get(c, 0), loud * dict(o=.9, u=1.0).get(c, 0)])
+            return np.zeros(3)
+        # weighted over neighbouring frames so the mouth glides between shapes instead of snapping
+        opening, wide, rnd = sum(w * shape(t + k / FPS) for k, w in ((-2, .1), (-1, .22), (0, .36), (1, .22), (2, .1)))
         blink = max(max(0.0, 1 - abs(t - b) / .09) for b in blinks)
-        for name, v in (("open", opening * .85), ("blink.L", min(1, blink * 1.3)), ("blink.R", min(1, blink * 1.3)), ("brow_up", brow)):
+        for name, v in (("open", opening * .85), ("wide", wide), ("round", rnd), ("blink.L", min(1, blink * 1.3)), ("blink.R", min(1, blink * 1.3)), ("brow_up", brow), ("frown", frown)):
             self.keys[name].value = v
             self.keys[name].keyframe_insert("value", frame=f)
         return opening
@@ -245,7 +251,7 @@ for f in range(1, N + 1):
            nod=track(t, [(0, 0.0), (5.3, 0.0), (5.9, .14), (7.0, .0), (11.6, 0.0), (12.2, .08), (13.4, -.04)]),
            lean=track(t, [(0, .03), (6.0, .03), (6.9, .09), (8.0, .02)]), hands=hd,
            grips={"L": (R @ V(-1, .1, .1), d_holds), "R": (fwd_d + V(0, 0, .25), glasses)}, elbows={"R": V(-.5, 1, -.2).lerp(V(-.4, .5, -1), glasses)}, feet=feet_for(D, t))
-    B.face(f, t, (1.3, 4.3, 7.9, 11.4, 14.4), .8 * smooth(4.5, 4.8, t) * (1 - smooth(5.4, 5.9, t)) + .5 * smooth(13.3, 13.8, t))
+    B.face(f, t, (1.3, 4.3, 7.9, 11.4, 14.4), .8 * smooth(4.5, 4.8, t) * (1 - smooth(5.4, 5.9, t)) + .5 * smooth(13.3, 13.8, t), frown=smooth(7.9, 8.6, t) * (1 - smooth(11.6, 12.4, t)))
     D.face(f, t, (.8, 3.9, 6.3, 9.6, 11.8, 14.1), .6 * smooth(12.0, 12.4, t) * (1 - smooth(13.4, 13.9, t)))
     start = 0.0
     for end, p0, p1, l0, l1, lens in SHOTS:
