@@ -43,7 +43,7 @@ export default {
 .msg.new{background:#e8462e;opacity:0}.msg.new small{color:#fff}
 .say{position:absolute;left:40px;right:40px;top:180px;height:320px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font:800 60px/1.35 'JetBrains Mono',monospace;text-shadow:0 4px 20px #000;opacity:0}
 .say b,.sub{color:#ff6a4d}
-.cardfull{position:absolute;inset:0;background:#050505;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:44px;font-family:'JetBrains Mono',monospace;color:#fff;text-align:center}
+.cardfull{position:absolute;inset:0;background:radial-gradient(75% 55% at 50% 50%,#3a3328,#15130e 62%,#050505);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:44px;font-family:'JetBrains Mono',monospace;color:#fff;text-align:center}
 .cardfull h2{margin:0;font-size:120px;line-height:1.15;font-weight:800}.cardfull div{font-size:46px;letter-spacing:.12em}
 </style>`;
     const html = []; const tl = []; const cues = [];
@@ -53,7 +53,7 @@ export default {
       if (end < 90) tl.push(`.set('${q} #${sid}',{opacity:0},${end})`);
       if (s.item === 'title' || s.item === 'end') {
         const [h, a, b] = s.item === 'title' ? ['KANTONG<br>BUKTI', 'KASUS 0417', 'EPS 1 · STRUK 23.47'] : ['SIAPA<br>"N"?', 'BERSAMBUNG', 'EPS 2 · PESAN DARI N'];
-        html.push(`<div class="shot-s" id="${sid}"><div class="cardfull"><h2>${h}</h2><div class="sub">${a}</div><div>${b}</div></div></div>`);
+        html.push(`<div class="shot-s" id="${sid}"><div class="cardfull"><h2>${h}</h2><div class="sub">${a}</div><div>${b}</div>${s.item === 'end' ? '<div style="font-size:30px;opacity:.6">Narasi: suara AI</div>' : ''}</div></div>`);
         tl.push(`.fromTo('${q} #${sid} h2',{scale:1},{scale:1.12,duration:${s.dur},ease:'none'},${at})`);
         cues.push({ t: at + 0.05, type: 'impact', gain: 1.1 });
         return;

@@ -9,3 +9,4 @@
 - Demo `demos/evidence-noir`: 10 s Evidence-Bag Noir teaser (no voice-over) with layout/motion test.
 - Fix: audio mix works for storyboards without narration.
 - Demo `demos/evidence-noir-ep01`: 90 s episode 1 (Indonesian on-screen text).
+- Indonesian narration: `tools/tts_id.py` (Supertonic 3, voice M2) + `demos/evidence-noir-ep01/narrate.js`.

@@ -10,6 +10,8 @@ tags: [setup]
 | kokoro-onnx | 0.6.1 | MIT | local TTS runtime | yes (voice) |
 | Kokoro-82M weights | v1.0 int8 | Apache-2.0 | TTS model | yes (voice) |
 | onnxruntime, numpy, soundfile | see `requirements.txt` | MIT/BSD | TTS + synth | yes |
+| supertonic | 1.3.1 | MIT | Indonesian TTS runtime (`tools/tts_id.py`) | optional |
+| Supertonic 3 weights | v3 | OpenRAIL-M (commercial OK; disclose AI voice, use restrictions) | Indonesian voice | optional |
 | Tesseract | ≥ 5 | Apache-2.0 | OCR boxes | optional (analysis degrades gracefully) |
 | playwright-core | 1.66.0 | Apache-2.0 | website capture (`studio capture`) | optional |
 Fonts bundled by givemotion (OFL): Inter, Space Grotesk, Playfair Display, Bebas Neue, JetBrains Mono, Nunito, Caveat.

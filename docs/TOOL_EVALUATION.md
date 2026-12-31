@@ -9,6 +9,8 @@ Method: registry metadata (npm, PyPI, HuggingFace) — GitHub API access was lim
 | **FFmpeg** | 6.1 (system) | LGPL/GPL | CPU | apt/winget | yes | CLI | **ADOPT** |
 | **Playwright** | 1.66.0, 2026-12-10 | Apache-2.0 | CPU | `playwright-core` + system Chromium | yes | CLI/API | **ADOPT (optional)** website capture only; rendering uses givemotion's CDP |
 | **Kokoro-82M** | weights 2025-04; kokoro-onnx 0.6.1 | Apache-2.0 | CPU ok (2 s per 2.6 s speech measured, int8) | pip + 120 MB | yes | script | **ADOPT** TTS |
+| **Supertonic 3** | 1.3.1 (2026) | code MIT, weights OpenRAIL-M | CPU ok | pip + model download | untested | script | **ADOPT (optional)** Indonesian narration |
+| MMS-TTS ind / Piper id_ID news_tts | — | CC-BY-NC(-SA) 4.0 | CPU | pip | — | — | REJECT — non-commercial |
 | Tesseract | 5.3 | Apache-2.0 | CPU | apt/winget | yes | CLI | **ADOPT (optional)** |
 | ComfyUI | active | GPL-3.0 | GPU strongly advised | heavy | yes | HTTP API | DEFER — no GPU here; useful only for b-roll backgrounds |
 | LTX-Video | 2025-07 | custom "other" license — check before commercial use | ≥12 GB VRAM comfortable | heavy | partial | via ComfyUI | DEFER |
