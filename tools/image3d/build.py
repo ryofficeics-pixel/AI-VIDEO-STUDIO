@@ -206,6 +206,7 @@ for cy_, cz_ in zip((y[is_arm] / cell).astype(int), (z[is_arm] / cell).astype(in
     occ.update((cy_ + i, cz_ + j) for i in (-1, 0, 1) for j in (-1, 0, 1))
 hidden = np.array([(int(a_ / cell), int(b_ / cell)) in occ for a_, b_ in zip(y, z)]) & ~is_arm & (z < H * .755)
 weight["side"][hidden] = 0
+weight["side"][is_arm & (z < H * .66)] = 0          # forearms and hands: the low-res profile is off by a few mm and streaks them
 
 M = np.array(info["face"]["from_front"]); Wd, Ht = info["face"]["size"]
 q = np.c_[pu, pv] @ M[:, :2].T + M[:, 2]
@@ -305,11 +306,20 @@ unweighted = sum(1 for v in me.vertices if not v.groups)
 print("verts", len(me.vertices), "faces", len(me.polygons), "unweighted", unweighted)
 if "glasses" in spec:  # real frames traced on the front photo, rigid on the head
     g = spec["glasses"]["front.jpg"]
-    front_y = surface_y(*LW[[6, 197]].mean(0)) - .012
+    front_y = surface_y(*LW[[6, 197]].mean(0)) - .008
     frame = bpy.data.materials.new("frame"); b = frame.node_tree.nodes["Principled BSDF"]
     b.inputs["Base Color"].default_value = (.018, .018, .02, 1); b.inputs["Roughness"].default_value = .35
-    cu = bpy.data.curves.new("glasses", "CURVE"); cu.dimensions = "3D"; cu.bevel_depth, cu.bevel_resolution = .0021, 2
+    cu = bpy.data.curves.new("glasses", "CURVE"); cu.dimensions = "3D"; cu.bevel_depth, cu.bevel_resolution = .0017, 2
     cu.use_fill_caps = True
+
+    def rounded(pts, k=5):  # closed Catmull-Rom through the traced corners
+        out_ = []
+        n = len(pts)
+        for i in range(n):
+            p0, p1, p2, p3 = [np.array(pts[(i + j - 1) % n], float) for j in range(4)]
+            for u in np.linspace(0, 1, k, endpoint=False):
+                out_.append(tuple(.5 * (2 * p1 + (p2 - p0) * u + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u * u + (3 * p1 - p0 - 3 * p2 + p3) * u ** 3)))
+        return out_
 
     def stroke(points, closed=False):
         sp = cu.splines.new("POLY"); sp.points.add(len(points) - 1)
@@ -319,11 +329,11 @@ if "glasses" in spec:  # real frames traced on the front photo, rigid on the hea
 
     def at(px, py, depth=0.0):
         wx, wz = from_front(px, py)
-        return (wx, front_y + depth, wz)
+        return (wx, front_y + depth, wz + .006)
 
     for poly in g["lenses"]:
         xs = [p[0] for p in poly]; mid = (min(xs) + max(xs)) / 2; wrap = (max(xs) - min(xs)) / 2
-        stroke([at(px, py, .006 * ((px - mid) / wrap) ** 2) for px, py in poly], True)
+        stroke([at(px, py, .006 * ((px - mid) / wrap) ** 2) for px, py in rounded(poly)], True)
     stroke([at(*p) for p in g["lines"][0]])
     for line, ids in ((g["lines"][1], (234, 127)), (g["lines"][2], (454, 356))):  # temples run back to the ears
         hinge = at(*(line[0] if line is g["lines"][2] else line[-1]), .006)

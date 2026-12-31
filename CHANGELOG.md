@@ -1,4 +1,8 @@
 # Changelog
+## Unreleased (3D)
+- Canon 2D -> rigged 3D characters (Bram, Dimas) with jaw/blink/brow keys and glasses (`tools/image3d`).
+- 15 s 3D teaser `demos/kb-teaser3d`; release in `series/kantong-bukti/releases/` (voices are AI: disclose).
+
 ## 0.1.0 — unreleased
 - Docs foundation, tool evaluation, environment audit.
 - Toolchain: givemotion 0.1.8, Kokoro TTS (CPU), numpy music/SFX synth, Tesseract OCR, Playwright capture.
