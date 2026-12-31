@@ -7,7 +7,17 @@ Aset: `avatar.png` (profil 1080x1080), `cover_eps1.jpg`, `cover_eps2.jpg` (sampu
 - Bio: `Satu kantong bukti, satu kebenaran. Serial 3D 90 dtk. Suara AI.`
 
 ## Caption
-- Eps 1: `Struk 23.47, jam mati 23.44. Siapa N? #DetectiveBram #KantongBukti #misteri #detektif #ceritapendek`
+- Eps 1:
+```
+Struk dicetak 23.47. Jam korban mati 23.44. 🕯️
+Lalu jam 02.17, HP-nya menyala: "Kamu sudah buka kantongnya?"
+Menurutmu, siapa N? 👇
+
+EPS 1 · Kasus 0417
+Suara & visual dibuat dengan AI.
+
+#DetectiveBram #KantongBukti #misteri #detektif #ceritapendek #serialpendek #fyp
+```
 - Eps 2: `N punya nama. Lalu kenapa dia kabur? #DetectiveBram #KantongBukti #misteri #detektif #ceritapendek`
 
 ## Saat upload
