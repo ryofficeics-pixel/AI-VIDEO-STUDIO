@@ -17,6 +17,7 @@ Method: registry metadata (npm, PyPI, HuggingFace) — GitHub API access was lim
 | Wan 2.1 T2V-1.3B | 2025-03 | Apache-2.0 | ~8 GB VRAM | heavy | partial | via ComfyUI | DEFER |
 | FLUX.1-schnell | 2026-11 | Apache-2.0 | ≥12 GB VRAM (quantized less) | heavy | yes | via ComfyUI | DEFER — image b-roll only, never for UI |
 | Blender (`bpy` 5.1.2) | active | GPL-3.0 | CPU Cycles ~1 min per 1000x1250 plate (4 cores, measured) | pip wheel | yes | `bpy` | **ADOPT (optional)** still plates; full-motion Cycles too slow on CPU |
+| MPFB2 (MakeHuman) | main, 2026-12 | GPL-3.0 code, CC0 system assets | CPU | extension + asset zips | yes | `bpy` | TRIAL — rigged humans; faces do not match the series renders |
 | Remotion | 4.0.549 | company license (not OSI) | CPU | npm | yes | good | REJECT — license |
 | GSAP | 3.15 | "no charge" custom | — | npm | yes | — | REJECT — givemotion ships equivalent API |
 | piper-tts | 1.9.1 | GPL-3.0 | CPU | pip | yes | — | ALT TTS if Kokoro unusable (GPL caveat) |
