@@ -1,0 +1,4 @@
+{"name": "bram", "height_cm": 172,
+ "macro": {"gender": 1.0, "age": 0.74, "muscle": 0.6, "weight": 0.68, "proportions": 0.45},
+ "race": {"asian": 0.75, "caucasian": 0.25, "african": 0.0},
+ "refs": "series/kantong-bukti/characters/BRAM"}
