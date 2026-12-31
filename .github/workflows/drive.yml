@@ -1,0 +1,29 @@
+# Full-quality upload of an approved video (draft release "video-<episode>") to Google Drive. Setup: docs/DRIVE_UPLOAD.md
+name: drive
+on:
+  workflow_dispatch:
+    inputs:
+      episode: { type: string, default: kb-eps1 }
+  push:
+    branches: [main]
+    paths: [drive/request.json]
+permissions: { contents: write }     # needed to read a draft release; nothing is written
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - env:
+          IN_EPISODE: ${{ inputs.episode }}
+          GH_TOKEN: ${{ github.token }}
+          DRIVE_CLIENT_ID: ${{ secrets.DRIVE_CLIENT_ID }}
+          DRIVE_CLIENT_SECRET: ${{ secrets.DRIVE_CLIENT_SECRET }}
+          DRIVE_REFRESH_TOKEN: ${{ secrets.DRIVE_REFRESH_TOKEN }}
+          DRIVE_FOLDER_ID: ${{ secrets.DRIVE_FOLDER_ID }}
+        run: |
+          EP=${IN_EPISODE:-$(python3 -c 'import json;print(json.load(open("drive/request.json"))["episode"])')}
+          [[ "$EP" =~ ^[a-z0-9-]+$ ]] || { echo "bad episode name"; exit 1; }
+          gh release download "video-$EP" --pattern "video-$EP.mp4" --dir "$RUNNER_TEMP"
+          python3 tools/drive_upload.py "$RUNNER_TEMP/video-$EP.mp4" "KANTONG_BUKTI_${EP#kb-}.mp4"
