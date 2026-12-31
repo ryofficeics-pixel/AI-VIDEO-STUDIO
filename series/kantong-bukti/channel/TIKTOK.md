@@ -18,7 +18,17 @@ Suara & visual dibuat dengan AI.
 
 #DetectiveBram #KantongBukti #misteri #detektif #ceritapendek #serialpendek #fyp
 ```
-- Eps 2: `N punya nama. Lalu kenapa dia kabur? #DetectiveBram #KantongBukti #misteri #detektif #ceritapendek`
+- Eps 2:
+```
+"N" ternyata Nadya Larasati. Sidik jarinya ada di struk 23.47. 🕯️
+Tapi kenapa dia meninggalkan peringatan, lalu kabur?
+Tulis teorimu 👇
+
+EPS 2 · Kasus 0417
+Suara & visual dibuat dengan AI.
+
+#DetectiveBram #KantongBukti #misteri #detektif #ceritapendek #serialpendek #fyp
+```
 
 ## Saat upload
 - Nyalakan label **Konten buatan AI**.
