@@ -11,10 +11,10 @@ const ITEMS = {
   receipt,
   watch: watch(false),
   crown: watch(true),
-  idcard: `<div class="card"><div class="head">KARTU KARYAWAN</div><svg viewBox="0 0 100 100" width="220" height="220"><rect width="100" height="100" fill="#b9bec6"/><circle cx="50" cy="38" r="18" fill="#555b66"/><path d="M15 100 C18 68 82 68 85 100Z" fill="#555b66"/></svg><h3>RAKA PRATAMA</h3><p>Divisi Akuntansi</p><p>No. 2291</p></div>`,
+  idcard: `<div class="card"><div class="head">KARTU KARYAWAN</div><svg viewBox="0 0 100 100" width="220" height="220"><rect width="100" height="100" fill="#b9bec6"/><circle cx="50" cy="38" r="18" fill="#555b66"/><path d="M15 100 C18 68 82 68 85 100Z" fill="#555b66"/></svg><h3>WONGSO PRATAMA</h3><p>Divisi Akuntansi</p><p>No. 2291</p></div>`,
   phone: phone(msg('23.39', 'Aku sudah di depan.')),
   newmsg: phone(msg('23.39', 'Aku sudah di depan.') + msg('sekarang', 'Kamu sudah buka kantongnya?', 'new')),
-  doctor: `<div class="paper note"><h3>SURAT DOKTER</h3><p>Pasien: Raka Pratama</p><p>Diagnosis: aritmia</p><div class="big red">HINDARI<br>KAFEIN</div></div>`,
+  doctor: `<div class="paper note"><h3>SURAT DOKTER</h3><p>Pasien: Wongso Pratama</p><p>Diagnosis: aritmia</p><div class="big red">HINDARI<br>KAFEIN</div></div>`,
   back: `<div class="paper"><div class="hw">jangan<br>percaya<br>jamnya</div></div>`,
 };
 
