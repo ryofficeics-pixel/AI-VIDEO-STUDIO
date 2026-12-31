@@ -24,10 +24,10 @@ export function mix(proj, sb, timing, cues, tts) {
   for (const s of timing.scenes) { const n = tts[s.id]; if (!n) continue; inputs.push('-i', n.file); const ms = Math.round((s.start + s.offset) * 1000); f.push(`[${k}:a]${fmt},adelay=${ms}|${ms}[n${k}]`); nl.push(`[n${k}]`); k++; }
   const gains = { whoosh: 0.35, tick: 0.3, pop: 0.3, impact: 0.55, shimmer: 0.3 };
   for (const c of cues) { inputs.push('-i', join(sfxDir, c.type + '.wav')); const ms = Math.max(0, Math.round(c.t * 1000)); f.push(`[${k}:a]${fmt},volume=${(gains[c.type] || 0.3) * (c.gain || 1)},adelay=${ms}|${ms}[x${k}]`); sl.push(`[x${k}]`); k++; }
-  f.push(`${nl.join('')}amix=inputs=${nl.length}:normalize=0:duration=longest[nsum]`, `[nsum]asplit=2[nA][nB]`);
-  f.push(`[0:a]${fmt},volume=0.55[mus]`, `[mus][nA]sidechaincompress=threshold=0.02:ratio=10:attack=15:release=450[mduck]`);
+  f.push(`[0:a]${fmt},volume=0.55[mus]`);
+  if (nl.length) f.push(`${nl.join('')}amix=inputs=${nl.length}:normalize=0:duration=longest[nsum]`, `[nsum]asplit=2[nA][nB]`, `[mus][nA]sidechaincompress=threshold=0.02:ratio=10:attack=15:release=450[mduck]`);
   f.push(`${sl.join('')}amix=inputs=${sl.length}:normalize=0:duration=longest[sfx]`);
-  f.push(`[nB][mduck][sfx]amix=inputs=3:normalize=0:duration=longest,loudnorm=I=-16:TP=-1.5:LRA=11,apad=whole_dur=${total},atrim=0:${total},afade=t=out:st=${Math.max(0, total - 1.2)}:d=1.2[aout]`);
+  f.push(`${nl.length ? '[nB][mduck]' : '[mus]'}[sfx]amix=inputs=${nl.length ? 3 : 2}:normalize=0:duration=longest,loudnorm=I=-16:TP=-1.5:LRA=11,apad=whole_dur=${total},atrim=0:${total},afade=t=out:st=${Math.max(0, total - 1.2)}:d=1.2[aout]`);
   const out = join(b, 'audio.wav');
   run('ffmpeg', ['-y', '-v', 'error', ...inputs, '-filter_complex', f.join(';'), '-map', '[aout]', '-ar', '48000', '-ac', '2', out]);
   return out;

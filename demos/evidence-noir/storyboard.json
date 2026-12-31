@@ -1,0 +1,7 @@
+{
+ "version": 1, "title": "Evidence Bag — Case 0417", "format": "portrait",
+ "direction": { "concept": "Crime told only through bagged objects on a table.", "style": "mono",
+  "palette": { "bg": "#07080a", "bg2": "#101216", "accent": "#e8462e" },
+  "music": { "mood": "cinematic", "bpm": 72, "seed": 17 } },
+ "scenes": [ { "id": "s1", "kind": "custom", "module": "scenes/noir.js", "scene": "table", "minDuration": 10 } ]
+}
