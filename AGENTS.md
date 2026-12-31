@@ -17,5 +17,5 @@ Workflow for "make this a video": `node src/cli.js analyze <proj>` → **view ev
 - Update `CHANGELOG.md` and relevant docs with behavior changes.
 
 ## Layout
-`src/` cli, ingest, director, storyboard, compile, styles, audio, qa, server, ui/ · `tools/` tts.py, synth.py, capture.js, gen_assets · `demos/` A/B/C · `docs/` Obsidian vault · `scripts/` installers.
+`src/` cli, ingest, director, storyboard, compile, styles, audio, qa, server, ui/ · `tools/` tts.py, tts_id.py, synth.py, capture.js · `series/kantong-bukti/` main series (story, characters) · `demos/evidence-noir*` its episodes · `docs/` Obsidian vault · `scripts/` installers.
 Renderer skill pack: `node_modules/givemotion/skills/givemotion/SKILL.md` (read when editing `compile.js`).

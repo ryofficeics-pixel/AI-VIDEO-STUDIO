@@ -10,3 +10,4 @@
 - Fix: audio mix works for storyboards without narration.
 - Demo `demos/evidence-noir-ep01`: 90 s episode 1 (Indonesian on-screen text).
 - Indonesian narration: `tools/tts_id.py` (Supertonic 3, voice M2) + `demos/evidence-noir-ep01/narrate.js`.
+- Kantong Bukti is now the main series; unrelated demos and reports moved to branch `archive/non-kantong-bukti`.
