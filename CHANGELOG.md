@@ -8,3 +8,4 @@
 - Custom (director-authored) scene kind; demo `demos/pip-story` (62 s original story, QA pass, 84 s render, 318 MB peak).
 - Demo `demos/evidence-noir`: 10 s Evidence-Bag Noir teaser (no voice-over) with layout/motion test.
 - Fix: audio mix works for storyboards without narration.
+- Demo `demos/evidence-noir-ep01`: 90 s episode 1 (Indonesian on-screen text).

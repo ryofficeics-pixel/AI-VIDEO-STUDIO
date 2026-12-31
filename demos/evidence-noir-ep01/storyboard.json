@@ -1,0 +1,7 @@
+{
+ "version": 1, "title": "Kantong Bukti — Eps 1: Struk 23.47", "format": "portrait",
+ "direction": { "concept": "Kejahatan diceritakan hanya lewat barang bukti.", "style": "mono",
+  "palette": { "bg": "#07080a", "bg2": "#101216", "accent": "#e8462e" },
+  "music": { "mood": "cinematic", "bpm": 72, "seed": 17 } },
+ "scenes": [ { "id": "s1", "kind": "custom", "module": "scenes/ep.js", "scene": "episode", "minDuration": 90 } ]
+}
