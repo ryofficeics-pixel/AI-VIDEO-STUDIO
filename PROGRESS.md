@@ -10,4 +10,5 @@
 - Jari (finger bones).
 - render.yml: video jadi juga dilampirkan ke draft release `video-<episode>`.
 - Upload Drive kualitas penuh: workflow `drive` siap, menunggu 4 secret dari owner (docs/DRIVE_UPLOAD.md). Belum diuji ke Google asli.
-- Eps 2: video jadi (draft release `video-kb-eps2`), dikirim ke owner untuk review.
+- Eps 2: disetujui owner (2027-01-01); video di draft release `video-kb-eps2`.
+- Eps 3: naskah menunggu persetujuan. Perlu model 3D Sari + set Night Owl Cafe.

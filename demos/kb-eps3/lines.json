@@ -1,0 +1,21 @@
+[
+ ["dimas", "M4", "Pak, nomor Nadya hidup lagi. Cuma sebentar.", 0.6],
+ ["bram", "M2", "Kirim apa?", 5.0],
+ ["dimas", "M4", "Satu pesan. Tanya barista Night Owl, jam berapa saya pergi.", 7.4],
+ ["dimas", "M4", "Bisa jadi ini jebakan, Pak.", 14.0],
+ ["bram", "M2", "Bisa jadi. Tapi orang bersalah jarang minta diperiksa.", 18.0],
+ ["bram", "M2", "Mbak ingat tamu tadi malam? Satu kopi hitam, bayar tunai.", 25.0],
+ ["sari", "F1", "Yang jas hujan hijau? Tudungnya nggak dilepas.", 31.5],
+ ["bram", "M2", "Dia datang jam berapa?", 37.0],
+ ["sari", "F1", "Sebelum jam dua belas. Duduk di pojok, dekat jendela.", 40.0],
+ ["sari", "F1", "Kopinya nggak diminum. Matanya ke arah kantor seberang terus.", 45.5],
+ ["bram", "M2", "Jam berapa dia pergi?", 51.5],
+ ["sari", "F1", "Lewat tengah malam. Buru-buru, ke arah kantor itu.", 54.5],
+ ["bram", "M2", "Mbak yakin?", 60.5],
+ ["sari", "F1", "Yakin. Soalnya nggak lama kemudian, dia lewat lagi depan kaca.", 63.0],
+ ["sari", "F1", "Lari. Nangis. Tangannya gemetaran.", 69.5],
+ ["sari", "F1", "Saya kira dia habis berantem sama pacarnya.", 74.5],
+ ["bram", "M2", "Dia sempat bilang sesuatu?", 79.0],
+ ["sari", "F1", "Nggak. Dia cuma lari.", 82.0],
+ ["bram", "M2", "Apa yang kamu lihat di sana, Nadya?", 85.5]
+]
