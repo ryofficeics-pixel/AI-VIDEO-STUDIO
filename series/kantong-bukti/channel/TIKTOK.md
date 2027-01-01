@@ -30,6 +30,17 @@ Suara & visual dibuat dengan AI.
 #DetectiveBram #KantongBukti #misteri #detektif #ceritapendek #serialpendek #fyp
 ```
 
+- Teaser (`cover_teaser.jpg`):
+```
+Jam korban mati 23.44. Struk kopinya dicetak 23.47. 🕯️
+Berarti yang belanja... bukan dia.
+
+KANTONG BUKTI · Segera
+Suara & visual dibuat dengan AI.
+
+#DetectiveBram #KantongBukti #teaser #misteri #detektif #ceritapendek #serialpendek #fyp
+```
+
 ## Saat upload
 - Nyalakan label **Konten buatan AI**.
 - Sampul: unggah gambar sampul (bila opsi tersedia) atau pasang sebagai frame pertama.
