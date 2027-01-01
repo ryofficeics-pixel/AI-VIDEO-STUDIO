@@ -1,5 +1,6 @@
 # Changelog
 ## Unreleased (3D)
+- Sari 3D model; optional `repaint` key in character spec (cleans projection bleed on dark outfits).
 - Episode 2 (`demos/kb-eps2`); Bram hand texture fix (`tools/image3d/fix_hands.py`); Detective Bram TikTok kit.
 - Google Drive upload of approved videos, full quality (`drive` workflow, `docs/DRIVE_UPLOAD.md`).
 - Episode 1 in 3D (`demos/kb-eps1`); shared `tools/scene3d`; 37% faster Cycles profile; free GitHub Actions render.

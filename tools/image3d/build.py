@@ -288,6 +288,76 @@ if "temple_hair" in spec:  # temples where the mesh hair is wider than in any ph
     mix = nt.nodes.new("ShaderNodeMix"); mix.data_type = "RGBA"
     nt.links.new(a.outputs["Fac"], mix.inputs[0]); nt.links.new(acc, mix.inputs[6]); mix.inputs[7].default_value = (*hair, 1)
     acc = mix.outputs[2]
+if "repaint" in spec:   # dark outfit + ponytail: paint over pixels another view or body part projected onto them
+    r = spec["repaint"]
+
+    def linear(c):
+        return np.where(c <= .04045, c / 12.92, ((c + .055) / 1.055) ** 2.4)
+
+    def pixels(name):
+        im = bpy.data.images.load(os.path.join(os.path.abspath(W), name + ".png"))
+        w_, h_ = im.size
+        return np.array(im.pixels, np.float32).reshape(h_, w_, 4)[:, :, :3]      # row 0 = bottom
+
+    face_px = pixels("face")
+    h_, w_ = face_px.shape[:2]
+    mid = face_px[h_ // 4: 3 * h_ // 4, w_ // 3: 2 * w_ // 3].reshape(-1, 3)
+    skin_c = linear(np.median(mid[(mid[:, 0] > mid[:, 2] * 1.3) & (mid[:, 0] > .25)], 0) * .9)
+    front_px = pixels("front")
+    pu_, pv_ = to_front(x, z)                                     # this mesh has been re-split since the first projection
+    crown = to_front(0, H * .975)
+    cu_, cv_ = int(crown[0]), int(Ht_f - crown[1])
+    hair_c = linear(np.median(front_px[cv_ - 8:cv_ + 8, cu_ - 20:cu_ + 20].reshape(-1, 3), 0))
+
+    # a bare arm = arm-weighted AND skin in the front photo there (weights alone bleed onto the apron)
+    fh_, fw_ = front_px.shape[:2]
+    rgb = front_px[np.clip((fh_ - pv_).astype(int), 0, fh_ - 1), np.clip(pu_.astype(int), 0, fw_ - 1)]
+    photo_skin = (rgb[:, 0] > .22) & (rgb[:, 0] > rgb[:, 1]) & (rgb[:, 0] > rgb[:, 2] * 1.25)
+    arm_w = np.array([sum(g.weight for g in v.groups if groups[g.group].startswith(("forearm", "hand", "upperarm"))) for v in me.vertices])
+    # per photo row, how far from the midline the arm's skin starts; everything further out (at arm depth) is arm
+    sk_ = front_px[:, :, :]
+    is_sk = (sk_[:, :, 0] > .22) & (sk_[:, :, 0] > sk_[:, :, 1]) & (sk_[:, :, 0] > sk_[:, :, 2] * 1.25)
+    inner = np.full(fh_, np.inf)
+    sil = info["front"]["rows"]
+    for row in range(fh_):                                          # image rows, top first
+        cols = np.flatnonzero(is_sk[fh_ - 1 - row])
+        if len(cols) and sil[row]:
+            cols = cols[(cols >= sil[row][0] - 2) & (cols <= sil[row][1] + 2)]
+        if len(cols) > 6:
+            inner[row] = np.percentile(np.abs(cols - midx), 3)
+    rows_ = np.clip(pv_.astype(int), 0, fh_ - 1)
+    seed = (arm_w > .3) & photo_skin & (z < r["sleeve"])
+    zb = (z / .04).astype(int)
+    depth = {b: np.median(y[seed & (zb == b)]) for b in np.unique(zb[seed])}
+    yb = np.array([depth.get(b, np.nan) for b in zb])
+    bare = (arm_w > .55) & (z < r["sleeve"]) & (np.abs(pu_ - midx) >= inner[rows_] - 5) & (np.abs(y - yb) < .085)
+    head_y = J["head"].y
+    tail = (y > head_y + r["tail_depth"]) & (z > J["chest"].z) & (z < J["head"].z + .06) & (np.abs(x) < .13)
+    cloth = ~bare & ~tail & (z < r["collar"])
+
+    def paint_where(mask, colour, channel, lo_, hi_, above):
+        """Mix `colour` in on `mask`, where the HSV channel of the projected colour is above/below the ramp."""
+        global acc
+        key = f"rp{len(me.attributes)}"
+        me.attributes.new(key, "FLOAT", "POINT").data.foreach_set("value", mask.astype(np.float32))
+        at_ = nt.nodes.new("ShaderNodeAttribute"); at_.attribute_name = key
+        fac = at_.outputs["Fac"]
+        if channel is not None:
+            hsv = nt.nodes.new("ShaderNodeSeparateColor"); hsv.mode = "HSV"; nt.links.new(acc, hsv.inputs[0])
+            ramp = nt.nodes.new("ShaderNodeMapRange")
+            ramp.inputs["From Min"].default_value, ramp.inputs["From Max"].default_value = lo_, hi_
+            ramp.inputs["To Min"].default_value, ramp.inputs["To Max"].default_value = (0, 1) if above else (1, 0)
+            nt.links.new(hsv.outputs[channel], ramp.inputs["Value"])
+            mul_ = nt.nodes.new("ShaderNodeMath"); mul_.operation = "MULTIPLY"
+            nt.links.new(fac, mul_.inputs[0]); nt.links.new(ramp.outputs["Result"], mul_.inputs[1]); fac = mul_.outputs[0]
+        mix_ = nt.nodes.new("ShaderNodeMix"); mix_.data_type = "RGBA"
+        nt.links.new(fac, mix_.inputs[0]); nt.links.new(acc, mix_.inputs[6]); mix_.inputs[7].default_value = (*colour, 1)
+        acc = mix_.outputs[2]
+
+    paint_where(cloth, linear(np.array(r["cloth"]) / 255), 2, .06, .11, True)     # bright on clothing -> cloth
+    paint_where(cloth, linear(np.array(r["cloth"]) / 255), 1, .16, .3, True)      # brown/skin tones on clothing
+    paint_where(bare, skin_c, 1, .4, .58, False)                                  # grey on a bare arm -> skin
+    paint_where(tail, hair_c, 2, .03, .08, True)                                 # anything lighter than hair on the ponytail
 nt.links.new(acc, bsdf.inputs["Base Color"])
 # skin catches a soft sheen, cloth stays matte; folds in the photo cloth get a slight relief
 is_hand = np.array([sum(g.weight for g in v.groups if groups[g.group].startswith("hand")) > .5 for v in me.vertices])

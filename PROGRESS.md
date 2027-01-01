@@ -11,4 +11,4 @@
 - render.yml: video jadi juga dilampirkan ke draft release `video-<episode>`.
 - Upload Drive kualitas penuh: workflow `drive` siap, menunggu 4 secret dari owner (docs/DRIVE_UPLOAD.md). Belum diuji ke Google asli.
 - Eps 2: disetujui owner (2027-01-01); video di draft release `video-kb-eps2`.
-- Eps 3: naskah disetujui; suara Sari menunggu pilihan. Perlu model 3D Sari + set Night Owl Cafe.
+- Eps 3: naskah disetujui. Model 3D Sari jadi, menunggu persetujuan pratinjau + pilihan suara. Belum: set Night Owl Cafe, scene.py, cards.json.

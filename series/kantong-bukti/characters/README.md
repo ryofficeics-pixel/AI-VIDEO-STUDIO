@@ -4,4 +4,5 @@ Satu folder per karakter; jangan campur.
 |---|---|---|
 | BRAM/ | *.jpg + spec.json | model/bram.blend |
 | DIMAS/ | *.jpg + spec.json | model/dimas.blend |
-Belum: DR_RATNA, HENDRA_WIJAYA, NADYA_LARASATI, SARI, WONGSO_PRATAMA.
+| SARI/ | *.jpg + spec.json | model/sari.blend (menunggu persetujuan) |
+Belum: DR_RATNA, HENDRA_WIJAYA, NADYA_LARASATI, WONGSO_PRATAMA.
