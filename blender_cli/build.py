@@ -2,6 +2,7 @@
 import json, os, time
 import bpy
 import numpy as np
+import canon
 import rig_and_face as R
 import wardrobe as W
 from common import OUT
@@ -10,8 +11,13 @@ from common import OUT
 def build(cid, cfg, out=OUT):
     t0 = time.time()
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    versions = {"blender": bpy.app.version_string, "mpfb": R.enable()}
     ch = cfg["characters"][cid]
+    if ch.get("source") == "approved":                           # owner-approved mesh, UVs and textures
+        meshes, rig, height = canon.build_parts(cid, ch)
+        for o in meshes:
+            R.normalise_weights(o, rig)
+        return _save(cid, ch, meshes, rig, height, out, t0, {"blender": bpy.app.version_string, "source": "approved"})
+    versions = {"blender": bpy.app.version_string, "mpfb": R.enable()}
     body, parts, rig, info = R.build_human(cid, ch, cfg["shared"])
     J = info["joints"]
     R.skin_parts(parts, rig)
@@ -26,7 +32,10 @@ def build(cid, cfg, out=OUT):
     meshes = [body, *parts.values(), *clothes, *props]
     for o in meshes:
         R.normalise_weights(o, rig)
+    return _save(cid, ch, meshes, rig, info["height_m"], out, t0, versions)
 
+
+def _save(cid, ch, meshes, rig, height, out, t0, versions):
     col = bpy.data.collections.new(cid)
     bpy.context.scene.collection.children.link(col)
     for o in [rig, *meshes]:
@@ -38,8 +47,8 @@ def build(cid, cfg, out=OUT):
             bpy.data.objects.remove(o)
     bpy.data.orphans_purge(do_recursive=True)
     rig["kb_id"] = cid
-    rig["kb_height_m"] = info["height_m"]
-    rig["kb_hunch_deg"] = ch["look"].get("hunch", 0)
+    rig["kb_height_m"] = height
+    rig["kb_hunch_deg"] = 0 if ch.get("source") == "approved" else ch["look"].get("hunch", 0)
 
     folder = os.path.join(out, cid)
     os.makedirs(folder, exist_ok=True)

@@ -66,6 +66,15 @@ def doctor():
     return 0 if ok else 2
 
 
+def own_process(*argv):
+    """Export/render in a fresh Blender: reopening a file in the process that generated the rig can crash on exit."""
+    import bpy
+    rc = subprocess.call([bpy.app.binary_path, "--background", "--python-exit-code", "1", "--python",
+                          os.path.abspath(__file__), "--", *argv])
+    if rc:
+        raise Fail(f"'{' '.join(argv[:3])}' failed with exit code {rc}")
+
+
 def run(a):
     if a.cmd == "doctor":
         return doctor()
@@ -91,10 +100,10 @@ def run(a):
             if a.cmd == "build":
                 import build as B
                 B.build(cid, cfg, out)
-                X.export(cid, folder, "glb")
-                print(f"built {cid} -> {folder}")
+                print(f"built {cid} -> {folder}", flush=True)
+                own_process("export", "--char", cid, "--format", "glb", "--dir", out)
                 if not a.no_render:
-                    SR.render(cid, folder, "turnaround", a.preset)
+                    own_process("render", "--char", cid, "--mode", "turnaround", "--preset", a.preset, "--dir", out)
             elif a.cmd == "validate":
                 import validate_character as V
                 res = V.validate(cid, cfg, folder)

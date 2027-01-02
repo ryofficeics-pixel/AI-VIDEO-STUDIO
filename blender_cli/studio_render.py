@@ -80,7 +80,10 @@ def render(cid, folder, mode, preset, checker=False, silhouette=False):
             shoot(sc, cam, p(f"turn_{name}"), (0, 0, H * .52), 4.6, 0, 85, 720, 1280)
     elif mode == "closeup_face":
         posing.relaxed(rig, hunch)
-        head = _bone(rig, "DEF-eye.L"); target = (0, head.y, head.z - .045)
+        if posing.approved(rig):
+            neck = _bone(rig, "DEF-spine.006"); target = (0, neck.y - .06, neck.z + .065)
+        else:
+            head = _bone(rig, "DEF-eye.L"); target = (0, head.y, head.z - .045)
         for name, vals in (("neutral", {}), ("A", {"A": 1}), ("O", {"O": 1}), ("Smile", {"Smile": 1}), ("Frown", {"Frown": 1}),
                            ("Blink", {"Blink_L": 1, "Blink_R": 1})):
             posing.shape(meshes, **vals)

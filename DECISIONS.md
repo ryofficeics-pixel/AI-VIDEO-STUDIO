@@ -12,5 +12,11 @@
 | Covered body faces deleted | no poke-through | clothes cannot be removed in the built file |
 | `out/` not committed | repo rule: no large binaries | build locally |
 | `kb_actor.py` added, `actor.py` unchanged | old characters keep working | two actor classes |
+## 2027-01-02 — Bram uses the approved model (option A, owner)
+- Approved mesh, UVs, textures and body weights kept; Rigify human metarig (face bones removed) fitted to its joints.
+- Data stored as `.npz`: the approved `.blend` is from Blender 5.x and 4.2 cannot open it.
+- GLB gets a baked atlas; `.blend` keeps the four approved UVs.
+- Export/render after build run in a separate Blender process (same process segfaulted on exit).
+
 ## Not decided
-- Canon likeness: these characters do **not** replace the approved models in `series/kantong-bukti/characters`.
+- Canon likeness: the six MPFB characters do **not** replace the approved models in `series/kantong-bukti/characters`.

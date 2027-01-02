@@ -15,11 +15,12 @@ if not "%~1"=="" goto direct
 echo.
 echo  KANTONG BUKTI - Blender CLI
 echo  1. Doctor
-echo  2. Build Bram
+echo  2. Build Bram (model approved)
 echo  3. Build All 7
 echo  4. Validate All
 echo  5. Render Turnaround
 echo  6. Setup (sekali saja: MPFB2 + aset CC0, butuh internet)
+echo  7. Render Bram kualitas master (badan, wajah, tangan), buka folder
 echo  0. Keluar
 set "C="
 set /p "C=Pilih: "
@@ -29,12 +30,21 @@ if "%C%"=="3" call :kb build --char all
 if "%C%"=="4" call :kb validate --char all
 if "%C%"=="5" call :kb render --char all --mode turnaround
 if "%C%"=="6" call :setup
+if "%C%"=="7" call :master
 if "%C%"=="0" exit /b 0
 goto menu
 
 :direct
 call :kb %*
 exit /b %ERRORLEVEL%
+
+:master
+call :kb render --char bram_santosa --mode turnaround --preset master
+if errorlevel 1 exit /b 1
+call :kb render --char bram_santosa --mode closeup_face --preset master
+call :kb render --char bram_santosa --mode closeup_hand --preset master
+explorer "%~dp0out\bram_santosa\renders"
+exit /b 0
 
 :setup
 "%BLENDER%" --online-mode --command extension install --sync --enable mpfb

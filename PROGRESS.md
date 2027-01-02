@@ -27,5 +27,6 @@ Commands run: `doctor`, `install-assets` (clean profile), `build --char all`, `v
 | sari | 44556 | 3.6 | 11.5 | 13.0 |
 | wongso_pratama | 42353 | 3.5 | 10.9 | 12.4 |
 
-Determinism: two Bram builds give identical vertex positions.
+Determinism: two Bram builds give identical vertex positions (MPFB version).
+Update: `bram_santosa` = approved model on Rigify (96k tris, .blend 12.4 MB, .glb 10.4 MB, no MPFB needed); its row above is superseded. Faces-generic risk applies to the other six only.
 Open risks: faces generic (not canon likeness); clothes/shoes simple; cloth not simulated (possible intersections in strong poses, coat tails stretch when legs bend); extreme-pose gate measures edge stretch only, not self-intersection; GLB drops procedural bump/roughness; teeth look large on `A`.

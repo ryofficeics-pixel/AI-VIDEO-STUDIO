@@ -31,21 +31,30 @@ def fk(rig, on=True):
             _pb(rig, f"{limb}.{s}")["IK_FK"] = 1.0 if on else 0.0
 
 
+def approved(rig):
+    return rig.get("kb_source") == "approved"
+
+
 def curl(rig, side, amount, fingers=FINGERS):
-    """0 = open, 1 = fist."""
+    """0 = rest/open, 1 = fist. Approved meshes are sculpted half-curled, so they need less rotation."""
     for f in fingers:
-        for j, deg in zip((1, 2, 3), (25, 30, 25) if f == "thumb" else (75, 90, 60)):
+        angles = (25, 30, 25) if f == "thumb" else (75, 90, 60)
+        if approved(rig):
+            angles = (10, 18, 18) if f == "thumb" else (45, 55, 35)
+        for j, deg in zip((1, 2, 3), angles):
             rot(rig, f"{f}.0{j}.{side}", x=deg * amount)
 
 
 def point(rig, side):
     curl(rig, side, 1, ("thumb", "f_middle", "f_ring", "f_pinky"))
-    curl(rig, side, 0, ("f_index",))
+    curl(rig, side, -.25 if approved(rig) else 0, ("f_index",))
 
 
 def relaxed(rig, hunch=0.0):
     """Arms down from the A-pose, slightly curled fingers, optional hunched shoulders."""
     reset(rig); fk(rig)
+    if approved(rig):                                            # the approved pose is already relaxed
+        return
     for s, sx in (("L", 1), ("R", -1)):
         rot(rig, f"upper_arm_fk.{s}", x=-14, z=sx * -30)
         rot(rig, f"forearm_fk.{s}", x=-8)
@@ -69,7 +78,7 @@ def extreme(rig, objects):
     reset(rig); fk(rig)
     for s, sx in (("L", 1), ("R", -1)):
         rot(rig, f"shoulder.{s}", z=sx * 18)
-        rot(rig, f"upper_arm_fk.{s}", z=sx * -25)
+        rot(rig, f"upper_arm_fk.{s}", z=sx * (25 if approved(rig) else -25))
         rot(rig, f"forearm_fk.{s}", x=120)
         rot(rig, f"thigh_fk.{s}", x=-70)
         rot(rig, f"shin_fk.{s}", x=120)

@@ -6,7 +6,14 @@ git clone -b feature/kb-blender-cli https://github.com/ryofficeics-pixel/AI-VIDE
 cd AI-VIDEO-STUDIO\blender_cli
 RUN_KB_CLI.bat
 ```
-Urutan pertama kali: `6` (setup) → `1` (doctor) → `2` → `4`.
+Bram saja (model approved, tanpa internet, tanpa MPFB2): `2` → `7`.
+Enam karakter lain: `6` (setup) → `1` (doctor) → `3` → `4`.
+
+## Bram = model approved
+- Mesh, UV, tekstur, bobot badan dari `series/kantong-bukti/characters/BRAM/model/bram.blend` (disalin ke `canon/bram_santosa.npz`).
+- Baru: rig Rigify + jari, viseme/ekspresi dicampur dari shape key approved (Smile/Frown ditambah gerak sudut bibir).
+- Model approved berubah? Developer: `python export_canon.py <bram.blend> canon/bram_santosa.npz` (bpy 5.x).
+- Batas: jari sebagian menyatu (gerak per jari kurang rapi), baju menyatu dengan badan (angkat lengan tinggi merusak jaket).
 
 Perintah langsung: `RUN_KB_CLI.bat <perintah>`
 ```bat

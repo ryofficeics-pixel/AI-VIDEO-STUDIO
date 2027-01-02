@@ -9,7 +9,7 @@
    "blend": "blender_cli/out/bram_santosa/bram_santosa.blend",
    "status": "PASS",
    "built": true,
-   "sha256": "870e7965bd35f01fe3a3010e5eff0ebd70576eaf63c1547c1b4b702f2acc4190"
+   "sha256": "6015880b3a8a2cc7e8234267702fb733c41692b04647ada40679c0e7c8c6cbef"
   },
   "wongso_pratama": {
    "name": "Wongso Pratama",
@@ -19,7 +19,7 @@
    "blend": "blender_cli/out/wongso_pratama/wongso_pratama.blend",
    "status": "PASS",
    "built": true,
-   "sha256": "ca47a3a5494681043f1cfe3f5adcf9b93af1b40d503e4aea8c91b67ef798235e"
+   "sha256": "1a93097445ada4f4a681386bcadb3eb7d3bb156501a92f172deabe88b602fe1e"
   },
   "nadya_larasati": {
    "name": "Nadya Larasati",
@@ -29,7 +29,7 @@
    "blend": "blender_cli/out/nadya_larasati/nadya_larasati.blend",
    "status": "PASS",
    "built": true,
-   "sha256": "b8a481b07d0fd6f20736cef4214610e58d59300b81605af7ea2c36162d55cf48",
+   "sha256": "0c21d2db15997b94d9f4e8b78844ca6732a4f05a749eee2e84c4f36aa305f346",
    "silhouette_episodes": [
     1,
     8
@@ -43,7 +43,7 @@
    "blend": "blender_cli/out/hendra_wijaya/hendra_wijaya.blend",
    "status": "PASS",
    "built": true,
-   "sha256": "320f68c81ad0b589db3eb266ad01aadfb0b8ee023bae1b654d881e88ad8bbec5"
+   "sha256": "182cabc8c391ba15c0592100661a3ff5f501124b045fec1434d8b991251d990e"
   },
   "sari": {
    "name": "Sari",
@@ -53,7 +53,7 @@
    "blend": "blender_cli/out/sari/sari.blend",
    "status": "PASS",
    "built": true,
-   "sha256": "dd1e0ddd4901033872071f5fefc3f007617afd63bf36f39a7849383be4923811"
+   "sha256": "e11e29d3256e86b2be7e64092cea13f255544c380b6a6870d5b4855691117470"
   },
   "dimas": {
    "name": "Dimas",
@@ -63,7 +63,7 @@
    "blend": "blender_cli/out/dimas/dimas.blend",
    "status": "PASS",
    "built": true,
-   "sha256": "d2b23f86a74f0215cac2ab6df24b836c7f12ad2414d6152ffce4ab68552255c8"
+   "sha256": "716cbe1f34addcdeff3bae2feded9c6ae088067b3e87569291acf8b394ed2ff0"
   },
   "dr_ratna": {
    "name": "Dr. Ratna",
@@ -73,7 +73,7 @@
    "blend": "blender_cli/out/dr_ratna/dr_ratna.blend",
    "status": "PASS",
    "built": true,
-   "sha256": "f26a0e46d8cb446da4f66d9253d208458038d51f97c11f5d57d91e533cc34877"
+   "sha256": "1de6b7230619002fe8bfde45165c6ccb4fb8451d637ff97d16bb0ecdd718092f"
   }
  }
 }

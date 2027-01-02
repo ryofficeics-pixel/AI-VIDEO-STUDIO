@@ -56,7 +56,10 @@ def validate(cid, cfg, folder):
     check("material_names", not foreign, str(foreign))
     empty = [o.name for o in meshes if any(s.material is None for s in o.material_slots) or not o.material_slots]
     check("materials_assigned", not empty, str(empty))
-    missing = [b for b in REQUIRED_BONES if b not in rig.data.bones]
+    need_bones = REQUIRED_BONES
+    if posing.approved(rig):                                     # mouth is shape-key driven: no jaw/teeth/tongue bones
+        need_bones = [b for b in need_bones if not any(t in b for t in ("jaw", "teeth", "tongue"))]
+    missing = [b for b in need_bones if b not in rig.data.bones]
     check("bones", not missing, str(missing[:10]))
 
     deform = {b.name for b in rig.data.bones if b.use_deform}

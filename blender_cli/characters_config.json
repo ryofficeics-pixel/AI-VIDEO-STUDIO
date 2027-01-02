@@ -1,7 +1,7 @@
 {
  "shared": {"race": {"asian": 1.0, "caucasian": 0.0, "african": 0.0}},
  "characters": {
-  "bram_santosa": {"data": {"name": "Bram Santosa", "gender": "male", "age": 46, "height_cm": 172, "build": "heavy", "posture": "hunched shoulders", "hair": "short greying", "face": ["thin moustache", "eye bags"], "wardrobe": {"shirt_rolled": "#7D7F7D", "leather_jacket": "#4A4439", "trousers": "#1A1B1E", "leather_shoes": "#2B231D"}, "props": ["metal flip lighter"]},
+  "bram_santosa": {"source": "approved", "data": {"name": "Bram Santosa", "gender": "male", "age": 46, "height_cm": 172, "build": "heavy", "posture": "hunched shoulders", "hair": "short greying", "face": ["thin moustache", "eye bags"], "wardrobe": {"shirt_rolled": "#7D7F7D", "leather_jacket": "#4A4439", "trousers": "#1A1B1E", "leather_shoes": "#2B231D"}, "props": ["metal flip lighter"]},
    "look": {"muscle": 0.55, "weight": 0.8, "proportions": 0.4, "skin": "middleage_asian_male", "hair": "short02", "hair_color": "#1B1A19", "grey": 0.35, "brows": "eyebrow001", "iris": "#2A170C", "moustache": 0.6, "stubble": 0.35, "eyebags": 0.8, "hunch": 18,
      "garments": ["shirt_rolled", "trousers", "leather_shoes", "leather_jacket"], "props": ["lighter"]}},
   "wongso_pratama": {"data": {"name": "Wongso Pratama", "gender": "male", "age": 31, "height_cm": 170, "build": "thin", "role": "victim / flashback", "hair": "neat side part", "wardrobe": {"shirt": "#9EB7CF", "lanyard_2291": "#1E2F4A"}, "props": ["thin glasses", "old round watch", "drink bottle"]},
