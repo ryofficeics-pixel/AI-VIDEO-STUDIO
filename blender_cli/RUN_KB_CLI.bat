@@ -3,7 +3,7 @@ setlocal EnableExtensions
 cd /d "%~dp0"
 set "BLENDER=%KB_BLENDER%"
 if not defined BLENDER for /f "delims=" %%P in ('where blender.exe 2^>nul') do if not defined BLENDER set "BLENDER=%%P"
-if not defined BLENDER for /f "delims=" %%D in ('dir /b /ad /o:n "%ProgramFiles%\Blender Foundation\Blender *" 2^>nul') do if exist "%ProgramFiles%\Blender Foundation\%%D\blender.exe" set "BLENDER=%ProgramFiles%\Blender Foundation\%%D\blender.exe"
+if not defined BLENDER for /f "delims=" %%D in ('dir /b /ad /o:-n "%ProgramFiles%\Blender Foundation\Blender *" 2^>nul') do if exist "%ProgramFiles%\Blender Foundation\%%D\blender.exe" set "BLENDER=%ProgramFiles%\Blender Foundation\%%D\blender.exe"
 if not defined BLENDER (
   echo Blender 4.2+ tidak ditemukan. Install dari blender.org atau set KB_BLENDER=C:\path\blender.exe
   pause
