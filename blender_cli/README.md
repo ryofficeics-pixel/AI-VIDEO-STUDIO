@@ -16,6 +16,9 @@ Enam karakter lain: `6` (setup) → `1` (doctor) → `3` → `4`.
 | sari | model repo (belum disetujui; `validate` FAIL: tangan menyatu dengan apron) |
 | wongso_pratama, nadya_larasati, hendra_wijaya, dr_ratna | MPFB2 generik (bukan canon) |
 
+## Model lokal dari gambar 2D (GPU NVIDIA)
+`RUN_LOCAL_3D.bat` (atau `py -3.11 local3d.py setup` lalu `make --char all`): wongso, nadya, hendra, ratna, sari. Unduhan beberapa GB ke `local/`. Belum diuji di Windows/GPU.
+
 ## Bram = model approved
 - Mesh, UV, tekstur, bobot badan dari `series/kantong-bukti/characters/BRAM/model/bram.blend` (disalin ke `canon/bram_santosa.npz`).
 - Baru: rig Rigify + jari, viseme/ekspresi dicampur dari shape key approved (Smile/Frown ditambah gerak sudut bibir).

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Canon 2D image -> 3D mesh with TripoSG (MIT), CPU. The flashvdm folder and RMBG are deliberately not used.
+"""Canon 2D image -> 3D mesh with TripoSG (MIT); NVIDIA GPU (float16) if present, else CPU. The flashvdm folder and RMBG are deliberately not used.
 Usage: shape.py <triposg_repo> <weights_dir> <image> <out.glb> [steps]"""
 import json, os, sys, time
 import cv2
@@ -28,9 +28,13 @@ cv2.imwrite(sys.argv[4] + ".input.png", canvas)
 if os.environ.get("CUTOUT_ONLY"):
     sys.exit(0)
 
-torch.set_num_threads(4)
+dev = "cuda" if torch.cuda.is_available() else "cpu"
+dtype = torch.float16 if dev == "cuda" else torch.float32
+print("device", torch.cuda.get_device_name(0) if dev == "cuda" else "cpu", flush=True)
+if dev == "cpu":
+    torch.set_num_threads(4)
 t0 = time.time()
-pipe = TripoSGPipeline.from_pretrained(sys.argv[2], torch_dtype=torch.float32)
+pipe = TripoSGPipeline.from_pretrained(sys.argv[2], torch_dtype=dtype).to(dev)
 print("loaded", round(time.time() - t0), "s", flush=True)
 
 
@@ -48,13 +52,13 @@ def decode(latents):
     def field(x):
         return torch.cat([pipe.vae.decode(latents, sampled_points=c).sample for c in x.split(40000, dim=1)], dim=1)
     with torch.no_grad():
-        v, f = hierarchical_extract_geometry(field, torch.device("cpu"), bounds=(-1.005,) * 3 + (1.005,) * 3,
+        v, f = hierarchical_extract_geometry(field, torch.device(dev), bounds=(-1.005,) * 3 + (1.005,) * 3,
                                              dense_octree_depth=7, hierarchical_octree_depth=8)[0]
     return trimesh.Trimesh(v, f)
 
 
 if os.path.exists(sys.argv[4] + ".latents.pt"):
-    latents = torch.load(sys.argv[4] + ".latents.pt")
+    latents = torch.load(sys.argv[4] + ".latents.pt", map_location=dev).to(dtype)
 else:
     stop = {}
 

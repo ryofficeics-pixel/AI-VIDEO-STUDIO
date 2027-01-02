@@ -12,7 +12,7 @@ def build(cid, cfg, out=OUT):
     t0 = time.time()
     bpy.ops.wm.read_factory_settings(use_empty=True)
     ch = cfg["characters"][cid]
-    if ch.get("source") == "approved":                           # owner-approved mesh, UVs and textures
+    if canon.available(cid):                                     # photo-derived mesh, UVs and textures
         meshes, rig, height = canon.build_parts(cid, ch)
         for o in meshes:
             R.normalise_weights(o, rig)
@@ -48,7 +48,7 @@ def _save(cid, ch, meshes, rig, height, out, t0, versions):
     bpy.data.orphans_purge(do_recursive=True)
     rig["kb_id"] = cid
     rig["kb_height_m"] = height
-    rig["kb_hunch_deg"] = 0 if ch.get("source") == "approved" else ch["look"].get("hunch", 0)
+    rig["kb_hunch_deg"] = 0 if canon.available(cid) else ch["look"].get("hunch", 0)
 
     folder = os.path.join(out, cid)
     os.makedirs(folder, exist_ok=True)

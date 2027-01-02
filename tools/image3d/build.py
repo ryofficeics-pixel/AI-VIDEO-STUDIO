@@ -256,7 +256,7 @@ for name in uv:
     attr = me.attributes.new("w_" + name, "FLOAT", "POINT")
     attr.data.foreach_set("value", (weight[name] / total).astype(np.float32))
 
-mat = bpy.data.materials.new("canon"); nt = mat.node_tree
+mat = bpy.data.materials.new("canon"); mat.use_nodes = True; nt = mat.node_tree
 bsdf = nt.nodes["Principled BSDF"]; bsdf.inputs["Roughness"].default_value = .7
 bsdf.inputs["Specular IOR Level"].default_value = .2
 acc = None
@@ -436,7 +436,7 @@ for xx_ in np.linspace(lip_x[0] + .003, lip_x[-1] - .003, 9):
     taper = max(0.0, 1 - ((xx_ - mouth_mid[0]) / (half * 1.05)) ** 2) ** .5
     pts += [(xx_, deep, zz + .003 * taper), (xx_, deep, zz - .017 * taper)]
 mm = bpy.data.meshes.new("mouth"); mm.from_pydata(pts, [], [(i, i + 1, i + 3, i + 2) for i in range(0, 16, 2)])
-dark = bpy.data.materials.new("mouth"); b = dark.node_tree.nodes["Principled BSDF"]
+dark = bpy.data.materials.new("mouth"); dark.use_nodes = True; b = dark.node_tree.nodes["Principled BSDF"]
 b.inputs["Base Color"].default_value = (.035, .008, .008, 1); b.inputs["Roughness"].default_value = .8
 mm.materials.append(dark)
 mo = bpy.data.objects.new("mouth", mm); bpy.context.scene.collection.objects.link(mo)
@@ -448,7 +448,7 @@ print("verts", len(me.vertices), "faces", len(me.polygons), "unweighted", unweig
 if "glasses" in spec:  # real frames traced on the front photo, rigid on the head
     g = spec["glasses"]["front.jpg"]
     front_y = surface_y(*LW[[6, 197]].mean(0)) - .008
-    frame = bpy.data.materials.new("frame"); b = frame.node_tree.nodes["Principled BSDF"]
+    frame = bpy.data.materials.new("frame"); frame.use_nodes = True; b = frame.node_tree.nodes["Principled BSDF"]
     b.inputs["Base Color"].default_value = (.018, .018, .02, 1); b.inputs["Roughness"].default_value = .35
     cu = bpy.data.curves.new("glasses", "CURVE"); cu.dimensions = "3D"; cu.bevel_depth, cu.bevel_resolution = .0017, 2
     cu.use_fill_caps = True

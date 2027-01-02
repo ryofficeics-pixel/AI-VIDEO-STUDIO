@@ -10,6 +10,10 @@ from common import HERE, Fail
 FINGER_NAMES = ("f_index", "f_middle", "f_ring", "f_pinky")
 
 
+def available(cid):
+    return os.path.exists(os.path.join(HERE, "canon", f"{cid}.npz"))
+
+
 def load(cid):
     path = os.path.join(HERE, "canon", f"{cid}.npz")
     if not os.path.exists(path):
