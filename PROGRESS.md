@@ -12,3 +12,4 @@
 - Upload Drive kualitas penuh: workflow `drive` siap, menunggu 4 secret dari owner (docs/DRIVE_UPLOAD.md). Belum diuji ke Google asli.
 - Eps 2: disetujui owner (2027-01-01); video di draft release `video-kb-eps2`.
 - Eps 3: naskah disetujui. Model 3D Sari jadi, menunggu persetujuan pratinjau + pilihan suara. Belum: set Night Owl Cafe, scene.py, cards.json.
+- Eps 4: naskah disetujui (2027-01-02). Storyboard eps 2-4 di `series/kantong-bukti/storyboard/`.

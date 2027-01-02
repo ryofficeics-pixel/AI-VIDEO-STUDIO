@@ -1,0 +1,17 @@
+[
+ ["nadya", "F2", "Yang saya lihat jam tangannya.", 0.6],
+ ["nadya", "F2", "Dua puluh tiga empat puluh empat. Padahal jam segitu, dia belum mati.", 4.0, "23.44. Padahal jam segitu, dia belum mati."],
+ ["bram", "M2", "Tahu dari mana?", 10.5],
+ ["nadya", "F2", "Habis bayar kopi, saya ke depan kantornya. Dua puluh tiga lima puluh lima, dia masih hidup.", 13.0, "Habis bayar kopi, saya ke depan kantornya. 23.55 dia masih hidup."],
+ ["nadya", "F2", "Dia minta saya tunggu di kafe.", 21.5],
+ ["nadya", "F2", "Jam dua belas lewat dua puluh saya balik ke sana. Dia sudah nggak bergerak.", 25.0, "00.20 saya balik ke sana. Dia sudah nggak bergerak."],
+ ["bram", "M2", "Terus kenapa kamu lari?", 31.5],
+ ["nadya", "F2", "Karena ada yang memundurkan jamnya. Saya takut orangnya masih di situ.", 34.0],
+ ["bram", "M2", "Ada buktinya?", 41.0],
+ ["nadya", "F2", "Cuma mata saya. Tapi saya nggak akan diam.", 43.0],
+ ["dimas", "M4", "Nggak ada saksi lain, Pak. Omongan dia belum bisa dipakai.", 48.0],
+ ["bram", "M2", "Bisa, asal jamnya kita buktikan.", 54.0],
+ ["hendra", "M1", "Biar semua biaya pemakaman Wongso saya yang tanggung.", 59.5],
+ ["hendra", "M1", "Dia sudah seperti adik saya sendiri.", 66.0],
+ ["bram", "M2", "Kalau Nadya benar, jam itu diputar siapa?", 84.0]
+]
