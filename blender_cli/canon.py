@@ -1,9 +1,9 @@
 """Approved (canon) characters: the owner-approved mesh, UVs, textures and body weights, unchanged,
 on a new Rigify rig with finger chains, plus the spec's viseme/expression keys mixed from the approved ones."""
 import json, math, os, tempfile
-import addon_utils, bmesh, bpy
+import addon_utils, bpy
 import numpy as np
-from mathutils import Vector, kdtree
+from mathutils import Vector
 import rig_and_face as R
 from common import HERE, Fail
 
@@ -116,21 +116,14 @@ def _finger_joints(co, hand_w, wrist, knuckle_hint, sx):
     base = wrist + axis * .22 * length
     base[0] += (tip[0] - base[0]) * .25; base[1] += (tip[1] - base[1]) * .6
     chains = {"thumb": [base + (tip - base) * t for t in (0, .42, .73, 1)]}
-    for reach in (.70, .60, .50):                               # small or curled image-to-3D hands
-        fingers = pts[(u > reach * length) & ((inward < (tip[0] - wrist[0]) * -sx - .012))]
-        if len(fingers) >= 40:
-            break
-    else:
-        fingers = pts[u > .5 * length]
-    if len(fingers) < 12:
+    fingers = pts[(u > .70 * length) & ((inward < (tip[0] - wrist[0]) * -sx - .012))]
+    if len(fingers) < 40:
         raise Fail("hand mesh too small to place finger bones")
     lo, hi = np.percentile(fingers[:, 1], (2, 98))
     step = (hi - lo) / 4
     for i, name in enumerate(FINGER_NAMES):                      # index is the front-most (-y) finger
         cy = lo + step * (i + .5)
         band = pts[(np.abs(pts[:, 1] - cy) < step * .75) & (u > .45 * length) & (inward < (tip[0] - wrist[0]) * -sx - .008)]
-        if len(band) < 4:
-            band = fingers[np.argsort(np.abs(fingers[:, 1] - cy))[:12]]
         bu = (band - wrist) @ axis
         top = float(bu.max())
         joints = []
@@ -244,75 +237,6 @@ def _weights(o, d, B, chains):
                 g.add([int(i)], float(val[i]), "REPLACE")
 
 
-def _unweld_arms(o, B, chains):
-    """Image-to-3D meshes fuse a resting hand to the hip or coat. Split (never delete) the surface where the
-    limb's own volume ends, so nothing changes at rest and the arm can move away."""
-    me = o.data
-    co = np.array([v.co for v in me.vertices])
-    inside = np.zeros(len(co), bool)                             # within the limb itself
-    for side in "LR":
-        inside |= _seg_dist(co, np.array(B[f"forearm.{side}"][0]), np.array(B[f"forearm.{side}"][1])) < .048
-        inside |= _seg_dist(co, np.array(B[f"hand.{side}"][0]), chains[side]["f_middle"][0]) < .045
-        for joints in chains[side].values():
-            for j in range(3):
-                inside |= _seg_dist(co, joints[j], joints[j + 1]) < .017
-    names = {g.index: g.name for g in o.vertex_groups}
-    arm_re = ("DEF-forearm", "DEF-hand", "DEF-thumb", "DEF-f_")
-    body_re = ("DEF-thigh", "DEF-shin", "DEF-spine")
-
-    def share(v, prefixes):
-        return sum(g.weight for g in v.groups if names[g.group].startswith(prefixes))
-    arm = np.array([share(v, arm_re) for v in me.vertices])
-    body = np.array([share(v, body_re) for v in me.vertices])
-    kind = []                                                    # per face: 1 limb, -1 body, 0 neither
-    for p in me.polygons:
-        ids = list(p.vertices)
-        if inside[ids].mean() > .5 and arm[ids].mean() > .05:
-            kind.append(1)
-        elif inside[ids].mean() <= .5 and (body[ids].mean() > .15 or arm[ids].mean() > .05):
-            kind.append(-1)
-        else:
-            kind.append(0)
-    bm = bmesh.new(); bm.from_mesh(me)
-    bm.faces.ensure_lookup_table()
-    seam = [e for e in bm.edges if {1, -1} <= {kind[f.index] for f in e.link_faces}
-            and any(body[v.index] > .02 for v in e.verts)]
-    if seam:
-        bmesh.ops.split_edges(bm, edges=seam)
-    bm.to_mesh(me); bm.free(); me.update()
-    limb = np.zeros(len(me.vertices), bool); rest = np.zeros(len(me.vertices), bool)
-    for p, k in zip(me.polygons, kind):
-        if k:
-            (limb if k == 1 else rest)[list(p.vertices)] = True
-    orphans, donors = [], []
-    for v in me.vertices:
-        drop = body_re if limb[v.index] and not rest[v.index] else arm_re if rest[v.index] and not limb[v.index] else None
-        if not drop:
-            continue
-        gone = [g.group for g in v.groups if names[g.group].startswith(drop)]
-        if len(gone) == len(v.groups):
-            orphans.append(v.index)
-            continue
-        for gi in gone:
-            o.vertex_groups[gi].remove([v.index])
-        if drop == arm_re:
-            donors.append(v.index)
-    if orphans and donors:                                       # pure limb weight on a body vertex: borrow
-        tree = kdtree.KDTree(len(donors))
-        for i in donors:
-            tree.insert(me.vertices[i].co, i)
-        tree.balance()
-        for i in orphans:
-            if rest[i]:
-                src = tree.find(me.vertices[i].co)[1]
-                take = [(g.group, g.weight) for g in me.vertices[src].groups]
-                for gi in [g.group for g in me.vertices[i].groups]:
-                    o.vertex_groups[gi].remove([i])
-                for gi, w in take:
-                    o.vertex_groups[gi].add([i], w, "REPLACE")
-    return len(seam)
-
-
 def build_parts(cid, ch):
     """Returns (meshes, rig, height_m)."""
     addon_utils.enable("rigify", default_set=True)
@@ -351,8 +275,6 @@ def build_parts(cid, ch):
         bpy.data.objects.remove(widget)
     _weights(body, d, B, chains)
     _keys(body, d, d["mouth_co"])
-    if cid not in ("bram_santosa", "dimas"):                     # approved meshes stay exactly as approved
-        print(f"{cid}: cut {_unweld_arms(body, B, chains)} edges fusing arm to body")
     R.attach(body, rig)
     R.attach(mouth, rig, "DEF-spine.006")
     for o in extra:
