@@ -18,6 +18,7 @@ Method: registry metadata (npm, PyPI, HuggingFace) — GitHub API access was lim
 | FLUX.1-schnell | 2026-11 | Apache-2.0 | ≥12 GB VRAM (quantized less) | heavy | yes | via ComfyUI | DEFER — image b-roll only, never for UI |
 | Blender (`bpy` 5.1.2) | active | GPL-3.0 | CPU Cycles ~1 min per 1000x1250 plate (4 cores, measured) | pip wheel | yes | `bpy` | **ADOPT (optional)** still plates; full-motion Cycles too slow on CPU |
 | MPFB2 (MakeHuman) | main, 2026-12 | GPL-3.0 code, CC0 system assets | CPU | extension + asset zips | yes | `bpy` | TRIAL — rigged humans; faces do not match the series renders |
+| Blender 4.2 LTS + MPFB2 2.0.18 + Rigify | 2026-12 | GPL-3.0 (assets CC0) | CPU | installer + extension + 280 MB assets | yes | `bpy` | TRIAL (`blender_cli/`): rig, fingers, visemes pass the gate; faces are generic, not the canon likeness |
 | TripoSG | 2026-12 | MIT | CPU, 15 GB RAM, ~35 min per mesh | 8 GB weights | yes | `torch`, `diffusers` | ADOPT (trial) — likeness from canon photo |
 | Remotion | 4.0.549 | company license (not OSI) | CPU | npm | yes | good | REJECT — license |
 | GSAP | 3.15 | "no charge" custom | — | npm | yes | — | REJECT — givemotion ships equivalent API |

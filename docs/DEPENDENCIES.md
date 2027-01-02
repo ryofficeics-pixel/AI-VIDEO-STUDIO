@@ -23,3 +23,5 @@ Rejected: Remotion (source-available, company license), GSAP (restrictive licens
 3D CI render pins `bpy==5.1.2` (GPL-3.0, `tools/scene3d/requirements.txt`) and `supertonic==1.3.1`; GitHub Actions used on the free public-repo tier.
 
 Optional, owner-requested: Google Drive API (free) for `tools/drive_upload.py`; credentials live only in GitHub Actions secrets. Stdlib only.
+
+`blender_cli/` only: Blender 4.2 LTS+ (GPL-3.0, tool), MPFB2 2.0.18+ (GPL-3.0), MakeHuman asset packs `makehuman_system_assets_cc0`, `faceunits01`, `visemes02` (system assets CC0; check the two face packs' licence before release). Downloaded by `kb_cli install-assets`; not committed.

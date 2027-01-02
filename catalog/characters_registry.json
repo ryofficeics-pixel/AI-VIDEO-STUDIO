@@ -1,0 +1,79 @@
+{
+ "schema": 1,
+ "characters": {
+  "bram_santosa": {
+   "name": "Bram Santosa",
+   "height_cm": 172,
+   "collection": "bram_santosa",
+   "loader": "rigify",
+   "blend": "blender_cli/out/bram_santosa/bram_santosa.blend",
+   "status": "PASS",
+   "built": true,
+   "sha256": "870e7965bd35f01fe3a3010e5eff0ebd70576eaf63c1547c1b4b702f2acc4190"
+  },
+  "wongso_pratama": {
+   "name": "Wongso Pratama",
+   "height_cm": 170,
+   "collection": "wongso_pratama",
+   "loader": "rigify",
+   "blend": "blender_cli/out/wongso_pratama/wongso_pratama.blend",
+   "status": "PASS",
+   "built": true,
+   "sha256": "ca47a3a5494681043f1cfe3f5adcf9b93af1b40d503e4aea8c91b67ef798235e"
+  },
+  "nadya_larasati": {
+   "name": "Nadya Larasati",
+   "height_cm": 163,
+   "collection": "nadya_larasati",
+   "loader": "rigify",
+   "blend": "blender_cli/out/nadya_larasati/nadya_larasati.blend",
+   "status": "PASS",
+   "built": true,
+   "sha256": "b8a481b07d0fd6f20736cef4214610e58d59300b81605af7ea2c36162d55cf48",
+   "silhouette_episodes": [
+    1,
+    8
+   ]
+  },
+  "hendra_wijaya": {
+   "name": "Hendra Wijaya",
+   "height_cm": 178,
+   "collection": "hendra_wijaya",
+   "loader": "rigify",
+   "blend": "blender_cli/out/hendra_wijaya/hendra_wijaya.blend",
+   "status": "PASS",
+   "built": true,
+   "sha256": "320f68c81ad0b589db3eb266ad01aadfb0b8ee023bae1b654d881e88ad8bbec5"
+  },
+  "sari": {
+   "name": "Sari",
+   "height_cm": 158,
+   "collection": "sari",
+   "loader": "rigify",
+   "blend": "blender_cli/out/sari/sari.blend",
+   "status": "PASS",
+   "built": true,
+   "sha256": "dd1e0ddd4901033872071f5fefc3f007617afd63bf36f39a7849383be4923811"
+  },
+  "dimas": {
+   "name": "Dimas",
+   "height_cm": 175,
+   "collection": "dimas",
+   "loader": "rigify",
+   "blend": "blender_cli/out/dimas/dimas.blend",
+   "status": "PASS",
+   "built": true,
+   "sha256": "d2b23f86a74f0215cac2ab6df24b836c7f12ad2414d6152ffce4ab68552255c8"
+  },
+  "dr_ratna": {
+   "name": "Dr. Ratna",
+   "height_cm": 160,
+   "collection": "dr_ratna",
+   "loader": "rigify",
+   "blend": "blender_cli/out/dr_ratna/dr_ratna.blend",
+   "status": "PASS",
+   "built": true,
+   "sha256": "f26a0e46d8cb446da4f66d9253d208458038d51f97c11f5d57d91e533cc34877"
+  }
+ }
+}

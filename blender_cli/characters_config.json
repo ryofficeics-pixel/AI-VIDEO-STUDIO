@@ -1,0 +1,26 @@
+{
+ "shared": {"race": {"asian": 1.0, "caucasian": 0.0, "african": 0.0}},
+ "characters": {
+  "bram_santosa": {"data": {"name": "Bram Santosa", "gender": "male", "age": 46, "height_cm": 172, "build": "heavy", "posture": "hunched shoulders", "hair": "short greying", "face": ["thin moustache", "eye bags"], "wardrobe": {"shirt_rolled": "#7D7F7D", "leather_jacket": "#4A4439", "trousers": "#1A1B1E", "leather_shoes": "#2B231D"}, "props": ["metal flip lighter"]},
+   "look": {"muscle": 0.55, "weight": 0.8, "proportions": 0.4, "skin": "middleage_asian_male", "hair": "short02", "hair_color": "#1B1A19", "grey": 0.35, "brows": "eyebrow001", "iris": "#2A170C", "moustache": 0.6, "stubble": 0.35, "eyebags": 0.8, "hunch": 18,
+     "garments": ["shirt_rolled", "trousers", "leather_shoes", "leather_jacket"], "props": ["lighter"]}},
+  "wongso_pratama": {"data": {"name": "Wongso Pratama", "gender": "male", "age": 31, "height_cm": 170, "build": "thin", "role": "victim / flashback", "hair": "neat side part", "wardrobe": {"shirt": "#9EB7CF", "lanyard_2291": "#1E2F4A"}, "props": ["thin glasses", "old round watch", "drink bottle"]},
+   "look": {"muscle": 0.4, "weight": 0.3, "proportions": 0.55, "skin": "young_asian_male", "hair": "short04", "hair_color": "#12100F", "brows": "eyebrow002", "iris": "#23130A",
+     "colors": {"trousers": "#2A2C31", "leather_shoes": "#231C18"}, "garments": ["shirt", "trousers", "leather_shoes"], "props": ["glasses_thin", "lanyard", "watch_old", "bottle"]}},
+  "nadya_larasati": {"data": {"name": "Nadya Larasati", "gender": "female", "age": 29, "height_cm": 163, "build": "slim", "hair": "black bob", "eyes": "alert", "wardrobe": {"raincoat_hooded": "#2F4538", "sling_bag": "#3B3630"}, "silhouette_episodes": [1, 8]},
+   "look": {"muscle": 0.45, "weight": 0.35, "proportions": 0.6, "skin": "young_asian_female", "hair": "bob01", "hair_color": "#0C0B0B", "brows": "eyebrow003", "iris": "#1F1209",
+     "colors": {"tshirt": "#1B1C20", "trousers": "#202126", "leather_shoes": "#1C1815"}, "garments": ["tshirt", "trousers", "leather_shoes", "raincoat_hooded"], "props": ["sling_bag"]}},
+  "hendra_wijaya": {"data": {"name": "Hendra Wijaya", "gender": "male", "age": 50, "height_cm": 178, "build": "solid", "hair": "slicked neat", "wardrobe": {"suit": "#23252A", "shirt": "#F3EFE2"}, "props": ["gold signet ring #B5974E", "luxury watch"]},
+   "look": {"muscle": 0.7, "weight": 0.6, "proportions": 0.55, "skin": "middleage_asian_male", "hair": "short01", "hair_color": "#17151A", "grey": 0.12, "brows": "eyebrow001", "iris": "#241409",
+     "colors": {"trousers": "#23252A", "leather_shoes": "#15110F"}, "garments": ["shirt", "trousers", "leather_shoes", "suit"], "props": ["signet_ring", "watch_luxury"]}},
+  "sari": {"data": {"name": "Sari", "gender": "female", "age": 24, "height_cm": 158, "hair": "low ponytail", "eyes": "tired but sharp", "wardrobe": {"tshirt": "#2E3033", "apron": "#1E1E20"}},
+   "look": {"muscle": 0.45, "weight": 0.4, "proportions": 0.55, "skin": "young_asian_female", "hair": "ponytail01", "hair_color": "#0F0D0C", "brows": "eyebrow003", "iris": "#22140A", "eyebags": 0.35,
+     "colors": {"trousers": "#191A1D", "leather_shoes": "#161514"}, "garments": ["tshirt", "trousers", "leather_shoes", "apron"], "props": []}},
+  "dimas": {"data": {"name": "Dimas", "gender": "male", "age": 35, "height_cm": 175, "build": "lean", "wardrobe": {"forensic_vest": "#242933", "nitrile_gloves": "#3F78C9"}, "props": ["square glasses", "evidence bag red seal #E8462E"]},
+   "look": {"muscle": 0.55, "weight": 0.35, "proportions": 0.55, "skin": "young_asian_male", "hair": "short04", "hair_color": "#131110", "brows": "eyebrow002", "iris": "#23130A",
+     "colors": {"shirt_rolled": "#565B63", "trousers": "#1E2024", "leather_shoes": "#191614"}, "garments": ["shirt_rolled", "trousers", "leather_shoes", "forensic_vest", "nitrile_gloves"], "props": ["glasses_square", "evidence_bag"]}},
+  "dr_ratna": {"data": {"name": "Dr. Ratna", "gender": "female", "age": 52, "height_cm": 160, "hair": "short greying #484A4D", "wardrobe": {"lab_coat": "#F3EFE2"}, "props": ["chained glasses #909499", "clipboard"]},
+   "look": {"muscle": 0.4, "weight": 0.55, "proportions": 0.45, "skin": "middleage_asian_female", "hair": "short04", "hair_color": "#484A4D", "grey": 0.3, "brows": "eyebrow003", "iris": "#25160C", "eyebags": 0.5,
+     "colors": {"shirt": "#6E6A72", "trousers": "#2B2C31", "leather_shoes": "#201B18"}, "garments": ["shirt", "trousers", "leather_shoes", "lab_coat"], "props": ["glasses_chain", "clipboard"]}}
+ }
+}

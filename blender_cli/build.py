@@ -1,0 +1,59 @@
+"""Build one character into out/<id>/<id>.blend (textures packed) and .glb."""
+import json, os, time
+import bpy
+import numpy as np
+import rig_and_face as R
+import wardrobe as W
+from common import OUT
+
+
+def build(cid, cfg, out=OUT):
+    t0 = time.time()
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    versions = {"blender": bpy.app.version_string, "mpfb": R.enable()}
+    ch = cfg["characters"][cid]
+    body, parts, rig, info = R.build_human(cid, ch, cfg["shared"])
+    J = info["joints"]
+    R.skin_parts(parts, rig)
+    R.attach(body, rig)
+    W.paint_skin(cid, ch, body, J)
+    W.surface_materials(cid, ch, parts)
+    W.clear_face(parts["hair"], J)
+    clothes, hidden = W.dress(cid, ch, body, rig, J)
+    cloud = np.concatenate([R.mesh_co(o.data) for o in [body, *clothes]])
+    props = W.props(cid, ch, cloud, rig, J)
+    W.strip_body(body, hidden)
+    meshes = [body, *parts.values(), *clothes, *props]
+    for o in meshes:
+        R.normalise_weights(o, rig)
+
+    col = bpy.data.collections.new(cid)
+    bpy.context.scene.collection.children.link(col)
+    for o in [rig, *meshes]:
+        for c in list(o.users_collection):
+            c.objects.unlink(o)
+        col.objects.link(o)
+    for o in list(bpy.data.objects):
+        if o.name not in col.objects:
+            bpy.data.objects.remove(o)
+    bpy.data.orphans_purge(do_recursive=True)
+    rig["kb_id"] = cid
+    rig["kb_height_m"] = info["height_m"]
+    rig["kb_hunch_deg"] = ch["look"].get("hunch", 0)
+
+    folder = os.path.join(out, cid)
+    os.makedirs(folder, exist_ok=True)
+    blend = os.path.join(folder, f"{cid}.blend")
+    bpy.ops.wm.save_as_mainfile(filepath=blend, compress=True)
+    meta = {"id": cid, **versions, "build_seconds": round(time.time() - t0, 1), "height_cm": ch["data"]["height_cm"],
+            "blend_bytes": os.path.getsize(blend)}
+    write_meta(folder, meta)
+    return blend
+
+
+def write_meta(folder, update):
+    p = os.path.join(folder, "build.json")
+    meta = json.load(open(p)) if os.path.exists(p) and "id" not in update else {}
+    meta.update(update)
+    with open(p, "w") as f:
+        json.dump(meta, f, indent=1)
