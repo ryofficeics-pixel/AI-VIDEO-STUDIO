@@ -49,6 +49,8 @@ def tick(p, i, t, kw):
 
 
 def decode(latents):
+    pipe.vae.float()                  # its point embedder outputs float32: half weights fail ("got Float and Half")
+    latents = latents.float()
     def field(x):
         return torch.cat([pipe.vae.decode(latents, sampled_points=c).sample for c in x.split(40000, dim=1)], dim=1)
     with torch.no_grad():
