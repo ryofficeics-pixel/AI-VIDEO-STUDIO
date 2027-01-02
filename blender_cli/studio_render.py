@@ -60,7 +60,7 @@ def _mystery(sc, hoods):
     for o in hoods:
         o.hide_render = False
     sc.world.node_tree.nodes["Background"].inputs[0].default_value = (.012, .022, .032, 1)
-    for name, energy, color in (("key", 0, (1, 1, 1)), ("fill", 2, (.55, .7, 1)), ("rim", 260, (.6, .78, 1))):
+    for name, energy, color in (("key", 0, (1, 1, 1)), ("fill", .6, (.55, .7, 1)), ("rim", 260, (.6, .78, 1))):
         L = bpy.data.objects[name].data; L.energy, L.color = energy, color
 
 

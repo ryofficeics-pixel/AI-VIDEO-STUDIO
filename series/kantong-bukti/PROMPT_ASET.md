@@ -114,7 +114,7 @@ plain grey background, even studio lighting, consistent face and outfit, origina
 - **Ekspresi:** `same face and framing as reference, 8 expressions clearly readable at phone size: neutral; happy (eyes and mouth smile); sad (inner brows raised, mouth corners down); angry (brows drawn, jaw tight); suspicious (one brow raised, side glance); shocked (eyes wide, mouth open); tired (heavy lids); fearful (brows up and together, lips parted).`
 - **Turnaround:** `turntable of the same character, 8 views at exactly 0, 45, 90, 135, 180, 225, 270, 315 degrees, same pose and height.`
 - **Varian hujan (Bram, Nadya, Sari, Hendra):** `same character, wet hair and clothing from night rain.`
-- **Siluet Nadya (sampai eps 3):** `same character, hood up, backlit, face in shadow, identifiable only by raincoat and crossbody bag.`
+- **Siluet Nadya (sampai eps 8; wajah mulai eps 9):** `same character, hood up, backlit, face in shadow, identifiable only by raincoat and crossbody bag.`
 
 ## 5. Lineup
 ```

@@ -74,7 +74,7 @@ Semua karakter fiksi dan orisinal, tidak boleh mirip orang nyata.
    Teliti, pendiam, jujur, cemas. Selalu membawa botol air putih.
 3) NADYA LARASATI, 29, "N", auditor lepas, teman lama Wongso.
    163 cm, ramping, rambut bob hitam, jas hujan hijau tua bertudung, tas selempang.
-   Cerdas, waspada, merasa bersalah. Siluet sampai episode 3; wajah mulai episode 4.
+   Cerdas, waspada, merasa bersalah. Siluet sampai episode 8 (eps 4 pun hanya siluet); wajah mulai episode 9.
 4) HENDRA WIJAYA, 50, direktur, pelaku.
    178 cm, tegap, rambut hitam klimis, setelan abu arang, cincin, jam mahal.
    Ramah, terukur, terobsesi ketepatan waktu.

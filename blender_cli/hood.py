@@ -13,13 +13,14 @@ def add(cid, meshes, rig, color_hex):
     head = co[(co[:, 2] > z0 + .03) & (np.abs(co[:, 0]) < .2)]
     lo, hi = np.percentile(head, .5, axis=0), np.percentile(head, 99.5, axis=0)
     cx, cy = (lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2
-    face, back, top, bottom = lo[1], hi[1], hi[2] + .055, z0 - .125
-    # profile from crown (t=0) to shoulders: half width, front y, back y, half opening angle (deg)
-    T = (0, .10, .32, .62, .82, 1)
-    WIDTH = (.012, .080, .122, .118, .112, .128)
-    FRONT = (cy - .03, face - .035, face - .075, face - .030, face + .000, cy - .075)
-    BACK = (cy + .02, back - .005, back + .035, back + .022, back + .030, back + .050)
-    OPEN = (6, 40, 47, 46, 34, 14)
+    face, back, top, bottom = lo[1], hi[1], hi[2] + .012, z0 - .085
+    hw = (hi[0] - lo[0]) / 2                                        # the hood hugs the measured head
+    # profile from crown (t=0) to collar: half width, front y, back y, half opening angle (deg)
+    T = (0, .08, .20, .40, .64, .82, 1)
+    WIDTH = (.012, hw * .62, hw * .96, hw + .012, hw + .008, hw * .94, hw + .028)
+    FRONT = (cy - .02, cy - .065, face - .014, face - .034, face - .012, face + .026, cy - .055)
+    BACK = (cy + .02, back - .020, back + .004, back + .014, back + .008, back + .006, back + .030)
+    OPEN = (6, 30, 46, 52, 48, 36, 16)
     rows, cols = 36, 64
     bm = bmesh.new()
     uv = bm.loops.layers.uv.new("UVMap")
@@ -28,7 +29,7 @@ def add(cid, meshes, rig, color_hex):
     curves = []
     for v in (WIDTH, FRONT, BACK, OPEN):
         c = np.interp(ts, T, v)
-        for _ in range(8):                                          # round the profile, ends fixed
+        for _ in range(5):                                          # round the profile, ends fixed
             c[1:-1] = (c[:-2] + 2 * c[1:-1] + c[2:]) / 4
         curves.append(c)
     for i in range(rows + 1):
