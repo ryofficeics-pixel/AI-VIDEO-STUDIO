@@ -25,3 +25,6 @@ Rejected: Remotion (source-available, company license), GSAP (restrictive licens
 Optional, owner-requested: Google Drive API (free) for `tools/drive_upload.py`; credentials live only in GitHub Actions secrets. Stdlib only.
 
 `blender_cli/` only: Blender 4.2 LTS+ (GPL-3.0, tool), MPFB2 2.0.18+ (GPL-3.0), MakeHuman asset packs `makehuman_system_assets_cc0`, `faceunits01`, `visemes02` (system assets CC0; check the two face packs' licence before release). Downloaded by `kb_cli install-assets`; not committed.
+
+## Optional local 2D->3D (`blender_cli/local3d.py`)
+Downloaded into `blender_cli/local/`: TripoSG (MIT, code + weights), PyTorch CUDA (BSD), diffusers / transformers / peft (Apache-2.0), mediapipe (Apache-2.0), OpenCV (Apache-2.0), Pillow (HPND).

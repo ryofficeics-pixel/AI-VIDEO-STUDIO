@@ -17,7 +17,7 @@ Enam karakter lain: `6` (setup) → `1` (doctor) → `3` → `4`.
 | wongso_pratama, nadya_larasati, hendra_wijaya, dr_ratna | MPFB2 generik (bukan canon) |
 
 ## Model lokal dari gambar 2D (GPU NVIDIA)
-`RUN_LOCAL_3D.bat` (atau `py -3.11 local3d.py setup` lalu `make --char all`): wongso, nadya, hendra, ratna, sari. Unduhan beberapa GB ke `local/`. Belum diuji di Windows/GPU.
+`RUN_LOCAL_3D.bat` (atau `py -3.11 local3d.py setup` lalu `make --char all`): wongso, nadya, hendra, ratna, sari. Unduhan beberapa GB ke `local/`. Hasil untuk dicek: `out/CEK_CLAUDE.png` (dibanding Bram approved) + `out/CEK_CLAUDE.txt`. Belum diuji di Windows/GPU.
 
 ## Bram = model approved
 - Mesh, UV, tekstur, bobot badan dari `series/kantong-bukti/characters/BRAM/model/bram.blend` (disalin ke `canon/bram_santosa.npz`).

@@ -65,8 +65,17 @@ def make(cid):
     run(f"{cid} rig", [*cli, "build", "--char", cid])
     print("--- validate", flush=True)
     bad = subprocess.run([*cli, "validate", "--char", cid]).returncode
-    run(f"{cid} turnaround render", [*cli, "render", "--mode", "turnaround", "--char", cid])
+    for mode in ("turnaround", "closeup_face"):
+        run(f"{cid} {mode} render", [*cli, "render", "--mode", mode, "--char", cid])
     return not bad
+
+
+def reference():
+    """The approved model every new one is compared against."""
+    cli = [sys.executable, os.path.join(HERE, "kb_cli.py")]
+    run("approved Bram: build", [*cli, "build", "--char", "bram_santosa"])
+    for mode in ("turnaround", "closeup_face"):
+        run(f"approved Bram: {mode} render", [*cli, "render", "--mode", mode, "--char", "bram_santosa"])
 
 
 def main():
@@ -82,13 +91,20 @@ def main():
     if not os.path.exists(PY) or not os.path.exists(TASK):
         raise common.Fail("run setup first:  py -3.11 local3d.py setup")
     result = {}
-    for cid in (NEW if a.char == "all" else [a.char]):
+    ids = list(NEW) if a.char == "all" else [a.char]
+    reference()
+    for cid in ids:
         try:
             result[cid] = "PASS" if make(cid) else "validation FAIL"
         except common.Fail as e:
             result[cid] = f"ERROR {e}"
-    for cid, r in result.items():
-        print(f"{cid:16} {r}")
+    out = common.OUT
+    sheet, report = os.path.join(out, "CEK_CLAUDE.png"), os.path.join(out, "CEK_CLAUDE.txt")
+    run("comparison sheet", [PY, os.path.join(HERE, "compare.py"), out, sheet, "bram_santosa", *ids])
+    text = "".join(f"{cid:16} {r}\n" for cid, r in result.items())
+    with open(report, "w") as f:
+        f.write(text)
+    print(text + f"\nKirim ke Claude: {sheet}  dan  {report}")
     return 0 if all(r == "PASS" for r in result.values()) else 1
 
 

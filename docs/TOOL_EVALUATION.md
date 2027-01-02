@@ -26,3 +26,6 @@ Method: registry metadata (npm, PyPI, HuggingFace) — GitHub API access was lim
 | faster-whisper | 1.2.1 | MIT | CPU ok (tiny.en) | pip + 75 MB | yes | — | PLANNED: word-level caption alignment |
 | MCP servers | — | — | — | — | — | — | NOT NEEDED: adds moving parts; CLI + JSON files suffice |
 **Chosen minimal chain:** givemotion + Chromium + ffmpeg + Kokoro(+numpy synth) + optional Tesseract/Playwright. Requirements [[HARDWARE_REQUIREMENTS]]; pins [[DEPENDENCIES]].
+
+## Local image->3D
+TripoSG (MIT), already used for Bram and Dimas. Its flashvdm folder (Tencent licence) and RMBG (non-commercial) are not used.
