@@ -1,5 +1,7 @@
 # Changelog
 ## Unreleased (3D)
+- Nadya, Hendra, Sari: arm welded to the body is split at build time (`unweld`); a gap can show behind a curled hand at the hip.
+- Background cut-out is now repeatable (seeded grabCut); Ratna/Wongso front images fixed.
 - Nadya: raised raincoat hood built in Blender; `render --silhouette` shows it with backlight and the face in shadow (hidden otherwise).
 - `local3d.py` / `RUN_LOCAL_3D.bat`: 2D canon -> 3D on the local NVIDIA GPU, with a review sheet against approved Bram (untested on Windows/GPU); `shape.py` uses CUDA when present.
 - `kb_cli`: `dimas` and `sari` also build from their repo models (Sari fails the extreme-pose gate).

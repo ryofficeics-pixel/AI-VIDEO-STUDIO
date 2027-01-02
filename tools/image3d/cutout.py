@@ -8,6 +8,7 @@ def cutout(img, diff_thr=None):
     """diff_thr: set (e.g. 9) only for characters whose clothes are close to the backdrop grey."""
     H, W = img.shape[:2]
     mask = np.zeros((H, W), np.uint8)
+    cv2.setRNGSeed(0)                               # grabCut is random otherwise: same image, same cut
     cv2.grabCut(img, mask, (int(W * .02), int(H * .02), int(W * .96), int(H * .96)), np.zeros((1, 65)), np.zeros((1, 65)), 8, cv2.GC_INIT_WITH_RECT)
     lab = cv2.cvtColor(cv2.GaussianBlur(img, (3, 3), 0), cv2.COLOR_BGR2LAB).astype(np.float32)
     e = max(4, W // 25)

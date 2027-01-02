@@ -1,9 +1,9 @@
 """Approved (canon) characters: the owner-approved mesh, UVs, textures and body weights, unchanged,
 on a new Rigify rig with finger chains, plus the spec's viseme/expression keys mixed from the approved ones."""
 import json, math, os, tempfile
-import addon_utils, bpy
+import addon_utils, bmesh, bpy
 import numpy as np
-from mathutils import Vector
+from mathutils import Vector, kdtree
 import rig_and_face as R
 from common import HERE, Fail
 
@@ -237,6 +237,99 @@ def _weights(o, d, B, chains):
                 g.add([int(i)], float(val[i]), "REPLACE")
 
 
+def _unweld_arms(o, B, chains):
+    """Image-to-3D meshes weld a resting forearm/hand to the hip or coat. Below mid-forearm, split the surface
+    where the limb's own volume ends and give each side only its own weights. Nothing moves at rest."""
+    me = o.data
+    co = np.array([v.co for v in me.vertices])
+    limb = np.zeros(len(co), bool); zone = np.zeros(len(co), bool)
+    for side, sx in (("L", 1), ("R", -1)):
+        elbow, wrist = np.array(B[f"forearm.{side}"][0]), np.array(B[f"forearm.{side}"][1])
+        start = elbow + (wrist - elbow) * .25
+        for a, b in ((start, wrist), (wrist, np.array(chains[side]["f_middle"][0]))):
+            d = _seg_dist(co, a, b)
+            ab = b - a
+            near = a + np.clip(((co - a) @ ab) / (ab @ ab), 0, 1)[:, None] * ab
+            free = (d < .11) & ((co[:, 0] - near[:, 0]) * sx > .005)   # the outer side touches nothing
+            radius = float(np.clip(np.percentile(d[free], 85), .028, .07)) if free.any() else .045
+            limb |= d < radius * 1.08
+        for joints in chains[side].values():
+            for j in range(3):
+                limb |= _seg_dist(co, joints[j], joints[j + 1]) < .019
+        zone |= (co[:, 2] < start[2]) & (co[:, 0] * sx > 0)
+    names = {g.index: g.name for g in o.vertex_groups}
+    arm_re = ("DEF-upper_arm", "DEF-shoulder", "DEF-forearm", "DEF-hand", "DEF-thumb", "DEF-f_")
+    body_re = ("DEF-thigh", "DEF-shin", "DEF-spine")
+    cls = []
+    for p in me.polygons:
+        ids = list(p.vertices)
+        cls.append(1 if limb[ids].mean() > .5 else -1)
+    bm = bmesh.new(); bm.from_mesh(me)
+    bm.faces.ensure_lookup_table(); bm.verts.index_update()
+    seam = [e for e in bm.edges if len({cls[f.index] for f in e.link_faces}) > 1 and all(zone[v.index] for v in e.verts)]
+    if seam:
+        bmesh.ops.split_edges(bm, edges=seam)
+    bm.to_mesh(me); bm.free(); me.update()
+    side = np.zeros(len(me.vertices), int)
+    co = np.array([v.co for v in me.vertices])
+    for p, k in zip(me.polygons, cls):
+        side[list(p.vertices)] = k
+    low = np.zeros(len(co), bool)
+    for s_, sx in (("L", 1), ("R", -1)):
+        elbow, wrist = np.array(B[f"forearm.{s_}"][0]), np.array(B[f"forearm.{s_}"][1])
+        low |= (co[:, 2] < (elbow + (wrist - elbow) * .25)[2]) & (co[:, 0] * sx > 0)
+
+    def has(v, prefixes):
+        return [g.group for g in v.groups if names[g.group].startswith(prefixes)]
+    clean = [v.index for v in me.vertices if not has(v, arm_re)]
+    tree = kdtree.KDTree(len(clean))
+    for i in clean:
+        tree.insert(me.vertices[i].co, i)
+    tree.balance()
+    hands = {s_: o.vertex_groups.get(f"DEF-hand.{s_}") for s_ in "LR"}
+    for v in me.vertices:
+        if not low[v.index]:
+            continue
+        drop = has(v, body_re if side[v.index] == 1 else arm_re)
+        if not drop:
+            continue
+        if len(drop) < len(v.groups):
+            for gi in drop:
+                o.vertex_groups[gi].remove([v.index])
+        else:                                                    # only wrong-side weights: replace them
+            take = [(hands["L" if v.co.x > 0 else "R"].index, 1.0)] if side[v.index] == 1 else \
+                   [(g.group, g.weight) for g in me.vertices[tree.find(v.co)[1]].groups]
+            for gi in drop:
+                o.vertex_groups[gi].remove([v.index])
+            for gi, w in take:
+                o.vertex_groups[gi].add([v.index], w, "REPLACE")
+    _smooth_seams(o, names, co, low, B)
+    return len(seam)
+
+
+def _smooth_seams(o, names, co, low, B):
+    """Relax weights around the top of the cut; vertices on opposite sides are no longer connected."""
+    me = o.data
+    top = min(B[f"forearm.{s}"][0][2] + (B[f"forearm.{s}"][1][2] - B[f"forearm.{s}"][0][2]) * .25 for s in "LR")
+    band = (co[:, 2] > top - .12) & (co[:, 2] < top + .12)
+    W = np.zeros((len(co), len(o.vertex_groups)), np.float64)
+    for v in me.vertices:
+        for g in v.groups:
+            W[v.index, g.group] = g.weight
+    W /= np.maximum(W.sum(1, keepdims=True), 1e-9)
+    E = np.array([e.vertices[:] for e in me.edges])
+    deg = np.maximum(np.bincount(E.ravel(), minlength=len(co)), 1)[:, None]
+    for _ in range(60):
+        acc = np.zeros_like(W)
+        np.add.at(acc, E[:, 0], W[E[:, 1]]); np.add.at(acc, E[:, 1], W[E[:, 0]])
+        W[band] = .4 * W[band] + .6 * (acc / deg)[band]
+    for i in np.flatnonzero(band):
+        for gi in [g.group for g in me.vertices[int(i)].groups]:
+            o.vertex_groups[gi].remove([int(i)])
+        for gi in np.flatnonzero(W[i] > 1e-3):
+            o.vertex_groups[int(gi)].add([int(i)], float(W[i, gi]), "REPLACE")
+
+
 def build_parts(cid, ch):
     """Returns (meshes, rig, height_m)."""
     addon_utils.enable("rigify", default_set=True)
@@ -275,6 +368,8 @@ def build_parts(cid, ch):
         bpy.data.objects.remove(widget)
     _weights(body, d, B, chains)
     _keys(body, d, d["mouth_co"])
+    if ch.get("unweld"):                                         # only meshes whose arms are welded on
+        print(f"{cid}: cut {_unweld_arms(body, B, chains)} edges welding arm to body")
     R.attach(body, rig)
     R.attach(mouth, rig, "DEF-spine.006")
     for o in extra:
