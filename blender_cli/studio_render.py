@@ -55,6 +55,15 @@ def _silhouette(meshes):
             s.material = m
 
 
+def _mystery(sc, hoods):
+    """Rain-night look of the reference: hood up, cold light from behind, face left in shadow."""
+    for o in hoods:
+        o.hide_render = False
+    sc.world.node_tree.nodes["Background"].inputs[0].default_value = (.012, .022, .032, 1)
+    for name, energy, color in (("key", 0, (1, 1, 1)), ("fill", 2, (.55, .7, 1)), ("rim", 260, (.6, .78, 1))):
+        L = bpy.data.objects[name].data; L.energy, L.color = energy, color
+
+
 def render(cid, folder, mode, preset, checker=False, silhouette=False):
     blend = os.path.join(folder, f"{cid}.blend")
     if not os.path.exists(blend):
@@ -66,11 +75,14 @@ def render(cid, folder, mode, preset, checker=False, silhouette=False):
     sc, cam = stage(preset)
     if checker:
         M.swap_checker(meshes)
-    if silhouette:
+    hoods = [o for o in meshes if o.get("kb_hood")]
+    if silhouette and hoods:
+        _mystery(sc, hoods)
+    elif silhouette:
         _silhouette(meshes)
     H, hunch = rig["kb_height_m"], rig.get("kb_hunch_deg", 0)
     out = os.path.join(folder, "renders"); os.makedirs(out, exist_ok=True)
-    p = lambda n: os.path.join(out, f"{n}.png")
+    p = lambda n: os.path.join(out, f"{'sil_' if silhouette else ''}{n}.png")
     t0 = time.time()
     if mode == "turnaround":
         posing.relaxed(rig, hunch)

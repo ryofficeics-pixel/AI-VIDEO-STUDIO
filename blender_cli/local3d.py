@@ -67,6 +67,8 @@ def make(cid):
     bad = subprocess.run([*cli, "validate", "--char", cid]).returncode
     for mode in ("turnaround", "closeup_face"):
         run(f"{cid} {mode} render", [*cli, "render", "--mode", mode, "--char", cid])
+    if cid == "nadya_larasati":
+        run(f"{cid} silhouette render", [*cli, "render", "--mode", "turnaround", "--char", cid, "--silhouette"])
     return not bad
 
 

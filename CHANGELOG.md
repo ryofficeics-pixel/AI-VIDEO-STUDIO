@@ -1,5 +1,6 @@
 # Changelog
 ## Unreleased (3D)
+- Nadya: raised raincoat hood built in Blender; `render --silhouette` shows it with backlight and the face in shadow (hidden otherwise).
 - `local3d.py` / `RUN_LOCAL_3D.bat`: 2D canon -> 3D on the local NVIDIA GPU, with a review sheet against approved Bram (untested on Windows/GPU); `shape.py` uses CUDA when present.
 - `kb_cli`: `dimas` and `sari` also build from their repo models (Sari fails the extreme-pose gate).
 - `kb_cli build --char bram_santosa` now uses the approved Bram (same mesh, UVs, textures) on a Rigify rig with fingers and visemes; launcher menu 7 renders master stills.

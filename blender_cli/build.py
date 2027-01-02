@@ -3,9 +3,17 @@ import json, os, time
 import bpy
 import numpy as np
 import canon
+import hood
 import rig_and_face as R
 import wardrobe as W
 from common import OUT
+
+
+def _hoods(cid, ch, meshes, rig):
+    d = ch["data"]
+    if "silhouette_episodes" not in d:
+        return []
+    return [hood.add(cid, meshes, rig, d["wardrobe"]["raincoat_hooded"])]
 
 
 def build(cid, cfg, out=OUT):
@@ -14,6 +22,7 @@ def build(cid, cfg, out=OUT):
     ch = cfg["characters"][cid]
     if canon.available(cid):                                     # photo-derived mesh, UVs and textures
         meshes, rig, height = canon.build_parts(cid, ch)
+        meshes += _hoods(cid, ch, meshes, rig)
         for o in meshes:
             R.normalise_weights(o, rig)
         return _save(cid, ch, meshes, rig, height, out, t0, {"blender": bpy.app.version_string, "source": "approved"})
@@ -30,6 +39,7 @@ def build(cid, cfg, out=OUT):
     props = W.props(cid, ch, cloud, rig, J)
     W.strip_body(body, hidden)
     meshes = [body, *parts.values(), *clothes, *props]
+    meshes += _hoods(cid, ch, meshes, rig)
     for o in meshes:
         R.normalise_weights(o, rig)
     return _save(cid, ch, meshes, rig, info["height_m"], out, t0, versions)

@@ -19,6 +19,9 @@ Enam karakter lain: `6` (setup) → `1` (doctor) → `3` → `4`.
 ## Model lokal dari gambar 2D (GPU NVIDIA)
 `RUN_LOCAL_3D.bat` (atau `py -3.11 local3d.py setup` lalu `make --char all`): wongso, nadya, hendra, ratna, sari. Unduhan beberapa GB ke `local/`. Hasil untuk dicek: `out/CEK_CLAUDE.png` (dibanding Bram approved) + `out/CEK_CLAUDE.txt`. Belum diuji di Windows/GPU.
 
+## Siluet Nadya
+`py -3.11 kb_cli.py render --mode turnaround --char nadya_larasati --silhouette` -> `renders/sil_*.png` (tudung naik, wajah gelap).
+
 ## Bram = model approved
 - Mesh, UV, tekstur, bobot badan dari `series/kantong-bukti/characters/BRAM/model/bram.blend` (disalin ke `canon/bram_santosa.npz`).
 - Baru: rig Rigify + jari, viseme/ekspresi dicampur dari shape key approved (Smile/Frown ditambah gerak sudut bibir).

@@ -46,7 +46,8 @@ def export(cid, folder, fmt):
         if any(o.get("kb_source") == "approved" for o in bpy.data.objects):
             bake_atlas(cid)                                      # glTF cannot hold the 4-photo node blend
         res = bpy.ops.export_scene.gltf(filepath=glb, export_format="GLB", export_def_bones=True, export_morph=True,
-                                        export_skins=True, export_animations=False, export_apply=False, export_yup=True)
+                                        export_skins=True, export_animations=False, export_apply=False, export_yup=True,
+                                        use_renderable=True)  # a raised hood stays out unless shown
         if "FINISHED" not in res or not os.path.exists(glb):
             raise Fail(f"{cid}: GLB export failed")
     p = os.path.join(folder, "build.json")

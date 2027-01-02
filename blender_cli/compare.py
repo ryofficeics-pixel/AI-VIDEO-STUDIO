@@ -4,7 +4,7 @@ Usage: compare.py <out_dir> <sheet.png> <id>..."""
 import os, sys
 from PIL import Image, ImageDraw
 
-VIEWS = ["turn_front", "turn_three_quarter", "turn_left", "turn_back", "face_neutral", "face_A", "face_Smile"]
+VIEWS = ["turn_front", "turn_three_quarter", "turn_left", "turn_back", "face_neutral", "face_A", "face_Smile", "sil_turn_front", "sil_turn_left"]
 H = 480
 
 
