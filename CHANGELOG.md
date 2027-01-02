@@ -1,5 +1,6 @@
 # Changelog
 ## Unreleased (3D)
+- `kb_cli`: `dimas` and `sari` also build from their repo models (Sari fails the extreme-pose gate).
 - `kb_cli build --char bram_santosa` now uses the approved Bram (same mesh, UVs, textures) on a Rigify rig with fingers and visemes; launcher menu 7 renders master stills.
 - `blender_cli/` (`kb_blender_cli`): seven series characters from `characters_config.json` with MPFB2 + Rigify (doctor, install-assets, build, validate, render, export, sync-catalog), `RUN_KB_CLI.bat`, `catalog/characters_registry.json`, `tools/scene3d/kb_actor.py`. Existing models and scenes unchanged.
 - Sari 3D model; optional `repaint` key in character spec (cleans projection bleed on dark outfits).

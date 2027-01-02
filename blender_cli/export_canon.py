@@ -38,6 +38,14 @@ world = np.array(mouth.matrix_world)
 data["mouth_co"] = (arr(mouth.data.vertices, "co", 3) @ world[:3, :3].T + world[:3, 3]).astype(np.float32)
 data["mouth_faces"] = np.array([list(p.vertices) for p in mouth.data.polygons], np.int32)
 
+go = bpy.data.objects.get("glasses")
+if go:                                                           # a bevelled curve: store it as a mesh
+    gm = bpy.data.meshes.new_from_object(go.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    w = np.array(go.matrix_world)
+    data["glasses_co"] = (arr(gm.vertices, "co", 3) @ w[:3, :3].T + w[:3, 3]).astype(np.float32)
+    data["glasses_loop_vert"] = arr(gm.loops, "vertex_index", 1, np.int32)
+    data["glasses_poly_total"] = arr(gm.polygons, "loop_total", 1, np.int32)
+
 PROPS = ("operation", "data_type", "blend_type", "mode", "uv_map", "attribute_name", "extension", "clamp", "use_clamp")
 mat = me.materials[0]
 nodes, links = [], []

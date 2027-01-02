@@ -18,5 +18,8 @@
 - GLB gets a baked atlas; `.blend` keeps the four approved UVs.
 - Export/render after build run in a separate Blender process (same process segfaulted on exit).
 
+## 2027-01-02 — Dimas and Sari use their repo models
+- Same path as Bram (glasses exported as mesh). Sari: hand is welded to the apron in the source mesh; the extreme-pose gate fails and is left failing.
+
 ## Not decided
 - Canon likeness: the six MPFB characters do **not** replace the approved models in `series/kantong-bukti/characters`.

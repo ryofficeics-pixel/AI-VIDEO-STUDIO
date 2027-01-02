@@ -245,6 +245,17 @@ def build_parts(cid, ch):
     bsdf = dark.node_tree.nodes["Principled BSDF"]
     bsdf.inputs["Base Color"].default_value = meta["mouth_color"]; bsdf.inputs["Roughness"].default_value = .8
     mouth.data.materials.append(dark)
+    extra = []
+    if "glasses_co" in d:
+        lv, total = d["glasses_loop_vert"], d["glasses_poly_total"]
+        ends = np.cumsum(total)
+        glasses = _mesh(f"{cid}_glasses", d["glasses_co"], [lv[e - t:e].tolist() for e, t in zip(ends, total)])
+        glasses.data.uv_layers.new(name="UVMap")
+        frame = bpy.data.materials.new(f"{cid}__frame"); frame.use_nodes = True
+        b = frame.node_tree.nodes["Principled BSDF"]
+        b.inputs["Base Color"].default_value = (.018, .018, .02, 1); b.inputs["Roughness"].default_value = .35
+        glasses.data.materials.append(frame)
+        extra.append(glasses)
     chains = {s: _finger_joints(d["co"], d[f"weight_hand.{s}"], np.array(B[f"hand.{s}"][0]), np.array(B[f"hand.{s}"][1]), sx)
               for s, sx in (("L", 1), ("R", -1))}
     metarig = _metarig(B, chains)
@@ -262,5 +273,7 @@ def build_parts(cid, ch):
     _keys(body, d, d["mouth_co"])
     R.attach(body, rig)
     R.attach(mouth, rig, "DEF-spine.006")
+    for o in extra:
+        R.attach(o, rig, "DEF-spine.006")
     rig["kb_source"] = "approved"
-    return [body, mouth], rig, ch["data"]["height_cm"] / 100
+    return [body, mouth, *extra], rig, ch["data"]["height_cm"] / 100

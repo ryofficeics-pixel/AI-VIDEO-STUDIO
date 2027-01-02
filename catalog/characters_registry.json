@@ -9,7 +9,7 @@
    "blend": "blender_cli/out/bram_santosa/bram_santosa.blend",
    "status": "PASS",
    "built": true,
-   "sha256": "6015880b3a8a2cc7e8234267702fb733c41692b04647ada40679c0e7c8c6cbef"
+   "sha256": "355beb2173991511b5bd158e9628e3b4777e25f30bab6e00695456460a655710"
   },
   "wongso_pratama": {
    "name": "Wongso Pratama",
@@ -19,7 +19,7 @@
    "blend": "blender_cli/out/wongso_pratama/wongso_pratama.blend",
    "status": "PASS",
    "built": true,
-   "sha256": "1a93097445ada4f4a681386bcadb3eb7d3bb156501a92f172deabe88b602fe1e"
+   "sha256": "38284d7ea39d1142730d985f4606240d450cc20572ad4402012b536036b02299"
   },
   "nadya_larasati": {
    "name": "Nadya Larasati",
@@ -29,7 +29,7 @@
    "blend": "blender_cli/out/nadya_larasati/nadya_larasati.blend",
    "status": "PASS",
    "built": true,
-   "sha256": "0c21d2db15997b94d9f4e8b78844ca6732a4f05a749eee2e84c4f36aa305f346",
+   "sha256": "29ceb872fc395d309ec3dbbb30e1ddb5774b6d53d79cd2131c283ad840c7d47a",
    "silhouette_episodes": [
     1,
     8
@@ -43,7 +43,7 @@
    "blend": "blender_cli/out/hendra_wijaya/hendra_wijaya.blend",
    "status": "PASS",
    "built": true,
-   "sha256": "182cabc8c391ba15c0592100661a3ff5f501124b045fec1434d8b991251d990e"
+   "sha256": "6616c7de3561a5c0b27e2c19512cbe775be9274dcfe4b811169ea8eaaf51520a"
   },
   "sari": {
    "name": "Sari",
@@ -51,9 +51,9 @@
    "collection": "sari",
    "loader": "rigify",
    "blend": "blender_cli/out/sari/sari.blend",
-   "status": "PASS",
+   "status": "FAIL",
    "built": true,
-   "sha256": "e11e29d3256e86b2be7e64092cea13f255544c380b6a6870d5b4855691117470"
+   "sha256": "4a9ee5904c15b7278ffb45ba0ce2c013a5f84a3c72538edd9f1bae59a38bb3fd"
   },
   "dimas": {
    "name": "Dimas",
@@ -63,7 +63,7 @@
    "blend": "blender_cli/out/dimas/dimas.blend",
    "status": "PASS",
    "built": true,
-   "sha256": "716cbe1f34addcdeff3bae2feded9c6ae088067b3e87569291acf8b394ed2ff0"
+   "sha256": "32f81df1eaec02ec0175006bf38a96e5be4133ec54992b1d65fb84669acfd646"
   },
   "dr_ratna": {
    "name": "Dr. Ratna",
@@ -73,7 +73,7 @@
    "blend": "blender_cli/out/dr_ratna/dr_ratna.blend",
    "status": "PASS",
    "built": true,
-   "sha256": "1de6b7230619002fe8bfde45165c6ccb4fb8451d637ff97d16bb0ecdd718092f"
+   "sha256": "0804b9cd557a40de1db3d67dbcba9945e97cc57991d8e948b761dbbadee8db34"
   }
  }
 }

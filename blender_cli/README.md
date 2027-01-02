@@ -9,6 +9,13 @@ RUN_KB_CLI.bat
 Bram saja (model approved, tanpa internet, tanpa MPFB2): `2` → `7`.
 Enam karakter lain: `6` (setup) → `1` (doctor) → `3` → `4`.
 
+## Model per karakter
+| id | sumber |
+|---|---|
+| bram_santosa, dimas | model approved |
+| sari | model repo (belum disetujui; `validate` FAIL: tangan menyatu dengan apron) |
+| wongso_pratama, nadya_larasati, hendra_wijaya, dr_ratna | MPFB2 generik (bukan canon) |
+
 ## Bram = model approved
 - Mesh, UV, tekstur, bobot badan dari `series/kantong-bukti/characters/BRAM/model/bram.blend` (disalin ke `canon/bram_santosa.npz`).
 - Baru: rig Rigify + jari, viseme/ekspresi dicampur dari shape key approved (Smile/Frown ditambah gerak sudut bibir).
